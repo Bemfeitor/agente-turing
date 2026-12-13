@@ -8,7 +8,7 @@ description: "Use your Nous Portal subscription (or other OAuth provider) as an 
 
 The subscription proxy is a local HTTP server that lets external apps —
 OpenViking, Karakeep, Open WebUI, anything that speaks OpenAI-compatible
-chat completions — use your Hermes-managed provider subscription as their
+chat completions — use your Turing-managed provider subscription as their
 LLM endpoint. The proxy attaches the right credentials (refreshing them
 automatically) so the app never needs a static API key.
 
@@ -17,7 +17,7 @@ This is different from the [API server](./api-server.md):
 | | API server | Subscription proxy |
 |---|---|---|
 | What it serves | Your agent (full toolset, memory, skills) | Raw model inference |
-| Use case | "Use Hermes as a chat backend" | "Use my Portal sub from another app" |
+| Use case | "Use Turing as a chat backend" | "Use my Portal sub from another app" |
 | Auth | Your `API_SERVER_KEY` | The proxy's own token (it attaches the real credential) |
 | Tool calls | Yes — the agent runs tools | No — passthrough only |
 
@@ -32,8 +32,8 @@ proxy when you just want **the model** through your subscription.
 hermes portal
 ```
 
-This opens your browser for the Nous Portal OAuth flow. Hermes stores
-the refresh token in `~/.hermes/auth.json` — the same place all Hermes
+This opens your browser for the Nous Portal OAuth flow. Turing stores
+the refresh token in `~/.hermes/auth.json` — the same place all Turing
 provider logins live.
 
 ### 2. Start the proxy
@@ -43,7 +43,7 @@ hermes proxy start
 ```
 
 ```
-Hermes proxy for Nous Portal
+Turing proxy for Nous Portal
   Listening on:  http://127.0.0.1:8645/v1
   Forwarding to: (resolved per-request from your subscription)
   API key:       9f3k...
@@ -65,7 +65,7 @@ Any OpenAI-compatible app config takes the same triple:
 ```
 Base URL:   http://127.0.0.1:8645/v1
 API key:    the token in ~/.hermes/proxy_token (hermes proxy start also shows it on a terminal)
-Model:      Hermes-4-70B    # or Hermes-4.3-36B, Hermes-4-405B
+Model:      Turing-4-70B    # or Turing-4.3-36B, Turing-4-405B
 ```
 
 Every other local OS account can reach a loopback port, so the proxy
@@ -100,7 +100,7 @@ hermes proxy status
 ```
 
 ```
-Hermes proxy upstream adapters
+Turing proxy upstream adapters
 
   [nous    ] Nous Portal — ready (bearer expires 2026-05-15T06:43:21Z)
 ```
@@ -139,7 +139,7 @@ Edit `~/.openviking/ov.conf`:
 {
   "vlm": {
     "provider": "openai",
-    "model": "Hermes-4-70B",
+    "model": "Turing-4-70B",
     "api_base": "http://127.0.0.1:8645/v1",
     "api_key": "<token printed by hermes proxy start>"
   }
@@ -174,7 +174,7 @@ bookmark summarization. In its config:
 # Karakeep .env
 OPENAI_API_BASE_URL=http://127.0.0.1:8645/v1
 OPENAI_API_KEY=<token from hermes proxy start>
-INFERENCE_TEXT_MODEL=Hermes-4-70B
+INFERENCE_TEXT_MODEL=Turing-4-70B
 ```
 
 Same pattern works for Open WebUI, LobeChat, NextChat, or any other

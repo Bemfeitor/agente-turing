@@ -35,7 +35,7 @@ def service_launcher_scope(*, system: bool = False, run_as_user: str | None = No
 
 
 def launcher_activation_failure(root: Path) -> str | None:
-    """Why a service launcher published for *root* would exit before Hermes runs, else ``None``.
+    """Why a service launcher published for *root* would exit before Turing runs, else ``None``.
 
     Mirrors ``installation_command`` (which command the definition runs) and
     ``activate_dependencies`` (what that command needs), under the service's HERMES_HOME.

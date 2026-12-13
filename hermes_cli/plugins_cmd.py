@@ -485,7 +485,7 @@ def _require_installed_plugin(name: str, plugins_dir: Path, console) -> Path:
         if link.parent == plugins_dir and (link.is_symlink() or is_junction(link)):
             from rich.markup import escape
             _fail(console, f"[red]Error:[/red] Plugin '{escape(name)}' is a link to {escape(os.path.realpath(link))}, outside the "
-                           "plugins directory, and Hermes does not change files there. Pull updates in that "
+                           "plugins directory, and Turing does not change files there. Pull updates in that "
                            "checkout, or delete the link to remove the plugin.")
         _fail(console, f"[red]Error:[/red] {e}")
     if not target.exists():
@@ -673,7 +673,7 @@ def _forget_plugin_config(aliases: set, mcp_servers: set[str] | tuple[str, ...] 
     return result
 
 
-# One lock per Hermes home. The Desktop install card enables several plugins at once, each on its own
+# One lock per Turing home. The Desktop install card enables several plugins at once, each on its own
 # thread; without it every thread read the same config version and all but the first commit were
 # refused as stale. The version check in PM stays: it still catches an edit from another process.
 _SELECTION_LOCKS: dict[str, threading.Lock] = {}
@@ -815,7 +815,7 @@ def cmd_enable(name: str, allow_tool_override: Optional[bool] = None) -> None:
         if plugin in LEGACY_RELAY_PLUGIN_KEYS:
             _fail(console, (
                 f"[red]Plugin '{plugin}' was removed.[/red] Relay lifecycle is owned "
-                "by Hermes core; configure a standard user or system Relay plugins.toml, or use "
+                "by Turing core; configure a standard user or system Relay plugins.toml, or use "
                 f"{RELAY_PLUGINS_CONFIG_ENV} for an explicit user-file override."))
 
     _refuse_legacy_relay(name)

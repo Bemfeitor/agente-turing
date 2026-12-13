@@ -545,7 +545,7 @@ async def test_handoff_direct_create_requests_public_thread(tmp_path, monkeypatc
         fetch_channel=AsyncMock(),
     )
 
-    thread_id = await adapter.create_handoff_thread("555", "Hermes — report")
+    thread_id = await adapter.create_handoff_thread("555", "Turing — report")
 
     assert thread_id == "9001"
     assert create_thread.await_args.kwargs["type"] is discord.ChannelType.public_thread

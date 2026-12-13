@@ -79,7 +79,7 @@ class TestPackagedChannelRefusalHints:
 
         message = str(exc.value)
         assert message.startswith("channels don't apply here; updates are owned by desktop-app\n")
-        assert "Hermes Agent Canary" in message
+        assert "Turing Agent Canary" in message
         assert "hermes-canary" in message
         assert "nightly preview builds" in message
         assert "https://hermes-assets.nousresearch.com/releases/canary/index.html" in message
@@ -154,7 +154,7 @@ class TestPackagedChannelRefusalHints:
         assert message.startswith("channels don't apply here; updates are owned by desktop-app\n")
         assert "Canary" in message
         assert "nightly preview builds" in message
-        assert "Hermes Agent Canary" in message
+        assert "Turing Agent Canary" in message
         assert "hermes-canary" in message
         assert "macOS/Windows" in message
         assert "Linux" in message
@@ -180,7 +180,7 @@ class TestPackagedChannelRefusalHints:
                     "channel": "r2-preview",
                     "identity": {
                         "token": "0123456789abcdef",
-                        "displayName": "Hermes r2-preview",
+                        "displayName": "Turing r2-preview",
                         "appId": "ai.hermes.channel.h0123456789abcdef",
                         "appNamePascal": "HermesChannel0123456789abcdef",
                         "artifactNamePascal": "HermesChannel0123456789abcdef",
@@ -223,12 +223,12 @@ class TestPackagedChannelRefusalHints:
                     "channel": "r2-stable-rehearsal",
                     "identity": {
                         "token": "fedcba9876543210",
-                        "displayName": "Hermes Agent",
+                        "displayName": "Turing Agent",
                         "appId": "com.nousresearch.hermes-bundled",
                         "appNamePascal": "HermesBundled",
                         "artifactNamePascal": "HermesBundled",
                         "cliName": "hermes",
-                        "windowsExecutableName": "Hermes Agent",
+                        "windowsExecutableName": "Turing Agent",
                         "msixAppIdWithOrg": "NousResearch.HermesBundled",
                     },
                 },

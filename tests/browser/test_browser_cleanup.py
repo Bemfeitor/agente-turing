@@ -807,19 +807,19 @@ class TestSharedBrowserTabCleanup:
             info_b = {**create_sandbox_session("task-B"), "cdp_url": cdp.cdp_url}
             lk = info_b["launcher_key"]
             isolated_sessions["task-B"] = info_b
-            # Record Hermes-created tabs: U0..U3 are unowned (ended session), T-B-bg & T-live belong to task-B.
-            # H0 and H1 are external/human-opened pages never created by Hermes.
+            # Record Turing-created tabs: U0..U3 are unowned (ended session), T-B-bg & T-live belong to task-B.
+            # H0 and H1 are external/human-opened pages never created by Turing.
             lifecycle.record_session_created_targets("ended", [f"U{i}" for i in range(4)], launcher_key=lk)
             lifecycle._session_targets.pop("ended", None)
             lifecycle.record_session_created_targets("task-B", ["T-B-bg", "T-live"], launcher_key=lk)
 
-            # First sweep caps 8 pages to 5 by evicting 3 unowned Hermes tabs, keeping human + all sibling tabs.
+            # First sweep caps 8 pages to 5 by evicting 3 unowned Turing tabs, keeping human + all sibling tabs.
             lifecycle.cleanup_inactive_sessions()
             remaining = [t["targetId"] for t in cdp.targets]
             assert len(remaining) == 5
             assert {"H0", "H1", "T-B-bg", "T-live"}.issubset(remaining)
 
-            # After idle timeout, the last unowned Hermes tab closes; human and sibling non-current tabs stay.
+            # After idle timeout, the last unowned Turing tab closes; human and sibling non-current tabs stay.
             clock[0] += 120.0
             lifecycle.cleanup_inactive_sessions()
             assert [t["targetId"] for t in cdp.targets] == ["H0", "H1", "T-B-bg", "T-live"]

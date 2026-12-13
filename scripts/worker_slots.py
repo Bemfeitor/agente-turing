@@ -58,7 +58,7 @@ def pool_size() -> int:
 def default_pool_dir() -> Path:
     """Per-user, outside every checkout, and the same for every shell, profile and worktree.
 
-    Derived from the uid and its passwd home, never from TMPDIR, XDG_RUNTIME_DIR or HOME: Hermes
+    Derived from the uid and its passwd home, never from TMPDIR, XDG_RUNTIME_DIR or HOME: Turing
     gives each profile and each run its own temp dir (and a container its own HOME), and two runs
     that disagree on the directory share nothing. The home fallback names the host, so machines
     sharing an NFS home keep separate pools.

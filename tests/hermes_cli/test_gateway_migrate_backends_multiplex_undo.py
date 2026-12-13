@@ -164,7 +164,7 @@ def test_a_user_edit_during_the_run_is_not_taken_for_the_gateways(home):
 
 @pytest.mark.parametrize("change", ["gateway", "user"])
 def test_the_check_creates_nothing_in_any_hermes_home(home, tmp_path, monkeypatch, change):
-    """The check replays the write on a private copy: it never creates the Hermes home skeleton (``SOUL.md``,
+    """The check replays the write on a private copy: it never creates the Turing home skeleton (``SOUL.md``,
     ``cron``, ...) in the ambient home, nor anything in the migrated one."""
     ambient = tmp_path / "ambient"
     ambient.mkdir()

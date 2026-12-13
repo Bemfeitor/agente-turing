@@ -422,7 +422,7 @@ class TestSwitch:
 
     @pytest.mark.real_sessions_mode
     @pytest.mark.parametrize("stamp, text, mode", [
-        # An agent Hermes Cloud runs: its Portal talks to the dashboard, so the DEFAULT stays what it was.
+        # An agent Turing Cloud runs: its Portal talks to the dashboard, so the DEFAULT stays what it was.
         ("nous_cloud", "", "legacy"), (" NOUS_CLOUD ", "dashboard: {}\n", "legacy"),
         ("nous_cloud", "dashboard:\n  sessions:\n", "legacy"),
         # An explicit setting in the agent's own config still wins, both ways.

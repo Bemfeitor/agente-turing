@@ -133,7 +133,7 @@ let
           pythonPackageOverrides
           extraOverlay
           # ``setup.py`` permits wheel/sdist creation only from the sealed
-          # Hermes derivation. This is deliberately a derivation environment
+          # Turing derivation. This is deliberately a derivation environment
           # variable, not a devShell variable: ``nix develop -c uv build``
           # must remain blocked.
           (final: prev: {

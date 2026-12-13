@@ -1,4 +1,4 @@
-"""ACP session manager — maps ACP sessions to Hermes AIAgent instances.
+"""ACP session manager — maps ACP sessions to Turing AIAgent instances.
 
 Sessions are persisted to the shared session store (``~/.hermes/state.db``) so they
 survive process restarts and appear in ``session_search``; ``load_session`` /
@@ -32,7 +32,7 @@ def _same_origin(a: str, b: str) -> bool:
 
 def _translate_acp_cwd(cwd: str) -> str:
     """Translate Windows ACP cwd values (``E:\\Projects``, ``\\\\wsl.localhost\\``) to POSIX form
-    when Hermes runs in WSL so agents, tools, and persisted sessions agree; no-op elsewhere."""
+    when Turing runs in WSL so agents, tools, and persisted sessions agree; no-op elsewhere."""
     return translate_cwd_for_wsl_backend(str(cwd))
 
 
@@ -186,7 +186,7 @@ def _stamp_rows(history: list[dict[str, Any]], rows: Any) -> None:
 
 @dataclass
 class SessionState:
-    """Tracks per-session state for an ACP-managed Hermes agent."""
+    """Tracks per-session state for an ACP-managed Turing agent."""
 
     session_id: str
     agent: Any  # AIAgent instance
@@ -210,7 +210,7 @@ class SessionState:
 
 
 class SessionManager:
-    """Thread-safe manager for ACP sessions backed by Hermes AIAgent instances.
+    """Thread-safe manager for ACP sessions backed by Turing AIAgent instances.
 
     Sessions are held in-memory for fast access **and** persisted to the shared
     session store so they survive restarts and are searchable via ``session_search``."""

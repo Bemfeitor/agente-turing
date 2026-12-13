@@ -209,7 +209,7 @@ function render(t){
     let size = 168;
     do { ctx.font = `300 ${size}px Oswald`; size -= 4; } while (ctx.measureText(TITLE).width > 740 && size > 64);
     ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.fillText(TITLE, 94, ty + (sec ? 18 : 30));
-    const desc = DESC || 'Hermes Agent documentation — the self-improving AI agent';
+    const desc = DESC || 'Turing Agent documentation — the self-improving AI agent';
     ctx.font = '400 29px "Mona Sans"';
     const lines = wrap(desc, 1000).slice(0, 2);
     ctx.fillStyle = RAMP[6];

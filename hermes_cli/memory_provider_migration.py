@@ -15,7 +15,7 @@ name, the settings it already read, its data directory and tool names, so the mi
 Both install the catalog entry at its reviewed pin through the normal plugin install path (kill
 list, dependency constraints, enable), never a custom source, holding the lock every unattended plugin
 installer holds (``default_plugins.installer_lock``) and re-checking the home after taking it, so a
-provider another Hermes process placed meanwhile is neither cloned again nor reported as failed. Every
+provider another Turing process placed meanwhile is neither cloned again nor reported as failed. Every
 outcome — installed, refused, failed, absent from the catalog — reaches the user (terminal, Desktop,
 chat platform), never only ``agent.log``: a provider that silently stays missing is lost memory.
 """
@@ -45,10 +45,10 @@ BUSY_RETRY_SECONDS = 60.0
 # (a synced config, a cloned profile) still needs an explicit install.
 _LEFT_CORE = frozenset({"hindsight", "honcho", "mem0", "supermemory", "openviking", "retaindb", "byterover", "holographic"})
 
-# Providers that left core for the Hermes Labs repo rather than a maintained home: the one install
+# Providers that left core for the Turing Labs repo rather than a maintained home: the one install
 # that moves a home onto the plugin also says, once, that nobody supports it any more.
 _LABS_NOTICES = {
-    name: (f" {label} is now a Hermes Labs plugin: built by Nous Research, not supported, and likely not "
+    name: (f" {label} is now a Turing Labs plugin: built by Nous Research, not supported, and likely not "
            f"maintained going forward. Fixes from the community are welcome.")
     for name, label in (("byterover", "ByteRover"), ("retaindb", "RetainDB"))
 }
@@ -66,7 +66,7 @@ def _failure_stamp(home: Path, plugin: str) -> Path:
 
 
 def _failure_count(stamp: Path) -> int:
-    """Consecutive failures recorded in *stamp*; the empty stamp an older Hermes touched counts once."""
+    """Consecutive failures recorded in *stamp*; the empty stamp an older Turing touched counts once."""
     try:
         text = stamp.read_text(encoding="utf-8-sig").strip()
     except OSError:
@@ -149,7 +149,7 @@ def _still_wanted(name: str, home: Path) -> bool:
 
 class _Outcome(enum.Enum):
     """What one install attempt left in the home."""
-    PRESENT = "present"          # installed now, or by another Hermes process meanwhile
+    PRESENT = "present"          # installed now, or by another Turing process meanwhile
     FAILED = "failed"            # the install ran and failed (reported, stamped)
     BUSY = "busy"                # the installer lock was not had: nothing ran (reported, never stamped)
     NOT_WANTED = "not_wanted"    # the user changed the selection or disabled it meanwhile: nothing owed
@@ -158,7 +158,7 @@ class _Outcome(enum.Enum):
 
 
 def provider_present(name: str, home: Path) -> bool:
-    """True when the provider resolves anywhere Hermes looks for *home* (bundled, that home's user
+    """True when the provider resolves anywhere Turing looks for *home* (bundled, that home's user
     plugins, entry point). The lookup reads the active home, so it is bound explicitly: the update
     hook walks several profile homes from one process."""
     from plugins.memory import find_provider_dir
@@ -205,7 +205,7 @@ def _pending_provider(home: Path, *, say: Callable[[str], None]) -> Optional[str
     if is_core_memory_provider(name) or provider_present(name, home):
         return None
     if name in choice.disabled:
-        say(f"  ⚠ Memory provider '{name}' is turned off: plugins.disabled lists it, so Hermes did not install "
+        say(f"  ⚠ Memory provider '{name}' is turned off: plugins.disabled lists it, so Turing did not install "
             f"its plugin and external memory is off (built-in memory still works). To use it, run "
             f"`{_install_command(name, home)}`." + _LABS_NOTICES.get(name, ""))
         return None
@@ -248,7 +248,7 @@ def _install_pending(home: Path, name: str, *, install: Callable[[str], dict],
                      say: Callable[[str], None], wait: float = 900.0, backoff: bool = False,
                      gated: bool = False, aside: Optional[Callable[[str], None]] = None) -> _Outcome:
     """Install *name* into *home* under the installer lock every unattended plugin installer holds
-    (:func:`default_plugins.installer_lock`). The home is read again under the lock: another Hermes
+    (:func:`default_plugins.installer_lock`). The home is read again under the lock: another Turing
     process may have placed the provider while this one waited (nothing reported: that one reports its
     own), the user may have switched to another provider or disabled this one (nothing owed), and with
     *backoff* (agent start) an install that failed while this one waited is not run again. A *gated* install
@@ -261,7 +261,7 @@ def _install_pending(home: Path, name: str, *, install: Callable[[str], dict],
     try:
         with installer_lock(wait):
             if provider_present(name, home):
-                logger.info("memory provider '%s' was installed for %s by another Hermes process meanwhile", name, home)
+                logger.info("memory provider '%s' was installed for %s by another Turing process meanwhile", name, home)
                 return _Outcome.PRESENT
             if not _still_wanted(name, home):
                 logger.info("memory provider '%s' is no longer selected (or is disabled) for %s; not installing it",
@@ -359,7 +359,7 @@ def _update_may_install(home: Path, name: str, *, say: Callable[[str], None]) ->
     declares no dependencies (ByteRover) is placed and enabled whatever it says, so without this a
     stale ``memory.provider`` alone would fetch and activate code."""
     if name not in _LEFT_CORE:
-        say(f"  ⚠ Memory provider '{name}' is configured but not installed. It never shipped with Hermes, so "
+        say(f"  ⚠ Memory provider '{name}' is configured but not installed. It never shipped with Turing, so "
             f"`hermes update` does not install it: run `{_install_command(name, home)}`.")
         return False
     if not _interactive() and not _home_allows_lazy_installs(home):
@@ -450,12 +450,12 @@ def migrate_all_homes(*, say: Callable[[str], None] = print) -> list[str]:
 
 
 def _lazy_installs_off_line(name: str, home: Path) -> str:
-    return (f"  ⚠ Memory provider '{name}' is not installed: security.allow_lazy_installs is off, so Hermes did "
+    return (f"  ⚠ Memory provider '{name}' is not installed: security.allow_lazy_installs is off, so Turing did "
             f"not fetch it. Run `{_install_command(name, home)}`." + _LABS_NOTICES.get(name, ""))
 
 
 def _busy_line(name: str, home: Path) -> str:
-    return (f"  ⚠ Memory provider '{name}': another Hermes process is still installing plugins, so its "
+    return (f"  ⚠ Memory provider '{name}': another Turing process is still installing plugins, so its "
             f"plugin was not installed now. Run `{_install_command(name, home)}`." + _LABS_NOTICES.get(name, ""))
 
 
@@ -503,7 +503,7 @@ def recover_at_startup(name: str, *, say: Optional[Callable[[str], None]] = None
     from pm.install import lazy_installs_allowed
     if not lazy_installs_allowed():
         report(f"⚠ Memory provider '{name}' is not installed, so external memory is off for this session. "
-               f"security.allow_lazy_installs is off, so Hermes did not fetch it: "
+               f"security.allow_lazy_installs is off, so Turing did not fetch it: "
                f"run `{_install_command(name, home)}`." + _LABS_NOTICES.get(name, ""))
         return False
     # Agent init cannot answer a dependency prompt: under the CLI the prompt_toolkit input owns the
@@ -513,7 +513,7 @@ def recover_at_startup(name: str, *, say: Optional[Callable[[str], None]] = None
     if name not in _LEFT_CORE:
         if _pending_provider(home, say=report) == name:
             report(f"⚠ Memory provider '{name}' is not installed, so external memory is off for this session. "
-                   f"It never shipped with Hermes, so Hermes installs it only when you ask: "
+                   f"It never shipped with Turing, so Turing installs it only when you ask: "
                    f"run `{_install_command(name, home)}`.")
         return False
     if _failed_recently(home, name):

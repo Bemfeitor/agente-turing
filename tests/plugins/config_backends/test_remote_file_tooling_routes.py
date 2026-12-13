@@ -1,4 +1,4 @@
-"""Backup, restore and transfer copy config.yaml; a Remote Config agent has none (a Hermes Cloud
+"""Backup, restore and transfer copy config.yaml; a Remote Config agent has none (a Turing Cloud
 agent). The dashboard API says so on ``/api/status`` (``config_file_tooling``) and refuses those
 routes up front with a 409, instead of spawning a command that dies mid-run with the same message.
 """

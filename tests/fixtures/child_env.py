@@ -1,9 +1,9 @@
-"""The environment for a Hermes process a test or eval spawns with a rebuilt env.
+"""The environment for a Turing process a test or eval spawns with a rebuilt env.
 
 Harnesses that make a child "look like a real install" rebuild its env from a
 short host allowlist (``PATH``/``LANG``/``TZ``) or strip every ``HERMES_*``
 variable. Both shapes also drop the opt-outs ``tests/conftest.py`` sets for the
-whole suite, and a Hermes boot in a fresh home without them spawns the detached
+whole suite, and a Turing boot in a fresh home without them spawns the detached
 default-plugins installer: it outlives the child, provisions a PM runtime into
 the temp home and races the test's cleanup (``Directory not empty``) while
 loading the runner. Building the env here keeps those opt-outs in every child.
@@ -15,7 +15,7 @@ import os
 import shutil
 from collections.abc import Callable, Iterable
 
-#: Suite-wide guards a spawned Hermes child must keep, with the value used when
+#: Suite-wide guards a spawned Turing child must keep, with the value used when
 #: the parent does not carry one (an eval run outside pytest).
 #: ``HERMES_DISABLE_LAZY_INSTALLS`` stops on-demand installs and the boot-time
 #: default-plugins installer. ``HERMES_TEST_ISOLATION`` is deliberately not here:

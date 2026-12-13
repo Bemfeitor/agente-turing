@@ -4,7 +4,7 @@
 ladder can still fall back (stored token, fallback_chain). Swallowing it at DEBUG left the goal
 loop reporting ``judge error: RuntimeError`` while the real cause was an ``invalid_grant`` refresh
 (#42177). This module remembers the latest failure so the ladder's raise and the goal judge can
-name it, and logs each distinct message once per level: DEBUG when Hermes was never logged into
+name it, and logs each distinct message once per level: DEBUG when Turing was never logged into
 Nous, WARNING otherwise.
 """
 
@@ -255,7 +255,7 @@ def missing_provider_credentials_message(provider_id: str) -> str:
 
 
 def _nous_credential_present(exc: BaseException, state: Optional[dict]) -> bool:
-    """True unless Hermes was simply never logged into Nous: no persisted state and an uncoded or
+    """True unless Turing was simply never logged into Nous: no persisted state and an uncoded or
     missing-login error (``nous_auth_missing*``, which the resolver raises before any refresh). That
     is the normal condition for users who never chose Nous, and the auto-route walk hits it on every
     discovery pass. An unreadable store (*state* None) counts as present, so it still warns.
@@ -271,7 +271,7 @@ def _nous_credential_present(exc: BaseException, state: Optional[dict]) -> bool:
 def record_nous_credential_failure(exc: BaseException) -> str:
     """Remember *exc* as the latest Nous credential failure.
 
-    Logged once per distinct message and level: DEBUG when Hermes was never logged into Nous,
+    Logged once per distinct message and level: DEBUG when Turing was never logged into Nous,
     WARNING otherwise (including an unreadable auth store). Keying on the level too means an earlier
     DEBUG for the same text never hides a later WARNING.
     """

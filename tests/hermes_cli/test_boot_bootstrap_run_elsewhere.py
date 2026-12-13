@@ -30,7 +30,7 @@ KEYS = "MADE_UP_PROVIDER_KEY=sk-made-up-0123456789\n"
 
 @pytest.fixture
 def root(tmp_path, monkeypatch):
-    """A Hermes root with the default profile and the named profiles ``ops`` and ``dev``; this
+    """A Turing root with the default profile and the named profiles ``ops`` and ``dev``; this
     process's profile is ``ops`` (not marked yet)."""
     home = tmp_path / ".hermes"
     for folder in (home, home / "profiles" / "ops", home / "profiles" / "dev"):

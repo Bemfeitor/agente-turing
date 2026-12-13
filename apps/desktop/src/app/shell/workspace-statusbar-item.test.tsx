@@ -87,7 +87,7 @@ describe('useWorkspaceStatusbarItem', () => {
     $projectTree.set([
       {
         id: 'proj-1',
-        label: 'Hermes Desktop',
+        label: 'Turing Desktop',
         path: '/work/hermes-desktop',
         repos: [],
         sessionCount: 2
@@ -139,7 +139,7 @@ describe('useWorkspaceStatusbarItem', () => {
   it('offers Home from a folder chat and starts a detached Home session', async () => {
     render(<WorkspaceBarHarness currentCwd="/work/hermes-desktop" portal />)
 
-    const trigger = screen.getByRole('button', { name: 'Hermes Desktop' })
+    const trigger = screen.getByRole('button', { name: 'Turing Desktop' })
     pressAndRelease(trigger)
 
     expect(await screen.findByRole('menuitem', { name: 'Copy path' })).toBeTruthy()
@@ -152,7 +152,7 @@ describe('useWorkspaceStatusbarItem', () => {
     $projectTree.set([
       {
         id: 'proj-1',
-        label: 'Hermes Desktop',
+        label: 'Turing Desktop',
         path: '/work/hermes-desktop',
         repos: [
           {
@@ -175,13 +175,13 @@ describe('useWorkspaceStatusbarItem', () => {
       <WorkspaceBarHarness changeSessionCwd={changeSessionCwd} currentCwd="/work/hermes-desktop-retry" portal />
     )
 
-    pressAndRelease(screen.getByRole('button', { name: 'Hermes Desktop' }))
-    fireEvent.click(await screen.findByRole('menuitem', { name: 'Hermes Desktop' }))
+    pressAndRelease(screen.getByRole('button', { name: 'Turing Desktop' }))
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Turing Desktop' }))
     await waitFor(() => expect(changeSessionCwd).toHaveBeenCalledWith('/work/hermes-desktop', undefined))
 
     rerender(<WorkspaceBarHarness changeSessionCwd={changeSessionCwd} currentCwd="/work/hermes-desktop/" portal />)
-    pressAndRelease(screen.getByRole('button', { name: 'Hermes Desktop' }))
-    fireEvent.click(await screen.findByRole('menuitem', { name: 'Hermes Desktop' }))
+    pressAndRelease(screen.getByRole('button', { name: 'Turing Desktop' }))
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Turing Desktop' }))
     expect(changeSessionCwd).toHaveBeenCalledTimes(1)
   })
 
@@ -241,7 +241,7 @@ describe('useWorkspaceStatusbarItem', () => {
       <WorkspaceBarHarness currentCwd="/work/hermes-desktop" focusedRuntimeId={null} portal primaryFocused={false} />
     )
 
-    pressAndRelease(screen.getByRole('button', { name: 'Hermes Desktop' }))
+    pressAndRelease(screen.getByRole('button', { name: 'Turing Desktop' }))
     expect(await screen.findByRole('menuitem', { name: 'Home' })).toBeTruthy()
     expect(screen.queryByRole('menuitem', { name: 'Docs Site' })).toBeNull()
     expect(screen.queryByRole('menuitem', { name: 'Change working directory' })).toBeNull()

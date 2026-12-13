@@ -1,6 +1,6 @@
 """Allowlisted public summary for ``hermes debug share`` (#46006).
 
-The public paste carries only values Hermes itself produces: versions, install kind, platform and
+The public paste carries only values Turing itself produces: versions, install kind, platform and
 toolset names, the KEY shape of config.yaml, and counts of warnings/errors by logger, exception
 class and HTTP status. Log lines and message text never take this path: subtractive redaction
 cannot recognise IPs, room IDs, display names or message bodies, so the public report is built

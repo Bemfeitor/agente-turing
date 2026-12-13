@@ -55,7 +55,7 @@ describe('isStableBundledStamp and isStableBundledDesktop', () => {
     ['Windows Store Stable MSIX (microsoft-store)', makeStableStamp({ updateMechanism: 'microsoft-store' })]
   ])('accepts %s', (_label, stamp) => {
     expect(isStableBundledStamp(stamp)).toBe(true)
-    expect(isStableBundledDesktop({ isPackaged: true, stamp, env: {}, argv: ['Hermes'] })).toBe(true)
+    expect(isStableBundledDesktop({ isPackaged: true, stamp, env: {}, argv: ['Turing'] })).toBe(true)
   })
 
   it.each([
@@ -81,7 +81,7 @@ describe('isStableBundledStamp and isStableBundledDesktop', () => {
           windowsVersion: '0.25.0.1',
           identity: {
             token: 'pr123',
-            displayName: 'Hermes Agent PR123',
+            displayName: 'Turing Agent PR123',
             appId: 'com.nousresearch.hermes-agent.pr123',
             appNamePascal: 'HermesAgentPR123',
             artifactNamePascal: 'HermesBundledPR123',
@@ -101,23 +101,23 @@ describe('isStableBundledStamp and isStableBundledDesktop', () => {
     ['External update mechanism', makeStableStamp({ updateMechanism: 'external' })]
   ])('rejects %s', (_label, stamp) => {
     expect(isStableBundledStamp(stamp)).toBe(false)
-    expect(isStableBundledDesktop({ isPackaged: true, stamp, env: {}, argv: ['Hermes'] })).toBe(false)
+    expect(isStableBundledDesktop({ isPackaged: true, stamp, env: {}, argv: ['Turing'] })).toBe(false)
   })
 
   it('rejects unpackaged dev launches and CI/automated launches', () => {
     const stable = makeStableStamp()
 
-    expect(isStableBundledDesktop({ isPackaged: false, stamp: stable, env: {}, argv: ['Hermes'] })).toBe(false)
-    expect(isStableBundledDesktop({ isPackaged: true, stamp: stable, env: { CI: '1' }, argv: ['Hermes'] })).toBe(false)
+    expect(isStableBundledDesktop({ isPackaged: false, stamp: stable, env: {}, argv: ['Turing'] })).toBe(false)
+    expect(isStableBundledDesktop({ isPackaged: true, stamp: stable, env: { CI: '1' }, argv: ['Turing'] })).toBe(false)
     expect(
-      isStableBundledDesktop({ isPackaged: true, stamp: stable, env: { GITHUB_ACTIONS: 'true' }, argv: ['Hermes'] })
+      isStableBundledDesktop({ isPackaged: true, stamp: stable, env: { GITHUB_ACTIONS: 'true' }, argv: ['Turing'] })
     ).toBe(false)
     expect(
       isStableBundledDesktop({
         isPackaged: true,
         stamp: stable,
         env: { HERMES_DESKTOP_USER_DATA_DIR: '/tmp/test-ud' },
-        argv: ['Hermes']
+        argv: ['Turing']
       })
     ).toBe(false)
     expect(
@@ -125,7 +125,7 @@ describe('isStableBundledStamp and isStableBundledDesktop', () => {
         isPackaged: true,
         stamp: stable,
         env: {},
-        argv: ['Hermes', '--remote-debugging-port=9222']
+        argv: ['Turing', '--remote-debugging-port=9222']
       })
     ).toBe(false)
   })

@@ -3,7 +3,7 @@ name: unreal-mcp
 description: Automate Unreal Engine editor scenes, actors, and renders.
 version: 1.0.0
 requires: Unreal Editor 5.8+ with the Unreal MCP plugin enabled and its server running
-author: Hermes Agent
+author: Turing Agent
 license: MIT
 tags: [unreal, unreal-engine, ue5, 3d, mcp, scenes, cinematics, lighting, gamedev]
 platforms: [linux, macos, windows]
@@ -15,7 +15,7 @@ metadata:
 
 # Unreal Engine MCP Skill
 
-Companion skill for an `unreal-engine` MCP server in Hermes. The
+Companion skill for an `unreal-engine` MCP server in Turing. The
 MCP server (Epic's official, experimental "Unreal MCP" plugin, internal id
 `ModelContextProtocol`) runs INSIDE the Unreal Editor process and exposes
 editor functionality as typed tools. This skill teaches how to drive it well:
@@ -39,7 +39,7 @@ code work — use the terminal; this skill is about the live editor).
 
 ## Prerequisites
 
-Two halves, in this order: the editor side must be up before Hermes connects.
+Two halves, in this order: the editor side must be up before Turing connects.
 
 ### One-time, editor side
 
@@ -59,7 +59,7 @@ Two halves, in this order: the editor side must be up before Hermes connects.
    To start manually instead, run `ModelContextProtocol.StartServer` in the
    editor console (backtick key).
 
-### One-time, Hermes side
+### One-time, Turing side
 
     hermes mcp add unreal-engine --url http://127.0.0.1:8000/mcp
 
@@ -71,8 +71,8 @@ real surface. If the
 user changed port/path in Editor Preferences, edit the `url` in
 `~/.hermes/config.yaml` under `mcp_servers.unreal-engine` to match.
 
-Do NOT use `ModelContextProtocol.GenerateClientConfig` for Hermes — that
-writes `.mcp.json`-style files for Claude Code/Cursor/etc. Hermes connects
+Do NOT use `ModelContextProtocol.GenerateClientConfig` for Turing — that
+writes `.mcp.json`-style files for Claude Code/Cursor/etc. Turing connects
 from `config.yaml` via that `mcp_servers.unreal-engine` entry.
 
 ### Every session
@@ -80,19 +80,19 @@ from `config.yaml` via that `mcp_servers.unreal-engine` entry.
 1. Launch Unreal Editor, wait for the project to finish loading; confirm the
    server started (Output Log shows the bind address, or run
    `ModelContextProtocol.StartServer` manually).
-2. Start the Hermes session. Tools register as `mcp_unreal_engine_*`. If
+2. Start the Turing session. Tools register as `mcp_unreal_engine_*`. If
    they're missing: editor wasn't up first — start it, then open a new
-   Hermes session.
+   Turing session.
 3. Sanity check: call `mcp_unreal_engine_list_toolsets` and confirm toolsets
    come back.
 
 ## The Tool Surface: Discovery, Not a Fixed List
 
 By default the plugin runs in **tool-search mode**: `tools/list` returns only
-three meta-tools, and every real tool is reached through them. Through Hermes
+three meta-tools, and every real tool is reached through them. Through Turing
 they appear as:
 
-| Hermes tool | Purpose |
+| Turing tool | Purpose |
 |---|---|
 | `mcp_unreal_engine_list_toolsets` | Names + descriptions of every registered toolset |
 | `mcp_unreal_engine_describe_toolset` | Full JSON schemas for one named toolset's tools |
@@ -139,7 +139,7 @@ Every Unreal task follows the same loop:
    server-side without breaking the serial rule
    (`references/advanced-workflows.md`).
 3. **NEVER issue overlapping calls.** Do not batch multiple
-   `mcp_unreal_engine_*` calls in one turn — Hermes runs batched calls
+   `mcp_unreal_engine_*` calls in one turn — Turing runs batched calls
    concurrently, and parallel calls against the game thread deadlock or
    fail. Strictly one call, await result, next call. This overrides the
    general parallel-tool-calls guidance.
@@ -217,7 +217,7 @@ Load on demand; keep SKILL.md-level rules in mind throughout.
 
 ## Pitfalls (top of mind — full list in references/pitfalls.md)
 
-- **Start order matters.** Editor + server up first, then the Hermes
+- **Start order matters.** Editor + server up first, then the Turing
   session. Missing `mcp_unreal_engine_*` tools = wrong order.
 - **One call at a time.** Serial game thread; no batching, no overlap.
 - **The editor UI freezes during each call.** That's by design (game-thread
@@ -225,7 +225,7 @@ Load on demand; keep SKILL.md-level rules in mind throughout.
 - **Modal dialogs block everything.** A tool call that opens (or collides
   with) a modal editor dialog stalls until a human dismisses it. If a call
   hangs indefinitely, tell the user to check the editor for a dialog.
-- **Timeouts on long operations.** Hermes' per-call default is 120 s; asset
+- **Timeouts on long operations.** Turing's per-call default is 120 s; asset
   imports, big level saves, and renders can exceed it. Raise
   `mcp_servers.unreal-engine.timeout` in `~/.hermes/config.yaml` for
   render/import-heavy sessions.

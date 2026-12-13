@@ -390,7 +390,7 @@ export function runDebugShare(owner: ResolvedOwner): Promise<DebugShareResponse>
 }
 
 // A backend from before the private debug share knows only the public-paste `consent` field, so it
-// refuses `nous_consent` with this 400. Nothing was uploaded; the fix is updating Hermes on that
+// refuses `nous_consent` with this 400. Nothing was uploaded; the fix is updating Turing on that
 // machine, not retrying. The current backend's own refusal names `nous_consent` and is not this.
 export function isPreNousDebugShareRefusal(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error ?? '')

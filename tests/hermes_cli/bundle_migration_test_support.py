@@ -31,7 +31,7 @@ def _init_source_repo(
     version: str = "0.24.0",
     with_remote_ref: bool = True,
 ) -> str:
-    """Create a real git checkout of a minimal Hermes source tree with origin/main."""
+    """Create a real git checkout of a minimal Turing source tree with origin/main."""
     repo.mkdir(parents=True, exist_ok=True)
     (repo / "hermes_cli").mkdir(parents=True, exist_ok=True)
     (repo / "hermes_cli" / "__init__.py").write_text(f'__version__ = "{version}"\n', encoding="utf-8")
@@ -89,7 +89,7 @@ def _seed_hermes_home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[
 
 
 def _fake_bundle_root(tmp_path: Path) -> Path:
-    bundle = tmp_path / "Applications" / "Hermes Agent.app" / "Contents" / "Resources" / "agent-payload" / "hermes-agent"
+    bundle = tmp_path / "Applications" / "Turing Agent.app" / "Contents" / "Resources" / "agent-payload" / "hermes-agent"
     bundle.mkdir(parents=True)
     (bundle / "install-stamp.json").write_text(
         json.dumps({"payload": "bundled", "distribution": "desktop-app", "updateMechanism": "electron-updater"}),

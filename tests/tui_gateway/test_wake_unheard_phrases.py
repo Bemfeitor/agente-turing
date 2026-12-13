@@ -12,7 +12,7 @@ from tui_gateway.transport import bind_transport, reset_transport
 
 
 class _DeafToJose:
-    """An armed engine that dropped Hermes's "hey josé": the model has no piece for É."""
+    """An armed engine that dropped Turing's "hey josé": the model has no piece for É."""
 
     frame_length = 1280
     last_match = None

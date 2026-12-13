@@ -7,7 +7,7 @@
 # their run/finish/log scripts are hermes-writable. They therefore must
 # not sit in the root scandir (/run/service), where a root s6-supervise
 # would execute them. Instead this service runs a nested s6-svscan AS
-# HERMES over its own scandir; every s6-supervise it spawns, and every
+# TURING over its own scandir; every s6-supervise it spawns, and every
 # gateway it supervises, runs as hermes.
 #
 # The scandir is created hermes-owned by cont-init.d/02-reconcile-profiles,

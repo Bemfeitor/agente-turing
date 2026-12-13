@@ -1,4 +1,4 @@
-"""Dashboard Hermes Console websocket tests."""
+"""Dashboard Turing Console websocket tests."""
 
 from __future__ import annotations
 

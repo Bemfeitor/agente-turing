@@ -46,7 +46,7 @@ def _token_status(source: str, source_label: str, creds: dict[str, Any]) -> dict
 
 
 def is_hermes_minted_anthropic_oauth(row: Any) -> bool:
-    """A pooled OAuth row Hermes minted (``hermes auth add anthropic``, the PKCE file's seed): the rows
+    """A pooled OAuth row Turing minted (``hermes auth add anthropic``, the PKCE file's seed): the rows
     this card's sign-in is made of, and the only rows its disconnect removes.
 
     ``claude_code`` rows belong to the claude-code card, ``env:*`` rows to the env-var leg below (which
@@ -60,7 +60,7 @@ def is_hermes_minted_anthropic_oauth(row: Any) -> bool:
 
 
 def _is_hermes_owned_anthropic_login(row: Any) -> bool:
-    """A usable pooled sign-in this card owns: a Hermes-minted OAuth row with an access token, not
+    """A usable pooled sign-in this card owns: a Turing-minted OAuth row with an access token, not
     marked dead, and not expired with nothing to refresh it."""
     from agent.credential_pool import STATUS_DEAD
 
@@ -105,7 +105,7 @@ def login_inherited_from_root(provider_id: str) -> bool:
 
 
 def _anthropic_pool_status() -> Optional[dict[str, Any]]:
-    """Status of the first Hermes-owned Anthropic sign-in in the credential pool, or None.
+    """Status of the first Turing-owned Anthropic sign-in in the credential pool, or None.
 
     ``hermes auth add anthropic`` writes ONLY the pool (never ``.anthropic_oauth.json``), so
     without this leg the card reads "Not connected" while that login serves every request (#130480).
@@ -127,7 +127,7 @@ def _anthropic_pool_status() -> Optional[dict[str, Any]]:
 
 
 def _anthropic_oauth_status() -> dict[str, Any]:
-    """Status for the "Anthropic Account" card: Hermes-managed PKCE credentials first,
+    """Status for the "Anthropic Account" card: Turing-managed PKCE credentials first,
     then the credential pool and registry-ordered env vars.
 
     Claude Code's ``~/.claude/.credentials.json`` is deliberately NOT read here; it has its own
@@ -139,7 +139,7 @@ def _anthropic_oauth_status() -> dict[str, Any]:
     except Exception:
         hermes_creds = None
     if hermes_creds and hermes_creds.get("accessToken"):
-        return _token_status("hermes_pkce", f"Hermes PKCE ({_get_hermes_oauth_file()})", hermes_creds)
+        return _token_status("hermes_pkce", f"Turing PKCE ({_get_hermes_oauth_file()})", hermes_creds)
 
     pool_status = _anthropic_pool_status()
     if pool_status is not None:
@@ -187,11 +187,11 @@ def _external_process_cli_command(provider_id: str, default: str) -> str:
     (its profile's ``process_command_env_vars`` override); others get ``default`` untouched.
 
     The first-token swap only fits defaults that are the provider CLI's own template (curated
-    rows like ``copilot login``). Plugin rows default to the *Hermes* command ``hermes auth add
+    rows like ``copilot login``). Plugin rows default to the *Turing* command ``hermes auth add
     <slug>``; swapping its first token mints a command neither CLI understands (``agy auth add
     <slug>``), so a ``hermes``-led default becomes the re-login every other surface names for these
     plugins: the CLI login the plugin declares (even beside an ``auth_handler``), which changes no
-    Hermes config (#136071), and survives verbatim only for a handler with no declared login."""
+    Turing config (#136071), and survives verbatim only for a handler with no declared login."""
     try:
         from hermes_cli.auth import PROVIDER_REGISTRY, get_external_process_provider_status
         pconfig = PROVIDER_REGISTRY.get(provider_id)
@@ -428,7 +428,7 @@ def _nous_sign_in_poller(session_id: str, sess: dict[str, Any]) -> None:
         with contextlib.suppress(Exception):
             gen.close()     # unwinds the suspended HTTP client if we leave early
     if completed:
-        # The install's Nous login changed: list its Hermes Cloud machines now, so they are saved
+        # The install's Nous login changed: list its Turing Cloud machines now, so they are saved
         # (and appear in every app) without anyone opening the Machines page first. Off this
         # thread: the sign-in's verdict never waits on, or fails with, the portal listing.
         threading.Thread(target=contextvars.copy_context().run, args=(cloud_machines.list_in_background,),

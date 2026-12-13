@@ -102,7 +102,7 @@ def _chat(client=None, **over):
 def _request(ttl="1h"):
     mark = {"type": "ephemeral", "ttl": ttl} if ttl == "1h" else {"type": "ephemeral"}
     return {"model": "claude-opus-4-7", "max_tokens": 8192, "stream": True,
-            "system": [{"type": "text", "text": "You are Hermes. " * 400, "cache_control": mark}],
+            "system": [{"type": "text", "text": "You are Turing. " * 400, "cache_control": mark}],
             "messages": [{"role": "user", "content": [{"type": "text", "text": "hi", "cache_control": mark}]}]}
 
 

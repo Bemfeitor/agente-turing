@@ -168,7 +168,7 @@ def test_declines_while_another_process_holds_the_auth_store_lock(tmp_path, monk
 
 @pytest.mark.platforms("posix")  # a reseed takes the store lock, which is flock
 def test_existing_lock_uncontended_still_reseeds(tmp_path):
-    """A store some Hermes process already locked keeps its auth.lock; with nobody holding it the
+    """A store some Turing process already locked keeps its auth.lock; with nobody holding it the
     re-seed takes it and proceeds."""
     auth = _write_auth(tmp_path, {"nous": _terminal_nous_state()})
     Path(auth).with_suffix(".lock").write_text("")
@@ -241,7 +241,7 @@ print("committed")
 @pytest.mark.platforms("posix")  # the lock primitive under test is flock
 def test_first_writer_race_keeps_the_concurrent_hermes_write(tmp_path):
     """No auth.lock exists yet (nothing has locked this store). The re-seed must still create and take
-    the store lock before reading: a Hermes writer that commits between the re-seed's read and its
+    the store lock before reading: a Turing writer that commits between the re-seed's read and its
     replace must either wait for it or be read by it, never have its row erased."""
     import subprocess
     import sys

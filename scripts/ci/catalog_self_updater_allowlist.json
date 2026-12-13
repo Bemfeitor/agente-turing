@@ -53,7 +53,7 @@
     "sha": "9aeb65628cb94adf8c709db8aa091a5d81a37bc1",
     "path": "scripts/build-index.mjs",
     "sha256": "cd12c6965b0ae35ba0f171a39d7b2ae26e31099456748cd30ddc9f5d6f0f058e",
-    "why": "repo-maintenance script that writes .well-known/agent-skills/index.json from the repo's own skills/*/SKILL.md; the raw.githubusercontent.com string is only the URL it records in that index, it fetches nothing, and Hermes never runs it (PR #157088)"
+    "why": "repo-maintenance script that writes .well-known/agent-skills/index.json from the repo's own skills/*/SKILL.md; the raw.githubusercontent.com string is only the URL it records in that index, it fetches nothing, and Turing never runs it (PR #157088)"
   },
   {
     "repo": "https://github.com/khaeransori/pstack-hermes",

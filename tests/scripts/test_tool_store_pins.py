@@ -166,7 +166,7 @@ def _store_at_other_pins(store: Path) -> Path:
 @pytest.mark.parametrize("named_by", ["HERMES_RUNTIME_DIR", "HERMES_HOME"])
 def test_faked_home_run_naming_the_account_store_never_provisions_other_pins_into_it(tmp_path, named_by):
     """A lane that passes the account's store explicitly, or inherits the agent shell's HERMES_HOME,
-    must not re-stage its checkout's pins over the ones the account's own Hermes runs on."""
+    must not re-stage its checkout's pins over the ones the account's own Turing runs on."""
     account, home = tmp_path / "account", tmp_path / "fakehome"
     store = account / ".hermes" / "tools"
     _matching_store(store)

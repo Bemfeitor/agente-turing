@@ -1,20 +1,20 @@
 ---
 sidebar_position: 10
 title: "语音模式"
-description: "与 Hermes Agent 进行实时语音对话 — CLI、Telegram、Discord（私信、文字频道和语音频道）"
+description: "与 Turing Agent 进行实时语音对话 — CLI、Telegram、Discord（私信、文字频道和语音频道）"
 ---
 
 # 语音模式
 
-Hermes Agent 支持在 CLI 和消息平台上进行完整的语音交互。通过麦克风与 Agent 对话，听取语音回复，并在 Discord 语音频道中进行实时语音对话。
+Turing Agent 支持在 CLI 和消息平台上进行完整的语音交互。通过麦克风与 Agent 对话，听取语音回复，并在 Discord 语音频道中进行实时语音对话。
 
-如需包含推荐配置和实际使用模式的实践指南，请参阅 [使用 Hermes 的语音模式](../../guides/use-voice-mode-with-hermes.md)。
+如需包含推荐配置和实际使用模式的实践指南，请参阅 [使用 Turing 的语音模式](../../guides/use-voice-mode-with-hermes.md)。
 
 ## 前提条件
 
 使用语音功能前，请确保已完成以下准备：
 
-1. **已安装 Hermes Agent** — 通过安装脚本（参见 [安装](../../getting-started/installation.md)）
+1. **已安装 Turing Agent** — 通过安装脚本（参见 [安装](../../getting-started/installation.md)）
 2. **已配置 LLM 提供商** — 运行 `hermes model` 或在 `~/.hermes/.env` 中设置首选提供商的凭据
 3. **基础设置正常** — 运行 `hermes` 验证 Agent 能够响应文字消息，再启用语音功能
 
@@ -39,7 +39,7 @@ Hermes Agent 支持在 CLI 和消息平台上进行完整的语音交互。通�
 ### Python 包
 
 通过 `hermes tools` 配置语音提供商。缺失的内置功能依赖由 PM 按策略和目标平台支持准备。
-如果选择的环境改变，请按提示重启 Hermes。
+如果选择的环境改变，请按提示重启 Turing。
 桌面包预装其支持的引擎；Docker 使用较小集合并关闭按需安装。
 不要修改签名载荷或系统 Python。手动开发环境参见[开发配置](../../developer-guide/contributing.md)。
 
@@ -138,7 +138,7 @@ hermes                # 启动交互式 CLI
 
 ### 回复指引
 
-当回复会被朗读而不是阅读时，Hermes 会在这一条消息上附加一条简短说明，让模型像说话一样作答：几句短句，不用表格或代码块，开始耗时较长的工具操作前用一句话预告，最后给出简短的口头答复。适用于：
+当回复会被朗读而不是阅读时，Turing 会在这一条消息上附加一条简短说明，让模型像说话一样作答：几句短句，不用表格或代码块，开始耗时较长的工具操作前用一句话预告，最后给出简短的口头答复。适用于：
 
 - CLI、TUI 或 Desktop 语音对话中的语音轮次；
 - 回复以音频发出的消息平台聊天（`/voice tts`、`/voice on` 下的语音消息，或聊天未设置 `/voice` 模式时的 `voice.auto_tts`）。
@@ -154,7 +154,7 @@ voice:
 
 ### 语音指令
 
-用你自己的话告诉 Hermes 在每次语音对话中如何与你交谈。它们随每个语音轮次发送（位于上面的回复指引之后，冲突时以它们为准），在 `gpt-live` 模式下也会追加到 GPT-Live 人设中。键入的消息不会带上它们。
+用你自己的话告诉 Turing 在每次语音对话中如何与你交谈。它们随每个语音轮次发送（位于上面的回复指引之后，冲突时以它们为准），在 `gpt-live` 模式下也会追加到 GPT-Live 人设中。键入的消息不会带上它们。
 
 ```yaml
 voice:

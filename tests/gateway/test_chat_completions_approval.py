@@ -138,7 +138,7 @@ async def test_exact_streamed_retry_replays_the_already_pending_approval(api, ow
     decisions = []
     owner.runner._handle_message = _canonical_approval_turn(owner, decisions)
     api._api_key = "pending-retry-key-long-enough"
-    headers = {"Authorization": "Bearer " + api._api_key, "X-Hermes-Session-Id": "retry-sse",
+    headers = {"Authorization": "Bearer " + api._api_key, "X-Turing-Session-Id": "retry-sse",
                "Idempotency-Key": "retry-once"}
     body = {"model": "hermes-agent", "stream": True, "messages": [{"role": "user", "content": "hi"}]}
     app = _create_app(api)
@@ -226,7 +226,7 @@ async def test_canonical_chat_stream_disconnect_stops_its_turn(api, owner, monke
         headers = {}
         if overlap:
             api._api_key = "test-stream-retry-key"
-            headers = {"Authorization": "Bearer " + api._api_key, "X-Hermes-Session-Id": "shared-stream",
+            headers = {"Authorization": "Bearer " + api._api_key, "X-Turing-Session-Id": "shared-stream",
                        "Idempotency-Key": "retry-once"}
         resp = await cli.post("/v1/chat/completions", json=body, headers=headers)
         assert resp.status == 200, await resp.text()

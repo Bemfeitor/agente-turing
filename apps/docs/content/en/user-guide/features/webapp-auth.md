@@ -1,17 +1,17 @@
 ---
 title: "Webapp Authentication"
-description: "Configure remote sign-in for the Hermes gateway Webapp and remote Desktop connections — Nous Portal OAuth, username/password, deployment session tokens, and self-hosted OIDC"
+description: "Configure remote sign-in for the Turing gateway Webapp and remote Desktop connections — Nous Portal OAuth, username/password, deployment session tokens, and self-hosted OIDC"
 ---
 
 # Webapp Authentication
 
-When the Hermes gateway serves the [Webapp](../desktop.md#use-the-desktop-workspace-from-a-browser) on loopback (`127.0.0.1`, `::1`, or `localhost`) with no `webapp.public_url`, `hermes webapp` opens it with a private one-use link — no sign-in gate is needed.
+When the Turing gateway serves the [Webapp](../desktop.md#use-the-desktop-workspace-from-a-browser) on loopback (`127.0.0.1`, `::1`, or `localhost`) with no `webapp.public_url`, `hermes webapp` opens it with a private one-use link — no sign-in gate is needed.
 
 The moment you make the Webapp reachable beyond loopback — by setting `webapp.host` to `0.0.0.0`, `::`, or a LAN/Tailscale IP, or by setting `webapp.public_url` for a reverse proxy or tunnel — the gateway engages its **sign-in gate**. Every browser request and WebSocket connection must authenticate against a configured sign-in provider, or the gateway refuses to start the Webapp listener.
 
 Four bundled sign-in providers ship out of the box:
 
-- **[Nous Research (OAuth)](#nous-research)** — recommended for internet-facing hosts, tunnels, and remote Hermes Desktop connections. Every sign-in is verified against your Nous account.
+- **[Nous Research (OAuth)](#nous-research)** — recommended for internet-facing hosts, tunnels, and remote Turing Desktop connections. Every sign-in is verified against your Nous account.
 - **[Username and password](#username-password)** — quickest option for a trusted LAN or VPN (no external identity provider). **Not suitable for direct public-internet exposure.**
 - **[Self-hosted OIDC](#self-hosted-oidc)** — bring your own OpenID Connect identity provider (Keycloak, Authentik, Zitadel, Authelia, Auth0, Okta, Google, etc.). Suitable for public-internet exposure when fronted by a conformant OIDC server.
 - **[Deployment session token](#deployment-session-token)** — for secret-managed, token-only deployments (Nix/agenix, headless remote Desktop connections) using `HERMES_DASHBOARD_SESSION_TOKEN`.
@@ -88,14 +88,14 @@ hermes webapp --host 0.0.0.0
 
 See the full [Keycloak worked example](#worked-example-keycloak) below.
 
-## One owner per Hermes [#one-owner-per-hermes]
+## One owner per Turing [#one-owner-per-hermes]
 
-Hermes is a personal agent with one owner. Sign-in only decides whether a browser or remote app may open the Webapp; it never creates a second identity. **Everyone who signs in acts as you**: they see and resume the same chats, share the same memory, drive the same agent with the same tools, and get the same terminal on this machine. There are no per-user chat lists, memories, or permissions inside one profile, and none are planned.
+Turing is a personal agent with one owner. Sign-in only decides whether a browser or remote app may open the Webapp; it never creates a second identity. **Everyone who signs in acts as you**: they see and resume the same chats, share the same memory, drive the same agent with the same tools, and get the same terminal on this machine. There are no per-user chat lists, memories, or permissions inside one profile, and none are planned.
 
-To give several people Hermes, give each person their own:
+To give several people Turing, give each person their own:
 
 - **[Agent](../profiles.md)**, for people who trust each other on one host: `hermes profile create <name>` gives that person their own config, chats, memory, and skills. Agents multiplexed on the default gateway share its Webapp and sign-in, and anyone signed in can switch between them. To give an agent its own Webapp port and sign-in, mark it `gateway.standalone: true` so it runs its own gateway and configure its own `webapp:` and sign-in settings. Even then, an agent is separate, not a sandbox: agents under one OS user can read each other's files through the terminal and file tools.
-- **Instance**, when people must not reach each other's data: a separate OS user, container, VM, or machine running its own Hermes with its own sign-in. This is the boundary [SECURITY.md](https://github.com/NousResearch/hermes-agent/blob/main/SECURITY.md) §2.2 names for keeping people's data apart.
+- **Instance**, when people must not reach each other's data: a separate OS user, container, VM, or machine running its own Turing with its own sign-in. This is the boundary [SECURITY.md](https://github.com/NousResearch/hermes-agent/blob/main/SECURITY.md) §2.2 names for keeping people's data apart.
 
 Which sign-in providers can admit more than one account:
 
@@ -104,10 +104,10 @@ Which sign-in providers can admit more than one account:
 | Username/password (`basic`) | One: the configured username |
 | Nous Portal (`nous`) | One: the Nous account that registered this Webapp |
 | Deployment session token (`session-token`) | One provisioned token |
-| Self-hosted OIDC (`self-hosted`) | **Every account your IdP lets into the app**; Hermes cannot tell how many |
+| Self-hosted OIDC (`self-hosted`) | **Every account your IdP lets into the app**; Turing cannot tell how many |
 | Third-party provider plugin | Unknown, unless the plugin sets `single_account = True` |
 
-When the sign-in gate engages with a provider that can admit more than one account, the gateway logs a warning once at startup, `hermes doctor` shows it under **Dashboard Sign-in**, and Desktop's **Web Access** pane shows it while the Webapp is served. The warning stays even when your IdP app is limited to one account, because Hermes cannot see that setting. Restrict the app to yourself in the IdP, or give each person their own profile or instance.
+When the sign-in gate engages with a provider that can admit more than one account, the gateway logs a warning once at startup, `hermes doctor` shows it under **Dashboard Sign-in**, and Desktop's **Web Access** pane shows it while the Webapp is served. The warning stays even when your IdP app is limited to one account, because Turing cannot see that setting. Restrict the app to yourself in the IdP, or give each person their own profile or instance.
 
 ## When the sign-in gate engages
 
@@ -121,11 +121,11 @@ There is **no `--insecure` or unauthenticated public-bind mode**. Any non-loopba
 
 ### Fail-closed semantics
 
-If the sign-in gate would engage but **no** `DashboardAuthProvider` is configured, Hermes **fails closed** — it never serves an unauthenticated remote Webapp:
+If the sign-in gate would engage but **no** `DashboardAuthProvider` is configured, Turing **fails closed** — it never serves an unauthenticated remote Webapp:
 
 - When the gateway's Webapp listener is refused, the gateway still runs and serves local native clients (CLI, TUI, local Desktop) on loopback, while keeping the Webapp off. Run `hermes webapp --status` to see the exact reason and fix it, then restart the gateway (`hermes gateway restart`).
 - The gateway reads sign-in provider settings from **its own** environment, `~/.hermes/.env`, `~/.hermes/config.yaml`, and `<gateway_home>/webapp/sign-in-registration.json`. Credentials given only to a separate process do not reach the gateway.
-- When a sign-in refusal stops a gated listener from starting at all, Hermes prints the exact reason on stderr and exits with:
+- When a sign-in refusal stops a gated listener from starting at all, Turing prints the exact reason on stderr and exits with:
   - **`78` (`EX_CONFIG`)** when configuration decided the refusal (missing provider settings). Generated systemd units (`RestartPreventExitStatus=78`) and launchd services stop restarting until you fix the config and run `hermes gateway start`.
   - **`1`** when a restart may register a provider (a non-bundled plugin that could register a provider failed to load, or plugin loading had not finished). Generated units retry automatically.
 
@@ -161,7 +161,7 @@ hermes webapp --host 0.0.0.0
 hermes webapp register
 ```
 
-Native Hermes Desktop's **Settings → Web Access** writes the same `<gateway_home>/webapp/sign-in-registration.json` file, so registrations created from the CLI and from Desktop stay in sync.
+Native Turing Desktop's **Settings → Web Access** writes the same `<gateway_home>/webapp/sign-in-registration.json` file, so registrations created from the CLI and from Desktop stay in sync.
 
 ### Managing registrations in Nous Portal
 
@@ -190,7 +190,7 @@ dashboard:
 
 For a self-hosted homelab or VPN setup without an external identity provider, the bundled `plugins/dashboard_auth/basic` plugin registers a `DashboardAuthProvider` named `basic` that authenticates with a **username and password**.
 
-Sessions are HMAC-signed tokens minted by the server itself (no database, no external IdP). Password hashing uses stdlib `scrypt`. The signing key is bound to the configured username and password, so changing either immediately ends every existing session. Logging out revokes that session (and its renewals) via `dashboard_auth/basic-revoked-sessions.json` in the Hermes home.
+Sessions are HMAC-signed tokens minted by the server itself (no database, no external IdP). Password hashing uses stdlib `scrypt`. The signing key is bound to the configured username and password, so changing either immediately ends every existing session. Logging out revokes that session (and its renewals) via `dashboard_auth/basic-revoked-sessions.json` in the Turing home.
 
 :::warning[Use on trusted networks only — not the public internet]
 Username/password protects a single shared credential with no external identity provider, MFA, or per-user accounts. Use it only on a **trusted LAN** or behind a **VPN** (such as Tailscale). For any internet-facing Webapp, use [Nous Research](#nous-research) or [Self-hosted OIDC](#self-hosted-oidc) instead.
@@ -251,9 +251,9 @@ Any plugin can register a custom password provider (for LDAP bind, a credentials
 
 ## Deployment session token [#deployment-session-token]
 
-The bundled `plugins/dashboard_auth/session_token` plugin makes `HERMES_DASHBOARD_SESSION_TOKEN` a first-class gated-mode credential for secret-managed, token-only deployments (such as Nix/agenix provisioning `HERMES_DASHBOARD_SESSION_TOKEN=file:<path>` and Hermes Desktop remote connections configured with **Session token** auth).
+The bundled `plugins/dashboard_auth/session_token` plugin makes `HERMES_DASHBOARD_SESSION_TOKEN` a first-class gated-mode credential for secret-managed, token-only deployments (such as Nix/agenix provisioning `HERMES_DASHBOARD_SESSION_TOKEN=file:<path>` and Turing Desktop remote connections configured with **Session token** auth).
 
-When `HERMES_DASHBOARD_SESSION_TOKEN` is provisioned, the provider registers automatically and constant-time-compares presented credentials on both REST (`X-Hermes-Session-Token` or `Authorization: Bearer`, with Bearer winning if both are sent; only this provider accepts `X-Hermes-Session-Token`) and WebSockets (`/api/ws?token=`). There is **no browser login flow**: `/login` displays a note explaining the token channel instead of sign-in buttons, and the provider is excluded from auto-SSO redirects.
+When `HERMES_DASHBOARD_SESSION_TOKEN` is provisioned, the provider registers automatically and constant-time-compares presented credentials on both REST (`X-Turing-Session-Token` or `Authorization: Bearer`, with Bearer winning if both are sent; only this provider accepts `X-Turing-Session-Token`) and WebSockets (`/api/ws?token=`). There is **no browser login flow**: `/login` displays a note explaining the token channel instead of sign-in buttons, and the provider is excluded from auto-SSO redirects.
 
 :::warning[Treat the token like a password]
 The provisioned token grants full access to whoever holds it. Provision it from a secret manager (never a Nix store path) and rotate by redeploying the secret. There is no per-user identity behind it — for browser access or internet-facing hosts, prefer [Nous Research](#nous-research) or [Self-hosted OIDC](#self-hosted-oidc).
@@ -314,11 +314,11 @@ dashboard:
 | `HERMES_DASHBOARD_OIDC_CLIENT_SECRET` | `dashboard.oauth.self_hosted.client_secret` | Optional secret for confidential clients (always layered on top of PKCE; keep in `.env` or secret store rather than `config.yaml`) |
 | `HERMES_DASHBOARD_OIDC_SCOPES` | `dashboard.oauth.self_hosted.scopes` | Default: `openid profile email` |
 
-In your IdP, register an Authorization Code + PKCE (`S256`) client and add `<webapp.public_url>/auth/callback` (or `http://<host>:<port>/auth/callback`) as an allowed redirect URI. Leave `client_secret` blank for a public client; when set, Hermes authenticates at the token endpoint using `client_secret_post` if the IdP advertises it exclusively, otherwise HTTP Basic (RFC 6749 §2.3.1), while still sending PKCE.
+In your IdP, register an Authorization Code + PKCE (`S256`) client and add `<webapp.public_url>/auth/callback` (or `http://<host>:<port>/auth/callback`) as an allowed redirect URI. Leave `client_secret` blank for a public client; when set, Turing authenticates at the token endpoint using `client_secret_post` if the IdP advertises it exclusively, otherwise HTTP Basic (RFC 6749 §2.3.1), while still sending PKCE.
 
 ### Claims verification
 
-Every account your IdP admits acts as the machine owner ([one owner per Hermes](#one-owner-per-hermes)). Restrict the application to your own account in the IdP (for example Okta app assignment, Microsoft Entra "Assignment required", or a single-user Google Workspace assignment). Hermes warns at startup and in `hermes doctor` whenever `self-hosted` is configured because it cannot inspect your IdP's assignment rules.
+Every account your IdP admits acts as the machine owner ([one owner per Turing](#one-owner-per-hermes)). Restrict the application to your own account in the IdP (for example Okta app assignment, Microsoft Entra "Assignment required", or a single-user Google Workspace assignment). Turing warns at startup and in `hermes doctor` whenever `self-hosted` is configured because it cannot inspect your IdP's assignment rules.
 
 The plugin verifies the OIDC **ID token** (`RS256` / `ES256`) against the discovered `jwks_uri`, pinning `iss` and `aud` to your configured `issuer` and `client_id`. Time claims (`exp`/`nbf`/`iat`) allow `id_token_leeway` seconds of clock skew (default `60`; `0` for strict verification; invalid values fail closed to `0`). Claims map onto the session as:
 
@@ -344,7 +344,7 @@ The access token is treated as opaque. Endpoint URLs must be HTTPS (loopback `ht
   "clients": [
     {
       "clientId": "hermes-webapp",
-      "name": "Hermes Agent Webapp",
+      "name": "Turing Agent Webapp",
       "enabled": true,
       "publicClient": true,
       "standardFlowEnabled": true,
@@ -410,7 +410,7 @@ When `webapp.public_url` is set:
 - **Callback URL:** OAuth redirects use `<webapp.public_url>/auth/callback` verbatim (ignoring `X-Forwarded-Prefix`, so path prefixes baked into `webapp.public_url` are never doubled).
 - **Host / Origin guard:** The exact hostname (and port, if non-default) in `webapp.public_url` is added to the HTTP `Host` and WebSocket `Origin` allowlist. Wildcards and suffix matches are never accepted, preserving DNS-rebinding protection.
 - **Auth gate always engages for non-loopback public hosts:** Even when `webapp.host` stays on `127.0.0.1` (for a reverse proxy on the same machine), a non-loopback `webapp.public_url` turns on the sign-in gate and refuses to start without a configured auth provider.
-- **Canonical host redirect:** If a user begins `/auth/login` or `/auth/native/authorize` on an alias hostname, Hermes redirects to the same sign-in path on the `webapp.public_url` host so cookies land on the callback host.
+- **Canonical host redirect:** If a user begins `/auth/login` or `/auth/native/authorize` on an alias hostname, Turing redirects to the same sign-in path on the `webapp.public_url` host so cookies land on the callback host.
 - **Validation:** `webapp.public_url` must be a valid `http://` or `https://` URL with no embedded credentials, query string, or fragment; invalid values keep the Webapp listener off.
 
 ### `dashboard.trusted_proxies`
@@ -432,7 +432,7 @@ dashboard:
 ```
 
 - **Loopback proxies are trusted automatically.** If nginx, Caddy, or Tailscale Serve runs on the same machine and proxies to `http://127.0.0.1:9120`, you do not need to list `127.0.0.1` in `trusted_proxies`.
-- **Proxies in another container or host** must be listed explicitly by exact IP or a bounded CIDR for a dedicated proxy network. Hermes rejects `*`, `0.0.0.0/0`, and `::/0`.
+- **Proxies in another container or host** must be listed explicitly by exact IP or a bounded CIDR for a dedicated proxy network. Turing rejects `*`, `0.0.0.0/0`, and `::/0`.
 - Only trusted peers may supply `X-Forwarded-Proto` (which controls the `Secure` flag on session and PKCE cookies) and `X-Forwarded-For` (used for password-login rate limits, native sign-in caps, and auth audit log IPs). Without a trusted-proxy entry, clients behind that proxy share the proxy's rate-limit bucket and audit entries log the proxy IP.
 
 ### Example: Tailscale Serve
@@ -473,7 +473,7 @@ All cookies use `Path=/`. The `Secure` flag is enabled whenever the Webapp is re
 ## Logout
 
 - **Single browser:** sign out from the Webapp UI (`POST /auth/logout`), which clears the session cookies and redirects to `/login` (and calls the provider's revocation hook when supported).
-- **Every browser at once:** run `hermes webapp --sign-out` on the host. It closes active Webapp sockets (including Agent Screen viewers), revokes one-use loopback links, and forces every browser logged in through the sign-in gate to sign in again. Native Hermes apps (Desktop / mobile) that signed in on their own stay signed in.
+- **Every browser at once:** run `hermes webapp --sign-out` on the host. It closes active Webapp sockets (including Agent Screen viewers), revokes one-use loopback links, and forces every browser logged in through the sign-in gate to sign in again. Native Turing apps (Desktop / mobile) that signed in on their own stay signed in.
 
 ## Audit log
 
@@ -481,7 +481,7 @@ Every login start, success, failure, session-verify failure, and `peer_control` 
 
 ## Custom providers [#custom-providers]
 
-To plug in a custom OAuth, OIDC, or password identity provider, write a Hermes plugin that registers a `DashboardAuthProvider`:
+To plug in a custom OAuth, OIDC, or password identity provider, write a Turing plugin that registers a `DashboardAuthProvider`:
 
 ```python
 # ~/.hermes/plugins/dashboard-auth-myidp/__init__.py
@@ -506,8 +506,8 @@ Multiple providers can be registered side by side; `/login` lists all of them so
 Important provider hooks and flags:
 
 - **Logout & refresh replay:** Override `revoke_access_session(access_token=...)` when access tokens can outlive refresh tokens (logout passes the access-token cookie too). Set `refresh_reuse_detection = False` when a used refresh token stays valid, so the gate's 30-second refresh replay cache never serves a rotation revoked by logout.
-- **Native-app bearer isolation:** Behind the Webapp sign-in gate, a standalone bearer token (`Authorization: Bearer` or WebSocket `?token=`) is accepted only when no browser login on that listener could hold it, preventing cookie tokens from bypassing `hermes webapp --sign-out`. Three classes qualify: tokens minted by that listener's `/auth/native/*` flow, the deployment session token (`HERMES_DASHBOARD_SESSION_TOKEN` while `session-token` is enabled), and tokens issued directly by an IdP to a native app. For the last case, override `issued_to_native_app(token=...) -> bool` (only that same provider's `verify_session` may then accept the token; `/auth/native/refresh` refuses it; exceptions fail closed to `False`). The bundled Nous provider returns `True` for Portal machine passes (`hdk_` Desktop, `hmb_` mobile, or `act` claim derived from a Hermes install login) matching its portal URL and `client_id`, and `False` for browser (`acg_`) tokens.
-- **Single-account declaration:** Set `single_account = True` only when the provider itself can never admit more than one account. Left unset, Hermes surfaces the multi-account owner warning at startup, in `hermes doctor`, and in Desktop's **Web Access** pane ([one owner per Hermes](#one-owner-per-hermes)).
+- **Native-app bearer isolation:** Behind the Webapp sign-in gate, a standalone bearer token (`Authorization: Bearer` or WebSocket `?token=`) is accepted only when no browser login on that listener could hold it, preventing cookie tokens from bypassing `hermes webapp --sign-out`. Three classes qualify: tokens minted by that listener's `/auth/native/*` flow, the deployment session token (`HERMES_DASHBOARD_SESSION_TOKEN` while `session-token` is enabled), and tokens issued directly by an IdP to a native app. For the last case, override `issued_to_native_app(token=...) -> bool` (only that same provider's `verify_session` may then accept the token; `/auth/native/refresh` refuses it; exceptions fail closed to `False`). The bundled Nous provider returns `True` for Portal machine passes (`hdk_` Desktop, `hmb_` mobile, or `act` claim derived from a Turing install login) matching its portal URL and `client_id`, and `False` for browser (`acg_`) tokens.
+- **Single-account declaration:** Set `single_account = True` only when the provider itself can never admit more than one account. Left unset, Turing surfaces the multi-account owner warning at startup, in `hermes doctor`, and in Desktop's **Web Access** pane ([one owner per Turing](#one-owner-per-hermes)).
 
 ## Non-interactive (bearer-token) auth
 
@@ -517,12 +517,12 @@ The bundled **drain** provider (`plugins/dashboard_auth/drain`) uses this mechan
 
 ## Peer passes (`/api/peer`)
 
-A provider can accept **peer passes** (`supports_peer_pass = True` + `verify_peer_pass(token=...)`): short-lived tokens minted for one agent that let another Hermes agent call this agent's API server through the gateway listener without holding `API_SERVER_KEY`:
+A provider can accept **peer passes** (`supports_peer_pass = True` + `verify_peer_pass(token=...)`): short-lived tokens minted for one agent that let another Turing agent call this agent's API server through the gateway listener without holding `API_SERVER_KEY`:
 
 - `/api/peer/<path>` forwards to the gateway API server on loopback and attaches the API server key; `/api/peer/p/<profile>/<path>` targets a specific agent (matching the API server's `/p/<profile>/` naming, where `hermes` is the default agent unless an agent has that name).
 - Permissions are scoped per route:
   - `agents:message` covers what `hermes peer` uses in the agent's Bot Chat only (health, capabilities, finding/creating/reading Bot Chat, plain/streaming turns, and runs). Turns execute with the agent's tools (terminal included), so a messaging pass lets its holder ask the agent to perform tasks, while overriding model, system prompt, or history requires `agents:control`.
-  - `agents:control` includes messaging in any session plus run approvals, clarify/steer/resolve-unknown, session listing/fork/messages/model/rename/delete, scheduled jobs (which keep running after the pass expires), models/skills/toolsets, and chat completions/responses. Only `agents:control` may set or receive `X-Hermes-Session-Key`.
+  - `agents:control` includes messaging in any session plus run approvals, clarify/steer/resolve-unknown, session listing/fork/messages/model/rename/delete, scheduled jobs (which keep running after the pass expires), models/skills/toolsets, and chat completions/responses. Only `agents:control` may set or receive `X-Turing-Session-Key`.
 - Every chat turn and run is attributed to the verified pass holder regardless of the request body.
 - Non-allowlisted paths (including `/api/cron/fire`, platform event intake, RoomLink grants, and `/health/detailed`) are never forwarded.
 - A sleeping or restarting gateway returns `503` with `Retry-After`; a request dropped after receipt returns `502 peer_gateway_dropped` with no retry hint.

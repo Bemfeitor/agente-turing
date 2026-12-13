@@ -258,7 +258,7 @@
         {
           "id": "hermes-1",
           "kind": "cloud",
-          "label": "Hermes 1",
+          "label": "Turing 1",
           "url": "https://a1.agents.nousresearch.com",
           "authMode": "oauth",
           "org": "team-a",
@@ -809,7 +809,7 @@
         {
           "id": "hermes-1",
           "kind": "cloud",
-          "label": "Hermes 1",
+          "label": "Turing 1",
           "url": "https://a1.agents.nousresearch.com",
           "authMode": "oauth",
           "org": "team-a",

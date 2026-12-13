@@ -117,7 +117,7 @@ finally:
 '''
 MARKER = '''try:  {header}
     """``{old}`` moved to ``{new}``. A release checks that this file exists; nothing loads it."""
-    raise ImportError("{old} moved to {new} when this checkout was updated; restart Hermes to load it")
+    raise ImportError("{old} moved to {new} when this checkout was updated; restart Turing to load it")
 finally:
     pass
 '''

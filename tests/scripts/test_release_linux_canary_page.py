@@ -98,7 +98,7 @@ def test_insert_linux_rows_preserves_pr1_intro_appinstaller_row_and_sibling_sect
 
     page = _render_canary_page(tag, base_url, include_linux=False, with_marker=True)
     intro = (
-        "<p><strong>Hermes Agent Canary — nightly preview builds.</strong> "
+        "<p><strong>Turing Agent Canary — nightly preview builds.</strong> "
         "Installs side by side with Stable and shares <code>~/.hermes/</code>.</p>\n"
     )
     appinstaller_row = (
@@ -106,7 +106,7 @@ def test_insert_linux_rows_preserves_pr1_intro_appinstaller_row_and_sibling_sect
         f'<td><a href="{base_url}/releases/win32/canary/canary.appinstaller">'
         'App Installer (automatic updates)</a></td></tr>\n'
     )
-    page = page.replace("<h2>Hermes Desktop</h2>", f"{intro}<h2>Hermes Desktop</h2>", 1)
+    page = page.replace("<h2>Turing Desktop</h2>", f"{intro}<h2>Turing Desktop</h2>", 1)
     page = page.replace("<tr><td>Windows</td>", appinstaller_row + "<tr><td>Windows</td>", 1)
 
     updated = downloads_page.insert_linux_rows_into_channel_page(
@@ -121,8 +121,8 @@ def test_insert_linux_rows_preserves_pr1_intro_appinstaller_row_and_sibling_sect
     assert "<!-- hermes-linux-rows -->" not in updated
     assert _meta_build_tags(updated) == [tag]
     assert updated.index(appinstaller_row) < updated.index(x64_key) < updated.index(arm64_key)
-    assert updated.index(arm64_key) < updated.index("<h2>Hermes Light (remote-only client)</h2>")
-    assert updated.endswith(page[page.index("<h2>Hermes Light (remote-only client)</h2>"):])
+    assert updated.index(arm64_key) < updated.index("<h2>Turing Light (remote-only client)</h2>")
+    assert updated.endswith(page[page.index("<h2>Turing Light (remote-only client)</h2>"):])
 
 
 @pytest.mark.parametrize(

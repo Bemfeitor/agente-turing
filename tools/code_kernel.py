@@ -147,7 +147,7 @@ def run_cell(request, execution_count):
 '''
 
 KERNEL_RUNNER_SOURCE = f'''\
-"""Auto-generated Hermes session-kernel runner. One exec cell per request."""
+"""Auto-generated Turing session-kernel runner. One exec cell per request."""
 import contextlib
 import io
 import json
@@ -709,7 +709,7 @@ def _spawn(kernel: SessionKernel, *, child_python: str, child_cwd: str,
     from tools.code_execution_tool import generate_hermes_tools_module
     kernel.tmpdir = tempfile.mkdtemp(prefix="hermes_kernel_")
     kernel.rpc_token = secrets.token_urlsafe(32)
-    kernel.sentinel = "@@HERMES-KERNEL-" + secrets.token_urlsafe(16) + "@@"
+    kernel.sentinel = "@@TURING-KERNEL-" + secrets.token_urlsafe(16) + "@@"
     rpc_endpoint = _bind_rpc_socket(kernel)
     for name, src in (("hermes_tools.py", generate_hermes_tools_module(list(sandbox_tools))),
                       ("hermes_kernel_runner.py", KERNEL_RUNNER_SOURCE)):

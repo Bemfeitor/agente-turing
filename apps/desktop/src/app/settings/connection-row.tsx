@@ -62,7 +62,7 @@ interface ConnectionActions {
 }
 
 interface ConnectionRowProps extends ConnectionActions {
-  /** The Hermes Cloud account and machine behind a connection Hermes saved automatically. */
+  /** The Turing Cloud account and machine behind a connection Turing saved automatically. */
   cloudOrigin?: CloudConnectionOrigin
   isCurrent: boolean
   kindMeta: ConnectionKindMeta
@@ -205,7 +205,7 @@ function CloudMachinePill({ origin }: { origin: CloudConnectionOrigin }) {
 }
 
 /** Reachability as the shared status grammar: online green, pending amber, unreachable the soft red
- *  that makes a machine Hermes cannot reach stand out. */
+ *  that makes a machine Turing cannot reach stand out. */
 const REACHABILITY_TONE: Record<ConnectionStatus, ConnectionTone> = {
   offline: 'destructive',
   online: 'success',
@@ -215,7 +215,7 @@ const REACHABILITY_TONE: Record<ConnectionStatus, ConnectionTone> = {
 type ConnectionTone = 'destructive' | 'muted' | 'success' | 'warn'
 
 /** The one status a saved row shows (HADESK-627): a dot and its label, right-aligned before the
- *  row menu. A Hermes Cloud row speaks its machine's lifecycle (Running, Sleeping, …), which is
+ *  row menu. A Turing Cloud row speaks its machine's lifecycle (Running, Sleeping, …), which is
  *  what the sidebar and the machine's own page read; every other saved row speaks reachability. */
 function ConnectionStatusIndicator({
   cloudOrigin,

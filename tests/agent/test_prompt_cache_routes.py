@@ -1,4 +1,4 @@
-"""Hermes learns how each route really caches, from the usage it already receives (no probes).
+"""Turing learns how each route really caches, from the usage it already receives (no probes).
 
 Invariants: (a) never read back after two attempts -> no-cache: no keep-alives, and an explicit route
 stops sending markers; (b) two hits that re-wrote the prefix -> no keep-alives; (c) two early misses ->

@@ -45,7 +45,7 @@ class _Entry:
 
 
 # One core name imported plainly, and one pair of names behind a try whose fallback is the OLD module; the
-# public MemoryProvider import is a plain one too. hermes_state_wal is a real Hermes top-level, so the
+# public MemoryProvider import is a plain one too. hermes_state_wal is a real Turing top-level, so the
 # parser counts it as core.
 PLUGIN = """\
 from agent.memory_provider import MemoryProvider

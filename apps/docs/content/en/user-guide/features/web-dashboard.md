@@ -1,25 +1,25 @@
 ---
 sidebar_position: 15
-title: "Hermes Web Dashboard"
+title: "Turing Web Dashboard"
 sidebar_label: "Web Dashboard (Deprecated)"
-description: "Deprecated browser-based administration panel — replaced by the gateway Webapp (hermes webapp) and Hermes Desktop"
+description: "Deprecated browser-based administration panel — replaced by the gateway Webapp (hermes webapp) and Turing Desktop"
 ---
 
-# Hermes Web Dashboard
+# Turing Web Dashboard
 
 :::warning[Deprecated — slated for removal]
 The standalone web dashboard (`hermes dashboard`) is **deprecated and being removed**. Use the gateway's
-[Webapp](../desktop.md#use-the-desktop-workspace-from-a-browser) (`hermes webapp`) or [Hermes Desktop](../desktop.md)
+[Webapp](../desktop.md#use-the-desktop-workspace-from-a-browser) (`hermes webapp`) or [Turing Desktop](../desktop.md)
 instead, and configure remote sign-in with [Webapp Authentication](./webapp-auth.md) (`hermes webapp register` /
 `hermes webapp password`).
 
 To migrate an existing dashboard backend to the gateway, preview the move with
 `hermes gateway migrate --backends --apply --dry-run` (see
 [Moving a dashboard backend to the gateway](#moving-a-dashboard-backend-to-the-gateway)). `hermes serve` is also
-deprecated for hosting chats: the gateway is the supported backend for Hermes Desktop, the Webapp, and the mobile apps.
+deprecated for hosting chats: the gateway is the supported backend for Turing Desktop, the Webapp, and the mobile apps.
 :::
 
-The web dashboard is a legacy browser-based UI for managing your Hermes Agent installation.
+The web dashboard is a legacy browser-based UI for managing your Turing Agent installation.
 
 :::tip
 For remote sign-in on new setups, use [Webapp Authentication](./webapp-auth.md) (`hermes webapp register`). If you also want Nous Portal to wire up the model and tool gateway, see [Nous Portal](../../integrations/nous-portal.md).
@@ -96,7 +96,7 @@ the dedicated server, routes that take an agent selector, `/api/fs/*` and
 the agent's own terminal and file tools can still reach sibling agents
 (`~/.hermes/profiles/*`). Different auth per agent's server
 does not change that. To keep people's data apart (family members,
-customers, teams), run each tenant's Hermes as a **separate OS user** or in
+customers, teams), run each tenant's Turing as a **separate OS user** or in
 a **separate container**. See [SECURITY.md](https://github.com/NousResearch/hermes-agent/blob/main/SECURITY.md) §2.2.
 :::
 
@@ -117,16 +117,16 @@ across agents with its own filter).
 
 ## Prerequisites
 
-FastAPI, Uvicorn, and the platform PTY helper are core Hermes dependencies.
+FastAPI, Uvicorn, and the platform PTY helper are core Turing dependencies.
 The `web` extra adds exact constraints for the HTTP stack. The `pty` extra is
 empty because its dependencies are already core. Standard PM setup includes
 `web` through `all`.
 
-If these dependencies are damaged, run `hermes pm repair` and restart Hermes.
+If these dependencies are damaged, run `hermes pm repair` and restart Turing.
 For source setup, use the [PM developer workflow](../../reference/package-management.md#developer-workflow).
 Messaging and voice extras are separate requests, not implied by `all`.
 
-When you run `hermes dashboard` without the dependencies, it will tell you what to install. If the frontend hasn't been built yet, it builds automatically on first launch with the Node and pnpm Hermes provisions.
+When you run `hermes dashboard` without the dependencies, it will tell you what to install. If the frontend hasn't been built yet, it builds automatically on first launch with the Node and pnpm Turing provisions.
 
 The Chat tab is part of every `hermes dashboard` launch — the embedded browser chat pane (running the TUI over PTY/WebSocket) is always available, with no extra flag required.
 
@@ -165,7 +165,7 @@ it, and a stale heartbeat renders nothing rather than a spurious alert.
 
 ### Chat
 
-The **Chat** tab embeds the full Hermes TUI (the same interface you get from `hermes --tui`) directly in the browser. Everything you can do in the terminal TUI — slash commands, model picker, tool-call cards, markdown streaming, clarify/sudo/approval prompts, skin theming — works identically here, because the dashboard is running the real TUI binary and rendering its ANSI output through [xterm.js](https://xtermjs.org/) with its WebGL renderer for pixel-perfect cell layout.
+The **Chat** tab embeds the full Turing TUI (the same interface you get from `hermes --tui`) directly in the browser. Everything you can do in the terminal TUI — slash commands, model picker, tool-call cards, markdown streaming, clarify/sudo/approval prompts, skin theming — works identically here, because the dashboard is running the real TUI binary and rendering its ANSI output through [xterm.js](https://xtermjs.org/) with its WebGL renderer for pixel-perfect cell layout.
 
 **How it works:**
 
@@ -180,7 +180,7 @@ The **Chat** tab embeds the full Hermes TUI (the same interface you get from `he
 
 **Session switcher (right rail):** the Chat tab carries its own ChatGPT-style conversation list in a thin right rail beside the terminal, so you can swap conversations without leaving the page. The rail stacks the model picker on top and the session list directly below it; the terminal takes up most of the screen. The list shows your most recent sessions for the active agent — title (falling back to a message preview), relative last-active time, message count, and the source channel for non-CLI sessions. Click any row to resume it in place (the terminal respawns with that conversation's history); the active session is highlighted. **New chat** starts a fresh session, and a refresh control re-pulls the list. The rail is read-only for switching — delete, rename, export, and bulk cleanup still live on the **Sessions** tab. On narrow screens it folds into a slide-over panel.
 
-**Workspace picker:** a fresh chat starts wherever the dashboard process was launched — useless when you are driving Hermes from a phone and want it in `~/code/foo`. The rail's **workspace** selector lists the same directories the Desktop sidebar knows: your explicit projects (`hermes projects`) and every discovered git repository (session-derived plus the `desktop.repo_scan_roots` scan), most recently active first, with an **Other path…** entry for anything else. The choice is remembered per agent and applies to the next **New chat** (a resumed session keeps its own working directory); the rescan button re-walks the discovery roots on the host, so a repo you just cloned over SSH shows up without a restart. A path that no longer exists is refused with an error instead of silently starting in the launch directory. Backed by `GET /api/chat/workspaces` and the `cwd` parameter of the `/api/pty` WebSocket.
+**Workspace picker:** a fresh chat starts wherever the dashboard process was launched — useless when you are driving Turing from a phone and want it in `~/code/foo`. The rail's **workspace** selector lists the same directories the Desktop sidebar knows: your explicit projects (`hermes projects`) and every discovered git repository (session-derived plus the `desktop.repo_scan_roots` scan), most recently active first, with an **Other path…** entry for anything else. The choice is remembered per agent and applies to the next **New chat** (a resumed session keeps its own working directory); the rescan button re-walks the discovery roots on the host, so a repo you just cloned over SSH shows up without a restart. A path that no longer exists is refused with an error instead of silently starting in the launch directory. Backed by `GET /api/chat/workspaces` and the `cwd` parameter of the `/api/pty` WebSocket.
 
 **Prerequisites:**
 
@@ -190,11 +190,11 @@ The **Chat** tab embeds the full Hermes TUI (the same interface you get from `he
 
 Close the browser tab and the PTY is reaped cleanly on the server. Re-opening spawns a fresh session.
 
-To point [Hermes Desktop](#connecting-hermes-desktop-to-a-remote-backend) at a dashboard running on another machine instead of its own bundled backend, see the remote-backend section below.
+To point [Turing Desktop](#connecting-hermes-desktop-to-a-remote-backend) at a dashboard running on another machine instead of its own bundled backend, see the remote-backend section below.
 
-### Connecting Hermes Desktop to a remote backend
+### Connecting Turing Desktop to a remote backend
 
-Hermes Desktop normally launches its own local backend, but it can also attach to a dashboard running on a remote machine (a VM, a homelab box, etc.) via **Settings → Machines → Remote machine**. This is the most common source of "Desktop says the backend is ready but chat never works" reports, because Desktop's readiness check verifies less than the live chat connection actually needs.
+Turing Desktop normally launches its own local backend, but it can also attach to a dashboard running on a remote machine (a VM, a homelab box, etc.) via **Settings → Machines → Remote machine**. This is the most common source of "Desktop says the backend is ready but chat never works" reports, because Desktop's readiness check verifies less than the live chat connection actually needs.
 
 :::info[Prerequisite: a `hermes dashboard` must be running on the remote host]
 The "remote backend" Desktop connects to **is** a `hermes dashboard` process running on the remote machine — the same server this page documents. It has to be up and reachable before any of the steps below matter; Desktop attaches to it, it doesn't start it for you. Keep it running under `systemd`/`tmux`/etc. so it survives logout and reboots. The **gateway** (Telegram/Discord/Slack/etc.) is a *separate* long-running process — start it independently if you rely on messaging channels; it is not the thing the desktop app connects to.
@@ -255,9 +255,9 @@ dashboard:
   sessions: legacy   # gateway (default) | legacy (false/off/no also mean legacy); read once when serve starts
 ```
 
-On an agent that Hermes Cloud runs (the Portal sets `HERMES_HOSTING=nous_cloud`) the default is `legacy`: the dashboard keeps running its own chats, as before, unless that agent's config sets `dashboard.sessions: gateway`.
+On an agent that Turing Cloud runs (the Portal sets `HERMES_HOSTING=nous_cloud`) the default is `legacy`: the dashboard keeps running its own chats, as before, unless that agent's config sets `dashboard.sessions: gateway`.
 
-**Starting the dashboard starts a sessions-only gateway.** With the default, starting `hermes dashboard` or `hermes serve` starts this agent's gateway if none is running. A gateway the dashboard starts this way serves chats only: it does not connect the messaging platforms configured for the agent (Telegram, Discord, Slack and the rest) and does not run scheduled (cron) jobs on their schedule. **Run now** on the Cron page still works through it. It exits on its own once idle after the dashboard stops. If a gateway is already running (an installed gateway service, `hermes gateway run`, or the one Hermes Desktop starts), the dashboard uses it as it is, and if a gateway service is installed but stopped, the dashboard starts that service, which is the full gateway. Starting the full gateway later (an installed gateway service, `hermes gateway run`, Hermes Desktop, or `hermes webapp`) replaces the sessions-only one, so your bots and scheduled jobs come up. Set `dashboard.sessions: legacy` to keep the old behavior, where the dashboard runs chats itself and starts no gateway.
+**Starting the dashboard starts a sessions-only gateway.** With the default, starting `hermes dashboard` or `hermes serve` starts this agent's gateway if none is running. A gateway the dashboard starts this way serves chats only: it does not connect the messaging platforms configured for the agent (Telegram, Discord, Slack and the rest) and does not run scheduled (cron) jobs on their schedule. **Run now** on the Cron page still works through it. It exits on its own once idle after the dashboard stops. If a gateway is already running (an installed gateway service, `hermes gateway run`, or the one Turing Desktop starts), the dashboard uses it as it is, and if a gateway service is installed but stopped, the dashboard starts that service, which is the full gateway. Starting the full gateway later (an installed gateway service, `hermes gateway run`, Turing Desktop, or `hermes webapp`) replaces the sessions-only one, so your bots and scheduled jobs come up. Set `dashboard.sessions: legacy` to keep the old behavior, where the dashboard runs chats itself and starts no gateway.
 
 With `gateway`, each `/api/ws` socket is piped to that agent's gateway, which admits and runs every turn, so a turn keeps going when serve restarts or stops (except with `local_runtime.enabled` when serve started the managed local model server, which stops with serve). Serve starts the gateway when it starts and whenever a chat connects and none runs, and keeps it up while serve runs. A gateway you stop yourself stays stopped until a chat connects again; one serve started exits on its own once idle after serve stops. Hosted Bot rooms ride the same piped socket, so serve does not run its own hosted-room service beside the gateway.
 
@@ -366,7 +366,7 @@ Create and manage scheduled cron jobs that run agent prompts on a recurring sche
 
 ### Profiles
 
-Create and manage [agents](../profiles.md) — isolated Hermes instances with their own config, skills, and sessions.
+Create and manage [agents](../profiles.md) — isolated Turing instances with their own config, skills, and sessions.
 
 - **Profile cards** — each shows its model/provider, skill count, gateway state, description, and badges (active, default, alias)
 - **Create** — name + optional clone-from-default / clone-everything / no-bundled-skills, description, and model; the dedicated Profile Builder page (`/profiles/new`) offers the full flow (model, MCPs, skills)
@@ -427,7 +427,7 @@ onboards Telegram/Discord/etc. users to a paired gateway. Full parity with
 
 ### Channels
 
-Connect Hermes to any messaging platform from the browser — full parity with
+Connect Turing to any messaging platform from the browser — full parity with
 `hermes setup gateway`. The page lists every supported channel (Telegram,
 Discord, Slack, Matrix, Mattermost, WhatsApp, Signal, BlueBubbles/iMessage,
 Email, SMS/Twilio, Feishu/Lark, plus
@@ -444,7 +444,7 @@ the API server and webhook endpoints) with its live connection status; platforms
 
 A consolidated administration panel for installation-wide operations:
 
-- **Host** — live system stats: OS / kernel, architecture, hostname, Python and Hermes versions, CPU core count + utilization, memory, disk usage of the Hermes home, uptime, and load average. (CPU/memory/disk come from `psutil` when installed; identity fields are always shown.) The Hermes version shows an **update-status badge** (up to date / N commits behind) and a **Check for updates** button. When an update is available on a git install, an **Update now** button opens a confirmation dialog — showing how many commits you'll pull — before running `hermes update` in the background. On Docker/Nix installs the dashboard can't apply the update in place, so it shows the correct out-of-band command instead.
+- **Host** — live system stats: OS / kernel, architecture, hostname, Python and Turing versions, CPU core count + utilization, memory, disk usage of the Turing home, uptime, and load average. (CPU/memory/disk come from `psutil` when installed; identity fields are always shown.) The Turing version shows an **update-status badge** (up to date / N commits behind) and a **Check for updates** button. When an update is available on a git install, an **Update now** button opens a confirmation dialog — showing how many commits you'll pull — before running `hermes update` in the background. On Docker/Nix installs the dashboard can't apply the update in place, so it shows the correct out-of-band command instead.
 - **Nous Portal** — login status, the active inference provider, and the Tool Gateway routing table (which tools run via the Portal vs. locally), with a link to manage your subscription. Read-only mirror of `hermes portal`.
 - **Skill curator** — the background skill-maintenance status (active / paused, interval, last run) with pause/resume and a run-now button. Mirrors `hermes curator`.
 - **Gateway** — start, stop, and restart the messaging gateway, with live status (running/stopped, PID, state)
@@ -453,7 +453,7 @@ A consolidated administration panel for installation-wide operations:
 - **Operations** — run `doctor`, a security audit, create a backup, restore from a backup archive, update skills, show the system-prompt size breakdown, generate a support dump, or migrate config for retired settings. Each spawns a background action whose live log streams into the page.
 - **Checkpoints** — see the `/rollback` shadow store size and prune it
 - **Shell hooks** — list configured hooks with their consent + executable status, **create** a hook (event, command, matcher, timeout, with an opt-in consent grant), and remove one. Hooks run arbitrary commands, so the create form carries a security warning and the hook only fires after consent is granted.
-- **Move to a single Hermes** — shown only when an older Hermes server (`hermes dashboard` or `hermes serve`) still serves the selected agent's home, or when the last move needs reporting. See [Moving a dashboard backend to the gateway](#moving-a-dashboard-backend-to-the-gateway).
+- **Move to a single Turing** — shown only when an older Turing server (`hermes dashboard` or `hermes serve`) still serves the selected agent's home, or when the last move needs reporting. See [Moving a dashboard backend to the gateway](#moving-a-dashboard-backend-to-the-gateway).
 
 ![System admin page — host stats and Nous Portal status](/img/dashboard/admin-system-top.png)
 
@@ -471,7 +471,7 @@ The web dashboard reads and writes your `.env` file, which contains API keys and
 
 ## Reporting dashboard background services
 
-Hermes never installs a service for `hermes dashboard` or `hermes serve`, so any that run in the
+Turing never installs a service for `hermes dashboard` or `hermes serve`, so any that run in the
 background were set up by hand: a systemd unit copied from this page, a launchd plist, the Nix
 `hermes-backend` unit, the Docker image's `dashboard` slot or Compose sidecar, or a Desktop SSH
 backend. To list them and their current ownership:
@@ -487,7 +487,7 @@ label and plist; Nix-managed; s6 slot; container; Desktop; detached process; or 
 serves this home, the report ends with the command that shows the plan for moving it (see
 [Planning a move to the gateway](#planning-a-move-to-the-gateway-dry-run)). The report never
 stops, restarts or kills anything, never edits or writes a service file, unit, plist or ledger, and opens no network
-connection; it exits 0 even when a scan fails. Normal Hermes startup still runs first, as for any
+connection; it exits 0 even when a scan fails. Normal Turing startup still runs first, as for any
 `hermes` command: it creates the `HERMES_HOME` layout and a default `SOUL.md` if missing, records the
 install under `HERMES_HOME/installs/`, opens `logs/agent.log` and `logs/errors.log`, and prunes
 `cache/scratch`. Running backends are found by what they run, whatever the unit is called; units
@@ -506,7 +506,7 @@ hermes gateway migrate --backends --apply --dry-run --json   # the same plan as 
 The dry run prints what moving this home's old `hermes dashboard` / `hermes serve` backend onto the
 gateway's Webapp would do. The command itself changes nothing: no file, unit, plist, config, `.env` or
 process. It reads `GET /api/health` and, when sign-in is required, `GET /api/auth/providers` for
-interactive sign-in choices. A failed provider-list read leaves those choices unknown. A backend from Hermes before v2026.7.30 has no `/api/health`: the dry run then
+interactive sign-in choices. A failed provider-list read leaves those choices unknown. A backend from Turing before v2026.7.30 has no `/api/health`: the dry run then
 stops and says to restart that backend with the updated hermes, then run the dry run again. Without
 `--dry-run`, `--apply` makes the move (see
 [Moving a dashboard backend to the gateway](#moving-a-dashboard-backend-to-the-gateway)).
@@ -531,7 +531,7 @@ internet), the
 state of the gateway service and the
 Webapp bundle, how many turns are running on the old backend, and the steps in order. To find this
 out it probes the old backend on its address as above and reads `systemctl show` / `launchctl`
-and `/proc`; normal Hermes startup runs first, as for the report. Options: `--address HOST:PORT` (plan
+and `/proc`; normal Turing startup runs first, as for the report. Options: `--address HOST:PORT` (plan
 for one backend when several serve this home), `--keep-webapp-address` (keep an already enabled Webapp
 where it is), `--force-interrupt` (plan the move although a turn is running or a gateway runs outside its
 service), `--json`.
@@ -543,7 +543,7 @@ gateway would refuse, a public URL it would refuse, or the Webapp already enable
 system unit, Windows, or a host where the gateway cannot be a service). Exit 6 prints the steps to do
 it by hand, one per line, each `hermes` command naming this home (`hermes -p PROFILE ...`; for the default
 home `hermes -p default ...`, so an agent chosen with `hermes profile use` does not redirect it; under a
-Hermes root other than the standard one they also set it, e.g. `HERMES_HOME=/srv/team-hermes hermes -p work ...`, or
+Turing root other than the standard one they also set it, e.g. `HERMES_HOME=/srv/team-hermes hermes -p work ...`, or
 `$env:HERMES_HOME='C:\Teams\hermes'; hermes -p work ...` in PowerShell). They stop the old backend first, then install, start or restart the gateway by the line `hermes
 gateway status` prints (the steps quote it), and end with `hermes webapp --status`. A gateway that has just
 started takes a few seconds to serve the address; until then that prints "The gateway is not running", so
@@ -586,7 +586,7 @@ hermes gateway migrate --backends --status [--json]   # state of the last or ong
 #### What changes in the browser [#what-changes-in-the-browser]
 
 After a move, the old backend's address is served by the gateway's **Webapp**, the browser version of
-Hermes Desktop. The Web Dashboard is not served at that address any more, so its pages are not there:
+Turing Desktop. The Web Dashboard is not served at that address any more, so its pages are not there:
 Chat, Sessions, Files, Analytics, Models, Logs, Cron, Skills, Plugins, MCP, Channels, Webhooks, Pairing,
 Profiles, Config, Keys and System. The Webapp is a different interface with its own layout.
 
@@ -602,7 +602,7 @@ How you get in afterwards depends on the address (details in
 The dry run's last lines and the **Move** card with its confirmation say this before anything changes.
 The `hermes update` notice says that the address will serve the Webapp and points at the dry run.
 
-An agent that Hermes Cloud runs (the Portal sets `HERMES_HOSTING=nous_cloud`) is never moved: the dry run, `--apply` (also with `--force-interrupt`) and the **Move** card answer "This agent is run by Hermes Cloud, whose Portal uses its dashboard, so it is not moved to the gateway here." and change nothing (exit 6); `--restore` and `--status` work as usual.
+An agent that Turing Cloud runs (the Portal sets `HERMES_HOSTING=nous_cloud`) is never moved: the dry run, `--apply` (also with `--force-interrupt`) and the **Move** card answer "This agent is run by Turing Cloud, whose Portal uses its dashboard, so it is not moved to the gateway here." and change nothing (exit 6); `--restore` and `--status` work as usual.
 
 #### Keeping or restoring the dashboard [#keeping-or-restoring-the-dashboard]
 
@@ -615,7 +615,7 @@ An agent that Hermes Cloud runs (the Portal sets `HERMES_HOSTING=nous_cloud`) is
   prints where it cannot carry out the move itself) has no record to restore from.
 - **After a move, `hermes dashboard` cannot start on the gateway's port**: it names the gateway and exits
   78. Its message offers `--port <other>` to run it beside the gateway. A dashboard started that way is a
-  server of its own: a second copy of Hermes that runs its own chats, apart from the gateway, and
+  server of its own: a second copy of Turing that runs its own chats, apart from the gateway, and
   `hermes update` names a running one as an old backend again. The old unit stays stopped and disabled,
   so such a dashboard needs its own launcher.
 - **`--keep-webapp-address`** and a Webapp already enabled on another address decide where the *Webapp*
@@ -652,7 +652,7 @@ exactly (for example a `linked` unit), when a hand-started backend's start time 
 `config.yaml` or `.env` is a symbolic link (replace it with a copy first), when `backend_migration/` or
 `backend_migration.json` is a symbolic link (also for `--restore` and the rollback of an unfinished run: the
 backups would land outside the home; put a real folder or file in its place), when the gateway's unit or
-LaunchAgent of the same name belongs to another Hermes home, when a legacy `hermes.service` cannot be
+LaunchAgent of the same name belongs to another Turing home, when a legacy `hermes.service` cannot be
 replaced (a system-wide one, or one that serves another home or whose home cannot be read: remove it from the
 home it serves first), when a config backend other than the file one is selected
 (`HERMES_CONFIG_BACKEND`, for example `remote`: the backups and the undo cover `config.yaml` only; `--apply
@@ -741,7 +741,7 @@ backend, and the steps end and disable that task (`schtasks /End`, `schtasks /Ch
 the entry aside before `hermes gateway install`; they run as typed in PowerShell or Command Prompt. Every
 browser signs in once more afterwards.
 
-The dashboard's **System** page offers the same move as a **Move to a single Hermes** card. The card
+The dashboard's **System** page offers the same move as a **Move to a single Turing** card. The card
 appears only when an older server serves the home of the agent the dashboard manages, or when the
 last run needs reporting (rolled back, failed or still running); otherwise the page looks as before. It
 says what was found and what the move changes, shows the blockers in plain words, and asks for a
@@ -764,7 +764,7 @@ card shows names the agent. The card asks the server for the plan once per page 
 answers repeated loads for five minutes from one scan of this machine's processes and units, and
 starting a move or an undo always scans again.
 
-The card uses four routes, which other clients (Hermes Desktop's Web Access banner) use too:
+The card uses four routes, which other clients (Turing Desktop's Web Access banner) use too:
 `GET /api/gateway/migrate/backends/plan`, `POST .../apply`, `POST .../restore` and `GET .../status`.
 Each takes `?profile=NAME` and acts on that agent's home, or on the server's own home without it. A
 agent this server does not have gets a 404 with `"error": "unknown_profile"` and never falls back to
@@ -784,7 +784,7 @@ Where the command exits 6, the move is done by hand: [Docker and Compose](../doc
 [Windows](../windows-native.md#moving-a-dashboard-backend-to-the-gateway). There `--apply --detach` starts nothing
 either: it prints the same steps and exits 6. When the command exits 3 instead, something blocks the move and it
 prints no steps: fix what it names and run it again. After an update, `hermes update` names an old backend that
-still serves this agent and points at the dry run; it changes nothing itself. A backend still running a Hermes
+still serves this agent and points at the dry run; it changes nothing itself. A backend still running a Turing
 older than v2026.7.30 has no `/api/health`, so the dry run stops and says to restart that backend with the updated
 hermes first, then run the dry run again.
 
@@ -895,7 +895,7 @@ Returns a schema describing every config field — type, description, category, 
 
 ### PUT /api/config
 
-Saves a new configuration. Body: `{"config": {...}}`. The body is deep-merged over the saved file, so a key it leaves out is kept; to remove one, add `"unset"` with its key path, e.g. `{"config": {}, "unset": [["personalities", "poet"]]}`. Only one entry of `personalities` or `agent.personalities` can be unset; any other path refuses the whole request (422). Unset paths are removed before the merge, so unsetting an entry and sending it in `config` replaces it. A key path segment matches a YAML key by its text (`"42"` matches an unquoted `42:`). `GET /api/status` lists those blocks as `config_unset` (empty on a package-managed install); a backend without that field cannot remove keys. On a package-managed install (NixOS) every save is refused with 409, as Hermes does not write that `config.yaml`.
+Saves a new configuration. Body: `{"config": {...}}`. The body is deep-merged over the saved file, so a key it leaves out is kept; to remove one, add `"unset"` with its key path, e.g. `{"config": {}, "unset": [["personalities", "poet"]]}`. Only one entry of `personalities` or `agent.personalities` can be unset; any other path refuses the whole request (422). Unset paths are removed before the merge, so unsetting an entry and sending it in `config` replaces it. A key path segment matches a YAML key by its text (`"42"` matches an unquoted `42:`). `GET /api/status` lists those blocks as `config_unset` (empty on a package-managed install); a backend without that field cannot remove keys. On a package-managed install (NixOS) every save is refused with 409, as Turing does not write that `config.yaml`.
 
 ### GET /api/env
 
@@ -1043,8 +1043,8 @@ same auth gate as the rest of `/api/`.
 | `GET /api/hermes/update/check` | Report update availability (commits behind, install method) without applying. For git installs that are behind, also returns a `commits` list (`sha`, `summary`, `author`, `at`) of what's changed. `?force=1` busts the 24h cache (the check goes through the GitHub API, never `git fetch`) |
 | `GET /api/curator` · `PUT .../paused` · `POST .../run` | Skill-curator status + pause/resume + run |
 | `GET /api/portal` | Nous Portal auth + Tool Gateway routing (read-only) |
-| `GET /api/cloud/machines` · `POST /api/cloud/machines/refresh` | Hermes Cloud machines of this Hermes's own Nous sign-in (the default agent's: the Nous sign-in is global, so every `/api/cloud/*` route reads it whichever agent the request names): `{portalBaseUrl, canDisconnect: true, accounts: [{account: {id, userId, label, org, canCreate, canConnect, source: install}, machines: [{id, name, status, dashboardUrl, dashboardGatewayState, isSleeping, asleep, health, accountId, connectionId, missing, disconnected, self}], state, error, listedAt}], self: {machineId}}`. The GET reads cached listings and re-lists any older than 60 s in the background; refresh (body `{accountId?}`) re-lists first, joining a re-list already running for the account. A Nous sign-in completed on this gateway lists on its own. The Webapp reaches a saved machine through this gateway's relay for every request (a sleeping one wakes on it); a read marked `X-Hermes-Background: 1` (the Webapp's roster poll) answers `409 {error: "machine_asleep"}` instead of waking it. The header means nothing to this gateway's own routes. Each successful listing saves connectable machines as `cloud` connections (a hand-saved row at the same address is adopted: it keeps its kind and label and gains the machine link; the machine this gateway is, `self`, never; machines listed in `disconnectedCloudMachines` are skipped until reconnected or signed out) |
-| `GET /api/cloud/agents` | Hermes Cloud machines of this Hermes's own Nous sign-in (`?account=`, when given, must name it, else `404 unknown_account`): `{agents, org, account}`, or `{needsOrgSelection, orgs}` (pick with `?org=`). Not signed in → `409 portal_signin_required` |
+| `GET /api/cloud/machines` · `POST /api/cloud/machines/refresh` | Turing Cloud machines of this Turing's own Nous sign-in (the default agent's: the Nous sign-in is global, so every `/api/cloud/*` route reads it whichever agent the request names): `{portalBaseUrl, canDisconnect: true, accounts: [{account: {id, userId, label, org, canCreate, canConnect, source: install}, machines: [{id, name, status, dashboardUrl, dashboardGatewayState, isSleeping, asleep, health, accountId, connectionId, missing, disconnected, self}], state, error, listedAt}], self: {machineId}}`. The GET reads cached listings and re-lists any older than 60 s in the background; refresh (body `{accountId?}`) re-lists first, joining a re-list already running for the account. A Nous sign-in completed on this gateway lists on its own. The Webapp reaches a saved machine through this gateway's relay for every request (a sleeping one wakes on it); a read marked `X-Turing-Background: 1` (the Webapp's roster poll) answers `409 {error: "machine_asleep"}` instead of waking it. The header means nothing to this gateway's own routes. Each successful listing saves connectable machines as `cloud` connections (a hand-saved row at the same address is adopted: it keeps its kind and label and gains the machine link; the machine this gateway is, `self`, never; machines listed in `disconnectedCloudMachines` are skipped until reconnected or signed out) |
+| `GET /api/cloud/agents` | Turing Cloud machines of this Turing's own Nous sign-in (`?account=`, when given, must name it, else `404 unknown_account`): `{agents, org, account}`, or `{needsOrgSelection, orgs}` (pick with `?org=`). Not signed in → `409 portal_signin_required` |
 | `POST /api/cloud/agents/{id}/start` | Start one machine (`?account=`): `{agent}` with `lastError` / `statusChangedAt`, `200` running or `202` still starting. Portal refusals keep their status and code (`402` carries `minBalanceUsd`) |
 | `POST /api/cloud/agents/{id}/connect` | Reconnect one previously disconnected machine without waking it (`?account=`): clears its `disconnectedCloudMachines` entry and re-saves its connection atomically (re-listing if cached state is cold, errored, or not yet connectable), returning the refreshed `/api/cloud/machines` snapshot (`404 agent_not_found` / `409 not_connectable` / `409 busy` keep suppression intact) |
 | `POST /api/cloud/agents/{id}/token` | A machine pass from the account's sign-in (`?account=`; RFC 8693 exchange; `Cache-Control: no-store`), reused from the relay's pass cache until about 60 s before it expires, so repeat calls cost one portal exchange; body `{rejectedToken}` names a pass the machine just refused, which is re-minted instead of returned. Only for a machine the account's listing names (re-listed once when it does not) → else `404 invalid_target`; a re-list the portal fails is `502`, never `invalid_target`. A portal that does not allow it → `409 exchange_unsupported` |
@@ -1071,7 +1071,7 @@ Use `hermes webapp` to configure and serve authenticated remote access — do no
 - **Deployment session token (`HERMES_DASHBOARD_SESSION_TOKEN`):** see [Webapp Authentication → Deployment session token](./webapp-auth.md#deployment-session-token).
 - **Public URL (`webapp.public_url`), `dashboard.trusted_proxies`, custom `DashboardAuthProvider` plugins, bearer/drain auth, and `/api/peer` passes:** see [Webapp Authentication](./webapp-auth.md).
 
-For connecting Hermes Desktop to a remote machine, see [Desktop → Connecting to a remote backend](../desktop.md#connecting-to-a-remote-backend) and [Webapp Authentication](./webapp-auth.md).
+For connecting Turing Desktop to a remote machine, see [Desktop → Connecting to a remote backend](../desktop.md#connecting-to-a-remote-backend) and [Webapp Authentication](./webapp-auth.md).
 ## CORS
 
 The web server grants CORS, and accepts browser WebSocket upgrades, only for its own origin: a
@@ -1126,7 +1126,7 @@ The build is CPU- and memory-intensive (Vite 8's Rust-native Rolldown bundler pa
 
 ## Automatic Build on Update
 
-When you run `hermes update`, the web frontend is automatically rebuilt with the Node and pnpm Hermes provisions. This keeps the dashboard in sync with code updates. If the update cannot provision them (for example with lazy installs disabled), it skips the frontend build and `hermes dashboard` will build it on first launch.
+When you run `hermes update`, the web frontend is automatically rebuilt with the Node and pnpm Turing provisions. This keeps the dashboard in sync with code updates. If the update cannot provision them (for example with lazy installs disabled), it skips the frontend build and `hermes dashboard` will build it on first launch.
 
 ## Themes & plugins
 
@@ -1140,8 +1140,8 @@ Built-in themes:
 
 | Theme | Character |
 |-------|-----------|
-| **Hermes Teal** (`default`) | Dark teal + cream, system fonts, comfortable spacing |
-| **Hermes Teal (Large)** (`default-large`) | Same as default with 18px text and roomier spacing |
+| **Turing Teal** (`default`) | Dark teal + cream, system fonts, comfortable spacing |
+| **Turing Teal (Large)** (`default-large`) | Same as default with 18px text and roomier spacing |
 | **Nous Blue** (`nous-blue`) | Nous-branded blue accents with airy spacing |
 | **Midnight** (`midnight`) | Deep blue-violet, Inter + JetBrains Mono |
 | **Ember** (`ember`) | Warm crimson + bronze, Spectral serif + IBM Plex Mono |

@@ -28,7 +28,7 @@ _state: dict[str, tuple[int, int]] = {}
 _state_lock = threading.Lock()
 
 _STOP_NOTE = (
-    "The process is still running and has printed nothing new since your last check. Hermes has turned on "
+    "The process is still running and has printed nothing new since your last check. Turing has turned on "
     "notify_on_complete for it: when it exits, a message with its exit code and final output starts a new turn "
     "automatically, even after you end this turn. Do NOT call process_manage wait or poll on {sid} again, and do "
     "not sleep or loop to wait for it. If you have other work, do it now; otherwise end your turn with a one-line "
@@ -38,7 +38,7 @@ _STOP_NOTE = (
 # A finite turn never gets a later turn: its own stop gate hands the model the exit before the run ends.
 _FINITE_STOP_NOTE = (
     "The process is still running and has printed nothing new since your last check. This is a one-shot run: "
-    "when you end your turn, Hermes waits for {sid} and gives you its exit code and output before the run "
+    "when you end your turn, Turing waits for {sid} and gives you its exit code and output before the run "
     "finishes. Do NOT call process_manage wait or poll on it again; do other work or end your turn."
 )
 

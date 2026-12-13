@@ -146,7 +146,7 @@ class _MovingAuthServer:
         return {"client_id": "configured", "client_secret": self.configured_secret} if self.configured_client else {}
 
     def forget_binding_as_before_the_fix(self, *, connected_since: bool = True) -> None:
-        """Reduce the stored state to what a Hermes from before configured-client bindings wrote. Its
+        """Reduce the stored state to what a Turing from before configured-client bindings wrote. Its
         device login stamps an ``issuer`` on the client record, which its next connect rewrites away."""
         storage = HermesTokenStorage(self.name)
         storage._client_binding_path().unlink()
@@ -239,7 +239,7 @@ def test_configured_client_binding_covers_servers_without_prm_and_pre_binding_si
         srv = _MovingAuthServer(hermes_home, monkeypatch, name=name)
         srv.connect()
         storage = HermesTokenStorage(name)
-        storage._client_binding_path().unlink()  # the state a pre-binding Hermes left behind
+        storage._client_binding_path().unlink()  # the state a pre-binding Turing left behind
         client = json.loads(storage._client_info_path().read_text())
         client.pop("issuer")
         storage._client_info_path().write_text(json.dumps(client))
@@ -688,7 +688,7 @@ def test_configured_client_binding_is_never_replaced_by_evidence_from_a_concurre
 
 
 def test_configured_client_metadata_cached_before_its_server_was_recorded(hermes_home, monkeypatch) -> None:
-    """A ``.meta.json`` an older Hermes saved records no server. Its document is fetched again where the
+    """A ``.meta.json`` an older Turing saved records no server. Its document is fetched again where the
     issuer alone cannot name the bound server (origin-issued sibling servers), and gains the server at the
     next sign-in otherwise; either way the configured client keeps refreshing at its own server."""
     as1 = "https://as1.example.com"
@@ -746,7 +746,7 @@ def _stale_sibling_cache_then_sign_in(srv, tenant_a: str, tenant_b: str):
 
 def test_configured_client_grant_after_a_sign_in_over_a_stale_sibling_cache(hermes_home, monkeypatch) -> None:
     """A sign-in at the bound /tenant-b whose retried request failed leaves its fresh grant with an older
-    /tenant-a document on disk (labelled, or saved by a Hermes from before the label). The next start, or
+    /tenant-a document on disk (labelled, or saved by a Turing from before the label). The next start, or
     the running provider re-reading the grant, keeps that grant and refreshes it at /tenant-b; the
     configured secret never goes to /tenant-a."""
     as1 = "https://as1.example.com"
@@ -773,7 +773,7 @@ def test_configured_client_grant_after_a_sign_in_over_a_stale_sibling_cache(herm
 
 
 def test_configured_client_upgrade_with_an_unlabelled_sibling_cache(hermes_home, monkeypatch) -> None:
-    """A Hermes from before the label saved /tenant-a's origin-issued document. After the upgrade, a sign-in
+    """A Turing from before the label saved /tenant-a's origin-issued document. After the upgrade, a sign-in
     at /tenant-b whose retried request failed leaves that cache under the fresh grant: the refresh goes to
     /tenant-b, never to /tenant-a with the configured secret."""
     as1 = "https://as1.example.com"

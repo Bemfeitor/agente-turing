@@ -16,7 +16,7 @@ description: >-
   Desktop; on messaging platforms /rc replies "run /rc on the PC to pair". Phone uploads
   are written to ~/Downloads/Tether. A paired phone can only download files shared with it
   (its uploads, and media paths that appeared in messages sent to it), never anything under
-  the Hermes home, ~/.config/hermes-rc or a dot-folder, up to 400 MB. The pairing token and
+  the Turing home, ~/.config/hermes-rc or a dot-folder, up to 400 MB. The pairing token and
   TLS key are stored in ~/.config/hermes-rc. Python deps (qrcode, websockets) are declared in
   plugin.yaml; nothing is pip-installed at runtime. First use shows a link to the
   Tether APK on the project's GitHub releases. Shell commands: qrencode, tailscale ip,

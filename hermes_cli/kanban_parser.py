@@ -328,7 +328,7 @@ _SPECS = [
         _arg("reason", nargs="*", help="Reason/timing note (also appended as a comment)"),
         _arg("--until", metavar="ISO8601",
              help="Wake deadline (ISO8601, e.g. 2026-10-14T09:30+03:00); the dispatcher "
-                  "auto-promotes the task when it passes. No offset = the configured Hermes timezone."),
+                  "auto-promotes the task when it passes. No offset = the configured Turing timezone."),
         _bulk_ids("schedule"),
     ], help="Park one or more tasks in Scheduled (waiting on time, not human input)"),
     _cmd("unblock", [
@@ -462,7 +462,7 @@ def build_parser(parent_subparsers: argparse._SubParsersAction) -> argparse.Argu
     kanban_parser = parent_subparsers.add_parser(
         "kanban",
         help="Multi-profile collaboration board (tasks, links, comments)",
-        description="Durable SQLite-backed task board shared across Hermes profiles. "
+        description="Durable SQLite-backed task board shared across Turing profiles. "
                     "Tasks are claimed atomically, can depend on other tasks, and "
                     "are executed by a named profile in an isolated workspace. "
                     "See https://hermes-agent.nousresearch.com/docs/user-guide/features/kanban.",

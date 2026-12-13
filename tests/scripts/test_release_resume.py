@@ -136,7 +136,7 @@ def _darwin_receipt(commit=COMMIT):
     return {"schema": 2, "tag": "v1.0.2", "commit": commit, "releaseEpoch": EPOCH, "archive": CLAIM,
             "packages": [{"platform": "macos", "arch": "arm64", "tag": "v1.0.2", "commit": commit,
                           "version": "1.0.2", "teamId": "ABCDE12345", "identity": "com.nous.hermes",
-                          "artifact": {"url": f"{BASE}/releases/tag/{CLAIM}/Hermes-arm64.zip",
+                          "artifact": {"url": f"{BASE}/releases/tag/{CLAIM}/Turing-arm64.zip",
                                        "sha256": "c" * 64}}]}
 
 

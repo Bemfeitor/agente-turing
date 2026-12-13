@@ -81,8 +81,8 @@ def own_alias(python_exe: str) -> str | None:
 def alias_unavailable_message() -> str:
     return (f"Windows starts this Microsoft Store install at sign-in only through its app execution alias, "
             f"and the alias is turned off. Turn on Settings > Apps > Advanced app settings > "
-            f"App execution aliases > Hermes ({_alias_name()}.exe). Until then, the gateway starts when "
-            f"you open the Hermes desktop app.")
+            f"App execution aliases > Turing ({_alias_name()}.exe). Until then, the gateway starts when "
+            f"you open the Turing desktop app.")
 
 
 @dataclass(frozen=True)

@@ -7,7 +7,7 @@ resolves the profile's xAI credential, mints the short-lived client secret and b
 ``session.update`` (shared persona, the ``ask_hermes`` / ``steer_hermes`` / ``cancel_hermes``
 hand-off tools, VAD, audio formats), so the persona and the delegation contract are the same on
 every surface. This module owns the transport: the WebSocket, 16 kHz PCM16 microphone frames, 24 kHz
-PCM16 playback with barge-in flush, reconnects, the idle pause, and Hermes' replies spoken with
+PCM16 playback with barge-in flush, reconnects, the idle pause, and Turing's replies spoken with
 ``force_message`` (exact text, queued so one never cuts off another).
 
 The microphone and the speaker are injected per surface (``mic_factory``,
@@ -176,7 +176,7 @@ def _default_connect(url: str, token: str) -> Any:
 
     try:
         return connect(url, subprotocols=[Subprotocol(f"xai-client-secret.{token}")],
-                       additional_headers={"User-Agent": hermes_user_agent("Hermes-Agent")},
+                       additional_headers={"User-Agent": hermes_user_agent("Turing-Agent")},
                        open_timeout=10, max_size=2**22)
     except InvalidStatus as exc:
         status = exc.response.status_code
@@ -630,7 +630,7 @@ class GrokVoiceSession:
         return True
 
     def system_note(self, text: str) -> bool:
-        """Context for the voice model that starts no response (status of Hermes' work)."""
+        """Context for the voice model that starts no response (status of Turing's work)."""
         return self._send_event({
             "type": "conversation.item.create",
             "item": {"type": "message", "role": "system", "content": [{"type": "input_text", "text": text}]},

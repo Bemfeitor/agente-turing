@@ -539,7 +539,7 @@ def read_json_or_empty(path: str | Path) -> dict:
 def warn_if_credential_file_broadly_readable(path: str | Path, *, label: str = "", log: logging.Logger | None = None) -> bool:
     """Warn when a credential file is group/world-readable; True when a warning was emitted.
 
-    Hand-made secret files (or ones older Hermes wrote without an explicit mode) commonly end up
+    Hand-made secret files (or ones older Turing wrote without an explicit mode) commonly end up
     0o644 under the default umask; call this before loading any token/credential file. No-op on
     non-POSIX (Windows ACLs don't map onto group/other bits; st_mode there is synthesized), when
     the file is missing, or when permissions are already tight.
@@ -686,7 +686,7 @@ def _same_yaml_data(a: Any, b: Any) -> bool:
 
 
 def _reads_back_as(text: str, config: Any) -> bool:
-    """Whether *text* loads as *config*. Hermes' own reader (C parser, ~3 ms on the 2.4k-line
+    """Whether *text* loads as *config*. Turing's own reader (C parser, ~3 ms on the 2.4k-line
     example config) settles nearly every write; only a disagreement pays for the exact oracle,
     the round-trip loader that produced *config* (~80 ms), which alone keeps tags like ``!!str``."""
     with suppress(yaml.YAMLError):  # e.g. an application tag only the round-trip loader knows

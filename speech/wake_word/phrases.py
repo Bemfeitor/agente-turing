@@ -47,7 +47,7 @@ def wake_on(value: Any) -> bool:
 
 def _default_phrase(name: str) -> str:
     """An agent's phrase when it sets none: "hey hermes" for the default agent (Desktop shows it as
-    Hermes), "hey <name>" for a named agent."""
+    Turing), "hey <name>" for a named agent."""
     return "hey hermes" if name == "default" else f"hey {name}"
 
 
@@ -190,9 +190,9 @@ def wake_phrase_routes(cfg: dict[str, Any]) -> WakeRoutes:
     """What the listener spots and which agent each phrase wakes. The listener answers to its own
     agent's phrase. With profile routing on, every other wake-enabled agent answers to its own
     phrase too, wherever the listener was armed (Desktop arms one listener under whichever agent is
-    on screen), and the default agent (Hermes) answers to its phrase unless its own layer sets
+    on screen), and the default agent (Turing) answers to its phrase unless its own layer sets
     ``enabled`` off: unset (the wake word was only ever turned on with another agent on screen)
-    still reaches Hermes. A keyword two agents claim is settled by :func:`_unique_routes`, never
+    still reaches Turing. A keyword two agents claim is settled by :func:`_unique_routes`, never
     by which agent armed the listener."""
     from hermes_constants import get_hermes_home
     from hermes_cli.profiles import get_profile_dir

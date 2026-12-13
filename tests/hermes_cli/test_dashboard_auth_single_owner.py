@@ -1,4 +1,4 @@
-"""Hermes has one owner: a dashboard sign-in that can admit more than one account says so.
+"""Turing has one owner: a dashboard sign-in that can admit more than one account says so.
 
 Every account a sign-in admits acts as the owner (same chats, memory, agent, terminal), so a
 provider that cannot promise a single account (self-hosted OIDC, whose IdP decides who gets in, or
@@ -69,7 +69,7 @@ def test_gated_serve_warns_once_when_sign_in_can_admit_several_accounts(provider
     warnings = _gate_warnings(caplog)
     assert len(warnings) == 1, warnings
     assert f"through {provider.name} can admit more than one account" in warnings[0]
-    assert "acts as you" in warnings[0] and "own Hermes profile or instance" in warnings[0]
+    assert "acts as you" in warnings[0] and "own Turing profile or instance" in warnings[0]
 
 
 def test_single_account_sign_in_and_an_ungated_bind_stay_quiet(providers, caplog):

@@ -50,10 +50,10 @@ def _frozen_cwd(db, session_id) -> str:
 
 def restore(session_id: str) -> str | None:
     """Bring back the worktree a resumed session needs: when the session's cwd is a ``-w`` tree
-    Hermes recorded and a quit removed, recreate it at the same path, on its old branch when that
+    Turing recorded and a quit removed, recreate it at the same path, on its old branch when that
     survived. Call it before the client attaches, or every turn is refused ``workspace_unavailable``.
 
-    -> its path, or None when the session's directory exists or is not a tree Hermes recorded.
+    -> its path, or None when the session's directory exists or is not a tree Turing recorded.
     """
     cwd = ""
     from hermes_cli.main import _session_db

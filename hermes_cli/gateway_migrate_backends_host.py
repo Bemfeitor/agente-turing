@@ -7,7 +7,7 @@ home's config and ``.env``, the gateway's user service, lingering, the Webapp bu
 lightweight health and interactive-provider reads on the old address; and the changes the engine makes (config/``.env`` writes, the gateway service, the
 old backend's supervisor, a detached run). This module owns no decisions.
 
-Process identity comes from Hermes' own detection (``gateway_migrate_backends.collect_backends``,
+Process identity comes from Turing's own detection (``gateway_migrate_backends.collect_backends``,
 ``gateway.status``, ``dashboard_procs``), never from text matching on ``ps`` output.
 """
 
@@ -229,7 +229,7 @@ def _alive_markers(path, pid: int) -> Optional[int]:
 
 def _unit_file_syntax(path: str) -> Optional[str]:
     """Why *path* cannot be read the way systemd reads it, or None. systemd's EnvironmentFile= rules
-    (systemd.exec(5)) differ from a Hermes ``.env`` for continuation lines, backslashes, quotes and a
+    (systemd.exec(5)) differ from a Turing ``.env`` for continuation lines, backslashes, quotes and a
     ``#`` after the value, so a HERMES_HOME written with any of those is not guessed."""
     with contextlib.suppress(OSError, UnicodeDecodeError):
         lines = Path(path).read_text(encoding="utf-8-sig").splitlines()
@@ -704,7 +704,7 @@ class SystemHost:
                 save_env_value(key, value)
             os.chmod(env, 0o600)
             return None
-        with _env_write_lock(env), _staged_copy(env, expect, private=True) as staged:  # Hermes' .env writers wait
+        with _env_write_lock(env), _staged_copy(env, expect, private=True) as staged:  # Turing's .env writers wait
             for key, value in values.items():
                 save_env_value(key, value, env_path=staged)  # it keeps the copy's 0600
             os.chmod(staged, 0o600)  # a .env that did not exist: the writer's new file
@@ -746,7 +746,7 @@ class SystemHost:
         """None when ``GET /`` on *host:port* serves this install's Webapp bundle; else why not.
 
         Without sign-in ``/`` must be the bundle's own index.html (it references the build's entry
-        asset), never the "Hermes is unavailable" page. Behind sign-in ``/`` redirects to ``/login``,
+        asset), never the "Turing is unavailable" page. Behind sign-in ``/`` redirects to ``/login``,
         so the bundle is proven through its entry asset, which the gate serves publicly: it must come
         back byte for byte as built."""
         import hashlib
@@ -1019,7 +1019,7 @@ class SystemHost:
             else:
                 run_quietly(lambda: owner.refuse_foreign_systemd_unit(action, False))
         except SystemExit:
-            raise RuntimeError(f"refusing to {action} the gateway service: it belongs to another Hermes home "
+            raise RuntimeError(f"refusing to {action} the gateway service: it belongs to another Turing home "
                                f"({self.foreign_gateway_home()})") from None
 
     def gateway_preflight(self) -> Optional[str]:
@@ -1112,7 +1112,7 @@ class SystemHost:
 
     def live_manual_backend(self, port: int) -> Optional[dict]:
         """``{"pid", "start_time"}`` of a hand-started old backend of this home that listens on *port*
-        now (found by Hermes' own backend scan and the listener's pid), else None."""
+        now (found by Turing's own backend scan and the listener's pid), else None."""
         from hermes_cli.gateway_migrate_backends_plan import backend_address
         for item in self.backends():
             address = backend_address(list(item.argv))  # None: not a backend command line
@@ -1154,14 +1154,14 @@ class SystemHost:
 
     def windows_hidden_backend(self) -> Optional[str]:
         """Why a listener this user cannot identify keeps the plan from saying "nothing to migrate", else
-        None: a process inside the Hermes install whose command line is unreadable (elevated or another
+        None: a process inside the Turing install whose command line is unreadable (elevated or another
         session). Only where the no-wmic scan runs; with wmic the report stays main's."""
         from hermes_cli import gateway_migrate_backends_windows as w
         if not w.wmic_missing():
             return None
         import sys
         from hermes_constants import get_default_hermes_root
-        own = [str(get_default_hermes_root())]  # under it: Hermes; only the shared Python's folder: unidentified
+        own = [str(get_default_hermes_root())]  # under it: Turing; only the shared Python's folder: unidentified
         return w.hidden_listener_blocker(w.hidden_listeners([*own, str(Path(sys.executable).resolve().parent)], own))
 
     def windows_store_autostart(self) -> Optional[str]:
@@ -1425,7 +1425,7 @@ class SystemHost:
 
     def health_status(self, host: str, port: int) -> Optional[dict]:
         """One GET /api/health with one bounded timeout and no redirect followed: ``{"health": "missing"}``
-        on 401, 403 or 404 (a Hermes older than v2026.7.30), the JSON object on 200, else None."""
+        on 401, 403 or 404 (a Turing older than v2026.7.30), the JSON object on 200, else None."""
         from hermes_cli.url_utils import format_url_host
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
         request = urllib.request.Request(f"http://{format_url_host(host)}:{port}/api/health",
@@ -1441,7 +1441,7 @@ class SystemHost:
 
     def http_status(self, host: str, port: int) -> Optional[dict]:
         """Read sign-in state without invoking /api/status's install-ID or stale-record maintenance.
-        ``{"health": "missing"}`` when the backend answers 401, 403 or 404 there (a Hermes older than v2026.7.30)."""
+        ``{"health": "missing"}`` when the backend answers 401, 403 or 404 there (a Turing older than v2026.7.30)."""
         from hermes_cli.url_utils import format_url_host
         origin = f"http://{format_url_host(host)}:{port}"
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -1453,7 +1453,7 @@ class SystemHost:
             try:
                 data = read("/api/health")
             except urllib.error.HTTPError as exc:
-                # Hermes before v2026.7.30 has no /api/health: v2026.7.1-v2026.7.20 401 every /api/* path
+                # Turing before v2026.7.30 has no /api/health: v2026.7.1-v2026.7.20 401 every /api/* path
                 # outside their public list before routing (signed in or not), older ones 404 it. Since
                 # v2026.7.30 /api/health is in dashboard_auth.public_paths, which both auth gates use.
                 if exc.code in (401, 403, 404):

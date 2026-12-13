@@ -1,9 +1,9 @@
-"""What Hermes has learned about how each route really caches, across sessions.
+"""What Turing has learned about how each route really caches, across sessions.
 
 The prompt-cache clock assumes a route keeps what its API spec promises (the tier a marked request asks
 for, 30 minutes for an automatic cache). Some routes do not: a model that writes every call and never
 reads back, one that re-writes the whole prefix on every hit, an automatic cache that is gone in minutes.
-This store learns that from the usage Hermes already receives (normal responses and keep-alives; it
+This store learns that from the usage Turing already receives (normal responses and keep-alives; it
 never sends a probe) and the warmer and marker policy consult it at decision time.
 
 Key: ``(provider, normalized base_url, model, explicit|implicit)``, implicit = no ``cache_control`` markers.

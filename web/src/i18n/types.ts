@@ -139,7 +139,7 @@ export interface Translations {
     sharedMetricsOff?: string;
     sharedMetricsDetails?: string;
     sharedMetricsSaveFailed?: string;
-    /** Hermes Cloud "dashboard is moving" modal — optional, English fallback. */
+    /** Turing Cloud "dashboard is moving" modal — optional, English fallback. */
     dashboardMovingMeta?: string;
     dashboardMovingNotice?: string;
     dashboardMovingTitle?: string;

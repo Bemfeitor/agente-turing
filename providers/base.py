@@ -239,7 +239,7 @@ class ProviderProfile:
     # FIRST with the parsed CLI namespace; truthy = the plugin owned the action, falsy = built-in path.
     # ``refresh_credential(entry) -> Mapping | None``: the credential pool's refresh of a pooled OAuth
     # row — return the rotated fields (``access_token``, ``refresh_token``, ``expires_at_ms`` …) or raise.
-    # Both own their own token endpoints; Hermes passes no secrets beyond the pooled row itself.
+    # Both own their own token endpoints; Turing passes no secrets beyond the pooled row itself.
     # ``classify_api_error(error, *, status_code, error_code, message, body, model) -> Mapping | None``:
     # consulted by ``agent.error_classifier.classify_api_error`` for THIS provider's failures only, after
     # the generic ``transform_api_error_classification`` plugin hooks and before the built-in pipeline.
@@ -270,7 +270,7 @@ class ProviderProfile:
     # top-level fields rather than ignoring them.
     supports_prompt_cache_key: bool = False
 
-    # Longest prompt-cache tier this route actually keeps ("5m" | "1h"). Hermes clamps the requested
+    # Longest prompt-cache tier this route actually keeps ("5m" | "1h"). Turing clamps the requested
     # tier to it, and the prompt-cache clock declares the sent tier up to it; None leaves a 1h ask on
     # an Anthropic-wire gateway unproven (no keep-alive, compaction or cold-return pruning).
     # Config ``prompt_caching.route_ttl_ceilings`` overrides it per provider. Keyword-only so
@@ -280,7 +280,7 @@ class ProviderProfile:
     # The route's ``/models`` catalog says which models take explicit ``cache_control`` markers: a
     # model priced with a cache-write rate (``input_cache_write``) gets markers (Anthropic spec, the
     # tier asked for, up to ``prompt_cache_max_ttl``); one without caches automatically (OpenAI spec).
-    # Read from the catalog Hermes already fetches; when it is unreachable the built-in policy applies.
+    # Read from the catalog Turing already fetches; when it is unreachable the built-in policy applies.
     prompt_cache_markers_from_catalog: bool = field(default=False, kw_only=True)
 
     # Private replay carriers use a namespaced '<provider>.native_assistant' type

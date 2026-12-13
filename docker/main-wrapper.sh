@@ -118,5 +118,5 @@ case "$1" in
         ;;
 esac
 
-# Hermes subcommand pass-through.
+# Turing subcommand pass-through.
 drop hermes "$@"

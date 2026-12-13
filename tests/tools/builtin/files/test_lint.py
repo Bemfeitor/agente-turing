@@ -236,7 +236,7 @@ def test_managed_node_linter_pm_only_timeout_and_missing(tmp_path, monkeypatch):
         # Missing PM node -> skipped, never falls back to user PATH node.
         store.clear()
         r_miss = ops.linter.check(str(target))
-        assert r_miss.skipped is True and "Hermes-managed Node" in r_miss.message
+        assert r_miss.skipped is True and "Turing-managed Node" in r_miss.message
 
     # Keep import referenced for type checkers.
     assert callable(with_hermes_node_path)

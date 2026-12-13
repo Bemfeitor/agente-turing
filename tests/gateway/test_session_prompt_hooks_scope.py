@@ -23,7 +23,7 @@ from approval.gateway_wait import _ApprovalEntry
 
 
 class _HomeRecorder(Recorder):
-    """Also records the Hermes home the callback ran under."""
+    """Also records the Turing home the callback ran under."""
 
     def opened(self, **kwargs):
         super().opened(**kwargs, home=get_hermes_home())

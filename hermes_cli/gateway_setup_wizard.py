@@ -46,7 +46,7 @@ _PLATFORMS = [
              "help": "Your user ID from step 4 above (26 characters, not your @username)."},
             {"name": "MATTERMOST_HOME_CHANNEL",
              "prompt": "Home channel ID (for cron/notification delivery, or empty to set later with /sethome)",
-             "password": False, "help": "Channel ID where Hermes delivers cron results and notifications."},
+             "password": False, "help": "Channel ID where Turing delivers cron results and notifications."},
             {"name": "MATTERMOST_REPLY_MODE",
              "prompt": "Reply mode — 'off' for flat messages, 'thread' for threaded replies (default: off)",
              "password": False,
@@ -393,7 +393,7 @@ def _install_catalog_pick(row) -> list[dict]:
         _gw().print_warning(f"  {row.title} is not installed. {BLOCKED_SENTENCES[row.blocked]}")
         _gw().print_info(f"  Install it with: {row.install_command}")
         return []
-    question = f"  {row.title} is a plugin from the Hermes catalog. Install and enable it now?"
+    question = f"  {row.title} is a plugin from the Turing catalog. Install and enable it now?"
     if not _gw().prompt_yes_no(question, True):
         _gw().print_info(f"  Skipped. Install it later with: {row.install_command}")
         return []

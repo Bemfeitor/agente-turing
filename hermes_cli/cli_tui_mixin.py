@@ -77,9 +77,9 @@ def _approval_choice_label(choice: str) -> str:
 def _agent_name() -> str:
     try:
         from hermes_cli.skin_engine import get_active_skin
-        return get_active_skin().get_branding("agent_name", "Hermes")
+        return get_active_skin().get_branding("agent_name", "Turing")
     except Exception:
-        return "Hermes"
+        return "Turing"
 
 
 def _tn(key: str, count: int, **kwargs) -> str:
@@ -954,7 +954,7 @@ class CLITuiMixin:
         overlay_cleared = self._tui_clear_blocking_overlays(event)
         if overlay_cleared and not (self._agent_running and self.agent):
             return
-        # Realtime voice session: Ctrl+C ends the voice chat, not Hermes. Skipped when
+        # Realtime voice session: Ctrl+C ends the voice chat, not Turing. Skipped when
         # this press already cleared an overlay (that press falls through to the
         # agent interrupt, #14026).
         if not overlay_cleared and self._voice_realtime_handle_ctrl_c(event.app):  # ty: ignore[missing-attribute]
@@ -1125,7 +1125,7 @@ class CLITuiMixin:
         import signal as _sig
         from prompt_toolkit.application import run_in_terminal
         from hermes_cli.skin_engine import get_active_skin
-        agent_name = get_active_skin().get_branding("agent_name", "Hermes Agent")
+        agent_name = get_active_skin().get_branding("agent_name", "Turing Agent")
         msg = "\n" + t("cli.tui.suspended", agent_name=agent_name)
 
         def _suspend():

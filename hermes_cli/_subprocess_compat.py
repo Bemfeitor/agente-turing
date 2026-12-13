@@ -140,7 +140,7 @@ def restore_ambient_pythonpath(env: Mapping[str, str]) -> dict:
 
     No-boot-through-venv: the boot interpreter is the pm STORE python, whose
     imports arrive via ``PYTHONPATH=<repo>;<venv>/site-packages`` (it has no
-    editable install). The subprocess-env factories strip Hermes-owned
+    editable install). The subprocess-env factories strip Turing-owned
     PYTHONPATH entries so agent-run children on DIFFERENT interpreter
     versions never load the backend's C extensions — but a child that
     re-execs THIS interpreter (``sys.executable -m hermes_cli.main``) runs
@@ -335,7 +335,7 @@ NO_LAZY_FETCH_ENV = {"GIT_NO_LAZY_FETCH": "1"}
 
 # ``remote.<name>.uploadpack`` is a shell command git runs on THIS host for a local-path remote, and
 # git keeps the FIRST value it reads, so a command-scope override cannot outrank the repository's.
-# Only the command-line option does; internal fetch/ls-remote of a repository Hermes did not create
+# Only the command-line option does; internal fetch/ls-remote of a repository Turing did not create
 # pass it. (Over ssh the value names the remote-side program, so a custom remote path is not used.)
 # The option reaches neither a submodule fetch (those fetches also pass --no-recurse-submodules) nor
 # the lazy fetch of a partial clone (``noninteractive_repo_git_env`` sets GIT_NO_LAZY_FETCH).
@@ -368,7 +368,7 @@ _GIT_CONFIG_OVERRIDES = {
     "format.pretty": "medium",
     # Run as a shell command against each alternate on fetch; ``true`` advertises no extra tips.
     "core.alternateRefsCommand": "true",
-    # Hermes parses diff/log text; a repo's `color.ui`/`color.diff = always` wraps every line in ANSI
+    # Turing parses diff/log text; a repo's `color.ui`/`color.diff = always` wraps every line in ANSI
     # codes (the review pane then finds no `@@` hunk and shows nothing) and `diff.suppressBlankEmpty`
     # drops the ' ' marker on blank context lines. Command-scope config outranks the repo's own.
     "color.ui": "false",
@@ -546,7 +546,7 @@ def noninteractive_git_env(base: Mapping[str, str] | None = None) -> dict[str, s
     prompting), ``GCM_INTERACTIVE=Never`` (no Git Credential Manager dialog), and isolated git
     config: inherited ``GIT_CONFIG_*`` injection, global/system config, pagers, editors, fsmonitor,
     external diff and hooks are all disabled so a user's repo/global config cannot hang or mutate
-    Hermes's plumbing calls. ``core.sshCommand`` is pinned to ``ssh -o BatchMode=yes`` so the ssh
+    Turing's plumbing calls. ``core.sshCommand`` is pinned to ``ssh -o BatchMode=yes`` so the ssh
     child of a fetch/ls-remote fails instead of prompting — ssh bypasses ``stdin=DEVNULL`` and
     opens ``/dev/tty`` directly (#104591); an agent-authenticated ssh still succeeds, and an
     explicit user ``GIT_SSH_COMMAND`` env var still takes precedence over this config-layer pin.
@@ -556,7 +556,7 @@ def noninteractive_git_env(base: Mapping[str, str] | None = None) -> dict[str, s
     ``stdin=subprocess.DEVNULL``. Internal plumbing only — the agent-facing terminal tool has its
     own policy layer and visible PTY.
 
-    Hermes shells out to git from many non-interactive contexts — plugin install/update, profile
+    Turing shells out to git from many non-interactive contexts — plugin install/update, profile
     distribution staging, worktree base fetches, desktop review-pane fetch/push.
     When the remote is private, misconfigured, or requires auth, git's default behavior is to prompt on the
     inherited terminal (or via an askpass helper), which silently hangs the operation until its timeout — or
@@ -869,7 +869,7 @@ def _guarded_workspace(
     if resolved is None or resolved[1] < _MIN_WORKSPACE_GIT:
         return None
     git, version = resolved
-    # Transport of a workspace Hermes did not create (its automatic fetch/ls-remote, a lazy fetch): an
+    # Transport of a workspace Turing did not create (its automatic fetch/ls-remote, a lazy fetch): an
     # empty GIT_PROXY_COMMAND skips the repository's ``core.gitProxy``, and GIT_ALLOW_PROTOCOL overrides
     # its ``protocol.*.allow`` for ``ext::`` URLs and ``remote.<name>.vcs`` helpers. A caller's own
     # values are kept; plugin and profile clones and user-clicked pushes use noninteractive_git_env.
@@ -1075,7 +1075,7 @@ def _process_start_time(pid: int) -> int | None:
 
 
 def _text_names_hermes(text: str) -> bool:
-    r"""True when *text* names Hermes at a path-segment / token boundary.
+    r"""True when *text* names Turing at a path-segment / token boundary.
 
     A bare ``"hermes" in text`` substring test would also match unrelated processes whose paths
     merely contain the letters (``...\shermesa\...``) — the false-positive class this prevents.
@@ -1085,7 +1085,7 @@ def _text_names_hermes(text: str) -> bool:
 
 
 def _process_command_is_hermes(pid: int) -> bool:
-    """Best-effort check that *pid* currently runs Hermes code."""
+    """Best-effort check that *pid* currently runs Turing code."""
     try:
         import psutil
 
@@ -1100,7 +1100,7 @@ def _process_command_is_hermes(pid: int) -> bool:
 def pid_is_hermes(pid: int, *, expected_start_time: int | None = None) -> bool:
     """Whether it is safe to use ``taskkill`` for *pid*.
 
-    The PID must be valid, currently exist, and identify a Hermes process. When the caller captured
+    The PID must be valid, currently exist, and identify a Turing process. When the caller captured
     a start-time fingerprint before the destructive action, the live process must still have the
     same ``(pid, start_time)`` identity. Any ambiguity fails closed.
     """

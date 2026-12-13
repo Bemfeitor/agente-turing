@@ -45,7 +45,7 @@ def test_glyph_layout_scrollback_is_width_independent(monkeypatch, modern):
     start = rows.index("**Planning the change**")
     assert rows[start - 1] == "─" * 40 and rows[start + 1] == "I will read calc.py first.", rows
     assert rows[start + 2] == thought[0], rows
-    assert rows[next(i for i, r in enumerate(rows) if r.startswith("☤ Hermes")) - 1] == "─" * 40, rows
+    assert rows[next(i for i, r in enumerate(rows) if r.startswith("☤ Turing")) - 1] == "─" * 40, rows
     assert any("Added multiply to calc.py." in line for line in rows)
 
 
@@ -285,7 +285,7 @@ def _run_wrapped_turn(monkeypatch, width: int, *, wrap: bool, modern: bool = Tru
         monkeypatch.setattr(HermesCLI, "_scrollback_box_width", lambda self: width)
     cli._stream_delta(_PARAGRAPH + "\n")
     cli._flush_stream()
-    # Keep only the answer prose: drop the block framing (bars, box edges, the "☤ Hermes" label).
+    # Keep only the answer prose: drop the block framing (bars, box edges, the "☤ Turing" label).
     rows = [line for row in emitted for line in row.split("\n")]
     return [row for row in rows
             if row.strip() and not set(row.strip()) <= set("─╭╮╰╯") and "☤" not in row]

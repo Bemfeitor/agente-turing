@@ -97,7 +97,7 @@ def test_status_withholds_host_detail_in_gated_mode(gated_client):
 
 
 
-# ``webapp_url`` drives the SPA's "your dashboard is moving" modal: only a hosted (Hermes Cloud)
+# ``webapp_url`` drives the SPA's "your dashboard is moving" modal: only a hosted (Turing Cloud)
 # agent's signed-in standalone dashboard gets it, never a local one and never the Webapp itself.
 _WEBAPP_URL = "https://otter--app.agents.nousresearch.com"
 
@@ -164,7 +164,7 @@ def _move(state, url=None):
 @pytest.mark.parametrize("layout,stamp,access,expected", [
     (True, None, _access(), _move("ready", _WEBAPP_URL)),
     (False, "nous_cloud", _access(), _move("ready", _WEBAPP_URL)),  # stamped, another layout
-    (False, None, _access(), None),  # not Hermes Cloud
+    (False, None, _access(), None),  # not Turing Cloud
     (False, "self_hosted", _access(), None),
     (True, None, _access("starting"), _move("starting")),  # gateway coming up
     (True, None, _access(served_port=9999), _move("starting")),  # not restarted onto the config yet

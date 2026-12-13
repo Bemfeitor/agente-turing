@@ -14,7 +14,7 @@ The supply-chain half of the plugin-catalog admission gate. For every entry path
   do for a catalog install, each one printed with its reason; one that no longer occurs warns.
   When the entry's own ``requires_hermes``
   excludes the core it is validated against (an entry capped below this core loads on the older
-  Hermes it names, not on this one), only the capability probe, the one check that imports the
+  Turing it names, not on this one), only the capability probe, the one check that imports the
   pin on this core, may fail; every other admission check must pass, and the PASS line names the
   reason;
 * an ``attested_binaries`` path that is not a regular file, or has no build-provenance attestation
@@ -269,7 +269,7 @@ def _import_from_workspace() -> None:
 
 
 def core_version() -> str:
-    """The release the checked-out Hermes reports, as an install by catalog name compares it."""
+    """The release the checked-out Turing reports, as an install by catalog name compares it."""
     _import_from_workspace()
     from hermes_cli.plugins_manifest import running_hermes_version
 
@@ -408,7 +408,7 @@ def validate_entry(entry: str, workroot: str, *, core_version: str,
         raise EntryRejected(f"no plugin.yaml or plugin.json at subdir '{subdir}' of {repo}@{sha}")
     # Manifest schema + declared-vs-registered capability check, on this core. An entry capped
     # below it (pinned code that needs core modules this release dropped) is installed only by the
-    # older Hermes it names, so its import here may fail; every check that reads files still gates.
+    # older Turing it names, so its import here may fail; every check that reads files still gates.
     skipped = core_excluded(fields["REQUIRES_HERMES"], core_version)
     if skipped:
         _validate_without_load(plugin_dir, entry)

@@ -29,7 +29,7 @@ def test_prompt_choice_enter_on_default_is_a_choice_not_a_skip(monkeypatch, caps
         lambda question, choices, default=0, description=None: default,
     )
 
-    assert setup_mod.prompt_choice("How do you want to power Hermes?", ["Free", "Key"], 0) == 0
+    assert setup_mod.prompt_choice("How do you want to power Turing?", ["Free", "Key"], 0) == 0
     assert "Skipped" not in capsys.readouterr().out
 
 

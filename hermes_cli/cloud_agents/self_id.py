@@ -1,6 +1,6 @@
-"""Which Hermes Cloud machine this gateway IS, so it is never saved, relayed to, or counted twice.
+"""Which Turing Cloud machine this gateway IS, so it is never saved, relayed to, or counted twice.
 
-A Hermes Cloud machine knows its own machine id (:func:`hermes_cli.hosting.own_cloud_machine_id`). A
+A Turing Cloud machine knows its own machine id (:func:`hermes_cli.hosting.own_cloud_machine_id`). A
 listed machine whose normalized ``dashboardUrl`` is one of this gateway's public URLs
 (``dashboard.public_url``, the Webapp listener's ``webapp.public_url``) is this machine too. Every
 caller gets the same complete identity, with or without the serving app's state: the Webapp's own

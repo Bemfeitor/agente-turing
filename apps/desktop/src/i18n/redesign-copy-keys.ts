@@ -1,7 +1,7 @@
 /**
  * Every redesigned-shell copy module's resolver (`./redesign-copy`), so the key export
  * (`scripts/i18n-keys.mjs`) can list their keys under `redesign.<namespace>.*` beside the catalog's
- * for `hermes plugins validate`. A new `redesignCopy(...)` module belongs here too; the module
+ * for `turing plugins validate`. A new `redesignCopy(...)` module belongs here too; the module
  * itself works with packs either way, this list only feeds the validator.
  */
 

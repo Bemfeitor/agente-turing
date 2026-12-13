@@ -7,7 +7,7 @@ user's setup implies, under the same consent rules as every other unattended ins
 * A default entry (``default: true``, official/verified tier: :mod:`hermes_cli.default_plugins`) is
   installed now, through that module's own pass (its record, failure stamps and leftover handling), so
   the platform starts in this same gateway start instead of after the detached default install.
-* Any other entry gets one actionable line naming ``hermes plugins install <name>``: Hermes installs
+* Any other entry gets one actionable line naming ``hermes plugins install <name>``: Turing installs
   third-party code only when the user asks.
 
 Never for a plugin either installer already placed once (a removal sticks), one ``plugins.disabled``
@@ -140,8 +140,8 @@ def _recover(home: Path, *, report: Callable[[str], None], seen: set[str]) -> li
             if entry in unattended:
                 continue
             env = ", ".join(entry.capabilities.requires_env)
-            why = ("security.allow_lazy_installs is off, so Hermes did not fetch it" if entry.name in defaults
-                   else f"Hermes installs {entry.tier}-tier plugins only when you ask")
+            why = ("security.allow_lazy_installs is off, so Turing did not fetch it" if entry.name in defaults
+                   else f"Turing installs {entry.tier}-tier plugins only when you ask")
             label = f" for {entry.title}" if entry.title else ""
             report(f"⚠ This profile sets {env}, but the '{entry.name}' platform plugin{label} is not installed, so "
                    f"the gateway does not serve it ({why}). Run `{_install_command(entry.name, home)}`.")
@@ -157,8 +157,8 @@ def _recover(home: Path, *, report: Callable[[str], None], seen: set[str]) -> li
                        "gateway connects it once it is ready (no restart needed).")
             waiting = [entry.name for entry in unattended if entry.name not in landing]
             if waiting:
-                report(f"⚠ Another Hermes process is still installing plugins, so {', '.join(map(repr, waiting))} "
-                       "was not installed now; Hermes retries at the next gateway start.")
+                report(f"⚠ Another Turing process is still installing plugins, so {', '.join(map(repr, waiting))} "
+                       "was not installed now; Turing retries at the next gateway start.")
             return []
         return list(outcome["installed"])
     except Exception as exc:  # health: allow BLE001 -- never take a gateway start down

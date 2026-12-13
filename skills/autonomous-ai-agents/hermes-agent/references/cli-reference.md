@@ -1,4 +1,4 @@
-# Hermes CLI Reference
+# Turing CLI Reference
 
 Live sources when anything looks stale: `hermes --help`, `hermes <command> --help`,
 https://hermesagent.com/docs/reference/cli-commands
@@ -68,7 +68,7 @@ hermes bundles              Skill bundles (one /<name> alias loads several skill
 hermes mcp add NAME (--url or --command) | remove | list | test NAME
 hermes mcp add NAME --url URL --auth oauth   Remote server with OAuth sign-in
 hermes mcp configure NAME             Toggle tool selection
-hermes mcp-serve                      Run Hermes as an MCP server (mcp-serve plugin)
+hermes mcp-serve                      Run Turing as an MCP server (mcp-serve plugin)
 ```
 Details (transport, tool discovery): `references/native-mcp.md`.
 

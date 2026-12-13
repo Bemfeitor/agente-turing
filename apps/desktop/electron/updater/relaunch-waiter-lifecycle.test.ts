@@ -371,7 +371,7 @@ const powershell = ['pwsh', 'powershell'].find(
 )
 
 test.skipIf(!powershell)(
-  'a staged registration that throws after Hermes quit still opens the fallback descriptor',
+  'a staged registration that throws after Turing quit still opens the fallback descriptor',
   (): void => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'relaunch-staged-throw-'))
     const quote = (value: string): string => `'${value.replaceAll("'", "''")}'`
@@ -394,7 +394,7 @@ function Get-AppxPackage {
   return [pscustomobject]@{ Version = $version; PackageFamilyName = 'audit-only_e60prshbsznhj'; PackageFullName = "audit-only_$($version)_x64__e60prshbsznhj" }
 }
 function Get-AppxPackageManifest {
-  return [pscustomobject]@{ Package = [pscustomobject]@{ Applications = [pscustomobject]@{ Application = [pscustomobject]@{ Id = 'Hermes' } } } }
+  return [pscustomobject]@{ Package = [pscustomobject]@{ Applications = [pscustomobject]@{ Application = [pscustomobject]@{ Id = 'Turing's } } } }
 }
 function Add-Type { throw 'WinRT projection unavailable' }
 function Start-Process {
@@ -418,7 +418,7 @@ exit $LASTEXITCODE
       assert.equal(result.status, 0, result.stdout + result.stderr)
       assert.deepEqual(fs.readFileSync(calls, 'utf8').trim().split(/\r?\n/), [
         fallback,
-        'shell:AppsFolder\\audit-only_e60prshbsznhj!Hermes'
+        'shell:AppsFolder\\audit-only_e60prshbsznhj!Turing'
       ])
     } finally {
       fs.rmSync(root, { recursive: true, force: true })
@@ -427,7 +427,7 @@ exit $LASTEXITCODE
   40_000
 )
 
-// Hermes has quit; the gateway it started (4242) runs from the package's payload and the app paused
+// Turing has quit; the gateway it started (4242) runs from the package's payload and the app paused
 // it (pause-for-update: restart when idle). It has a shell child (4343); 77 runs from elsewhere, and
 // 88 only reuses a dead parent's PID (born before 4242). Windows refuses the swap while 4242 or 4343 runs.
 // `recordOwner` is who wrote the pause record (default: this waiter's app); `reusedPid` is a captured
@@ -441,9 +441,9 @@ interface PackageReleaseOptions {
   noFallback?: boolean
   /** The fallback window opens but the version never changes. */
   neverInstalls?: boolean
-  /** The parent check throws while Hermes still runs. */
+  /** The parent check throws while Turing still runs. */
   failBeforeQuit?: boolean
-  /** The package query throws once the fallback window is open (after Hermes quit). */
+  /** The package query throws once the fallback window is open (after Turing quit). */
   failAfterQuit?: boolean
   pollMillis?: number
   expectStatus?: number
@@ -482,19 +482,19 @@ function Get-Process {
     $start = if ($Id -eq ${opts.reusedPid ?? -1}) { $born.AddHours(1) } elseif ($Id -eq 4343) { $born.AddMinutes(1) } else { $born }
     return [pscustomobject]@{ Id = $Id; StartTime = $start }
   }
-  if (${opts.failBeforeQuit ? '$true' : '$false'}) { throw 'process query failed while Hermes still runs' }
+  if (${opts.failBeforeQuit ? '$true' : '$false'}) { throw 'process query failed while Turing still runs' }
   # The quitting app records the gateway it paused while the waiter waits for it to exit.
   Set-Content -LiteralPath ${quote(record)} -Value ('{"owner_pid": ' + ${opts.recordOwner ?? '$PID'} + ', "gateways": [{"pid": 4242, "paused": true}]}')
   return $null
 }
 function Get-AppxPackage {
   param($Name)
-  if ($global:opened -and ${opts.failAfterQuit ? '$true' : '$false'}) { throw 'package query failed after Hermes quit' }
+  if ($global:opened -and ${opts.failAfterQuit ? '$true' : '$false'}) { throw 'package query failed after Turing quit' }
   $version = if ($global:opened -and ${opts.neverInstalls ? '$false' : '$true'}) { '2.0.0.0' } else { '1.0.0.0' }
   return [pscustomobject]@{ Version = $version; PackageFamilyName = 'audit-only_e60prshbsznhj'; PackageFullName = "audit-only_$($version)_x64__e60prshbsznhj"; InstallLocation = $install }
 }
 function Get-AppxPackageManifest {
-  return [pscustomobject]@{ Package = [pscustomobject]@{ Applications = [pscustomobject]@{ Application = [pscustomobject]@{ Id = 'Hermes' } } } }
+  return [pscustomobject]@{ Package = [pscustomobject]@{ Applications = [pscustomobject]@{ Application = [pscustomobject]@{ Id = 'Turing's } } } }
 }
 function Get-CimInstance {
   param($ClassName)
@@ -589,7 +589,7 @@ test.skipIf(!powershell)(
     // The swap waits for the gateway to leave (3 polls see it alive), and nothing is stopped.
     assert.deepEqual(lines.slice(0, 4), ['gateway-alive', 'gateway-alive', 'gateway-alive', 'register'])
     assert.match(lines[4] ?? '', /update\.appinstaller$/)
-    assert.deepEqual(lines.slice(5), ['shell:AppsFolder\\audit-only_e60prshbsznhj!Hermes'])
+    assert.deepEqual(lines.slice(5), ['shell:AppsFolder\\audit-only_e60prshbsznhj!Turing'])
     assert.match(log, /waiting up to \d+s for paused gateway pid=4242 to finish its work and exit/)
   },
   40_000
@@ -635,21 +635,21 @@ test.skipIf(!powershell)(
   40_000
 )
 
-const LAUNCH_HERMES = 'shell:AppsFolder\\audit-only_e60prshbsznhj!Hermes'
+const LAUNCH_HERMES = 'shell:AppsFolder\\audit-only_e60prshbsznhj!Turing'
 
 test.skipIf(!powershell)(
-  'a staged registration that fails with no fallback descriptor starts Hermes again at once and exits 5',
+  'a staged registration that fails with no fallback descriptor starts Turing again at once and exits 5',
   (): void => {
     const { lines, log } = runPackageRelease({ gatewayPolls: 0, drainSeconds: 0, noFallback: true, expectStatus: 5 })
 
     assert.deepEqual(lines, ['register', LAUNCH_HERMES])
-    assert.match(log, /the update did not install; starting Hermes again so its gateway returns/)
+    assert.match(log, /the update did not install; starting Turing again so its gateway returns/)
   },
   40_000
 )
 
 test.skipIf(!powershell)(
-  'a fallback window that never installs the update starts Hermes again at the deadline, not earlier, and exits 4',
+  'a fallback window that never installs the update starts Turing again at the deadline, not earlier, and exits 4',
   (): void => {
     const { lines, log, launchedAtMs } = runPackageRelease({
       gatewayPolls: 0,
@@ -665,25 +665,25 @@ test.skipIf(!powershell)(
     // The waiter's deadline is 300s on its (fake) clock; the fallback window opened at about 0s.
     assert.ok((launchedAtMs ?? 0) >= 295_000, `launched at ${launchedAtMs}ms`)
     assert.match(log, /timed out waiting for the package version to change from 1\.0\.0\.0/)
-    assert.match(log, /the update did not install; starting Hermes again so its gateway returns/)
+    assert.match(log, /the update did not install; starting Turing again so its gateway returns/)
   },
   40_000
 )
 
-test.skipIf(!powershell)('an error after Hermes quit starts it again and exits 1', (): void => {
+test.skipIf(!powershell)('an error after Turing quit starts it again and exits 1', (): void => {
   const { lines, log } = runPackageRelease({ gatewayPolls: 0, drainSeconds: 0, failAfterQuit: true, expectStatus: 1 })
 
   assert.equal(lines.at(-1), LAUNCH_HERMES)
-  assert.match(log, /failed:[\s\S]*package query failed after Hermes quit/)
-  assert.match(log, /starting Hermes again so its gateway returns/)
+  assert.match(log, /failed:[\s\S]*package query failed after Turing quit/)
+  assert.match(log, /starting Turing again so its gateway returns/)
 }, 40_000)
 
-test.skipIf(!powershell)('an error before Hermes quits launches nothing: the app is still running', (): void => {
+test.skipIf(!powershell)('an error before Turing quits launches nothing: the app is still running', (): void => {
   const { lines, log } = runPackageRelease({ gatewayPolls: 0, drainSeconds: 0, failBeforeQuit: true, expectStatus: 1 })
 
   assert.equal(lines.filter(line => line.startsWith('shell:')).length, 0)
-  assert.match(log, /failed:[\s\S]*process query failed while Hermes still runs/)
-  assert.doesNotMatch(log, /starting Hermes again/)
+  assert.match(log, /failed:[\s\S]*process query failed while Turing still runs/)
+  assert.doesNotMatch(log, /starting Turing again/)
 }, 40_000)
 
 test.skipIf(!powershell)(

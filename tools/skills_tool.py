@@ -660,7 +660,7 @@ def _skill_readiness(frontmatter: dict[str, Any], skill_name: str) -> tuple[dict
         extras["gateway_setup_hint"] = capture_result["gateway_setup_hint"]
     if refused:  # otherwise the skill's commands fail auth with no hint why
         extras["env_passthrough_refused"] = (
-            f"{', '.join(refused)} is a Hermes-managed credential and is never passed to the "
+            f"{', '.join(refused)} is a Turing-managed credential and is never passed to the "
             "terminal or execute_code; commands in this skill that need it will not see it.")
     missing_items = [f"env ${n}" for n in remaining] + [f"file {p}" for p in missing_cred_files]
     if setup_needed and (setup_note := _build_setup_note(status, missing_items, setup_help)):

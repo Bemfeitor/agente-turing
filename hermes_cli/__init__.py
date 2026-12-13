@@ -1,4 +1,4 @@
-"""Hermes CLI - Unified command-line interface for Hermes Agent."""
+"""Turing CLI - Unified command-line interface for Turing Agent."""
 
 import sys
 

@@ -123,7 +123,7 @@ def test_patchable_payload_excludes_install_and_context_metadata(adapter):
     payload = {
         "type": 1,
         "name": "status",
-        "description": "Show Hermes session status",
+        "description": "Show Turing session status",
         "options": [],
         "contexts": [2, 0, 1],
         "integration_types": [1, 0],
@@ -131,7 +131,7 @@ def test_patchable_payload_excludes_install_and_context_metadata(adapter):
 
     assert adapter._patchable_app_command_payload(payload) == {
         "name": "status",
-        "description": "Show Hermes session status",
+        "description": "Show Turing session status",
         "options": [],
     }
 
@@ -469,7 +469,7 @@ async def test_rename_thread_edits_only_when_current_name_matches(adapter):
     assert result is True
     thread.edit.assert_awaited_once_with(
         name="Semantic Session Title",
-        reason="Hermes semantic session title",
+        reason="Turing semantic session title",
     )
 
 

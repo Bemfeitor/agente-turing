@@ -246,7 +246,7 @@ test('verifyLinuxHeader and verifyLinuxMetadata enforce type-2 ELF arch, desktop
   }
   const desktop = [
     '[Desktop Entry]',
-    'Name=Hermes Agent Canary',
+    'Name=Turing Agent Canary',
     'Exec=AppRun --no-sandbox %U',
     `StartupWMClass=${expected.appId}`,
     `X-AppImage-Version=${version}`,
@@ -280,12 +280,12 @@ test('shouldRequireStapledMacApp relaxes only canary DMG-extracted apps and veri
 
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'mac-smoke-'))
   try {
-    const app = path.join(temp, 'Hermes Agent Canary.app')
+    const app = path.join(temp, 'Turing Agent Canary.app')
     const expected = bundleIdentity(commit, canaryTag)
     const version = releaseVersion(canaryTag)
     fs.mkdirSync(path.join(app, 'Contents/MacOS'), { recursive: true })
     fs.mkdirSync(path.join(app, 'Contents/Resources/agent-payload'), { recursive: true })
-    const exe = path.join(app, 'Contents/MacOS/Hermes Agent Canary')
+    const exe = path.join(app, 'Contents/MacOS/Turing Agent Canary')
     fs.writeFileSync(exe, '#!/bin/sh\n', { mode: 0o755 })
     fs.writeFileSync(path.join(app, 'Contents/Resources/install-stamp.json'), JSON.stringify({
       commit, tag: canaryTag, source: 'git', branch: canaryTag, dirty: false,
@@ -296,7 +296,7 @@ test('shouldRequireStapledMacApp relaxes only canary DMG-extracted apps and veri
     const plist = JSON.stringify({
       CFBundleIdentifier: expected.appId,
       CFBundleShortVersionString: version,
-      CFBundleExecutable: 'Hermes Agent Canary',
+      CFBundleExecutable: 'Turing Agent Canary',
     })
     const makeDeps = (calls) => ({
       exec: (cmd, args) => {

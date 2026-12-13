@@ -17,7 +17,7 @@ interface LaunchFailure {
  * and the desktop chat intro), with the status as the heading below it.
  *
  * Launching the desktop can fail (e.g. Stage-Desktop was skipped and
- * Hermes.exe doesn't exist). We catch the Tauri error and surface it
+ * Turing.exe doesn't exist). We catch the Tauri error and surface it
  * inline rather than silently doing nothing — the previous version
  * had `onClick={() => void launchHermesDesktop()}` which swallowed
  * the rejection and left the user staring at an unresponsive button.
@@ -49,7 +49,7 @@ export default function Success() {
       <div className="w-full max-w-2xl min-w-0 text-center">
         <Wing className="mb-6" />
 
-        <h1 className="mb-2 text-xl font-semibold tracking-tight text-foreground">Hermes is ready</h1>
+        <h1 className="mb-2 text-xl font-semibold tracking-tight text-foreground">Turing is ready</h1>
 
         <p className="m-0 text-center text-base leading-normal tracking-tight text-muted-foreground">
           You can launch from here, or any time from your terminal with{' '}

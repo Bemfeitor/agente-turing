@@ -297,7 +297,7 @@ export function acquirePrimaryOrSecondaryLock(opts: {
   const secondaryBundleHandoff = platform !== 'darwin' && isStable() && handoffEligible()
 
   if (!secondaryBundleHandoff) {
-    console.error('[hermes] another Hermes Desktop instance holds the single-instance lock; exiting')
+    console.error('[hermes] another Turing Desktop instance holds the single-instance lock; exiting')
     opts.app.exit(0)
   }
 
@@ -616,7 +616,7 @@ const SHORTCUT_REPAIR_REASONS = new Set<SourceMigrationGuardResult['reason']>([
 
 /**
  * Windows only: right after this launch's accepted source switch, hand off the installer-created
- * `Hermes.lnk` for that checkout: remove the Start Menu one (the package has its own entry) and
+ * `Turing.lnk` for that checkout: remove the Start Menu one (the package has its own entry) and
  * point the Desktop one at the registered package. Never blocks startup.
  */
 export function scheduleSourceShortcutRepair(
@@ -655,7 +655,7 @@ async function runSourceShortcutRepair(
         return null
       }
 
-      const target = path.join(userDataDir, 'Hermes.ico')
+      const target = path.join(userDataDir, 'Turing.ico')
       fs.copyFileSync(source, target)
 
       return target

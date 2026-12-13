@@ -215,7 +215,7 @@ def test_a_provider_miss_says_whether_hermes_changed_the_prompt_it_resent(tmp_pa
         ([system, user], 8_000),
         ([system, user, {"role": "assistant", "content": "a"}, user], 0),  # only grew: provider's miss
         ([system, user, {"role": "assistant", "content": "a"}, user], 8_000),
-        ([{"role": "system", "content": "rebuilt"}, user], 0),  # Hermes rewrote the system prompt
+        ([{"role": "system", "content": "rebuilt"}, user], 0),  # Turing rewrote the system prompt
     ]
     for i, (messages, cache_read) in enumerate(requests):
         eff.observe_request_prefix(agent, {"model": "model-a", "tools": agent.tools, "messages": messages})
@@ -234,7 +234,7 @@ def test_prompt_rebuild_names_a_model_switch_apart_from_other_rebuilds(monkeypat
     causes = []
     monkeypatch.setattr(eff, "record_cache_break", lambda agent, cause: causes.append(cause))
     agent = _agent(model="model-b")
-    stored = "You are Hermes.\nModel: model-a\nProvider: openrouter\n"
+    stored = "You are Turing.\nModel: model-a\nProvider: openrouter\n"
     eff.record_prompt_rebuild(agent, stored, "stale_runtime", stored.replace("model-a", "model-b"))
     eff.record_prompt_rebuild(_agent(model="model-a"), stored, "stale_runtime", stored + "Host: x\n")
     eff.record_prompt_rebuild(agent, None, "null", "rebuilt")

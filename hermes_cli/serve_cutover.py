@@ -9,7 +9,7 @@ gateway serves this one), the gateway snapshot, and the ``gateway migrate --back
 service, unit or config file; doctor's gateway snapshot, like ``hermes status``'s, may remove this home's stale
 ``gateway.pid`` (its process verified gone).
 Each probe that fails reads as unknown, so a host without systemd, launchd or schtasks reports what it can.
-An agent Hermes Cloud runs (``HERMES_HOSTING=nous_cloud``) is managed by the platform and gets no note.
+An agent Turing Cloud runs (``HERMES_HOSTING=nous_cloud``) is managed by the platform and gets no note.
 
 ``hermes doctor`` runs the full scan. ``hermes status`` (``thorough=False``) starts no process on a host
 with no serve/dashboard unit file in the usual systemd/launchd folders (and no launchd plist that runs one):
@@ -187,7 +187,7 @@ def _backend_words(backend: dict) -> str:
 def headline(facts: CutoverFacts) -> str:
     """One line on who owns this home's sessions."""
     if facts.verdict == CLOUD:
-        return "Hermes Cloud manages the web surface"
+        return "Turing Cloud manages the web surface"
     if facts.verdict == LEGACY:
         return "dashboard.sessions: legacy: standalone serve/dashboard keeps sessions in its own process"
     if facts.verdict == STANDALONE:

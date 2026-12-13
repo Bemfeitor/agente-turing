@@ -1,4 +1,4 @@
-"""Process bootstrap for Hermes entry points: Windows UTF-8 stdio and ANSI console, import-path
+"""Process bootstrap for Turing entry points: Windows UTF-8 stdio and ANSI console, import-path
 hardening, durable lazy-install target, and dual-stack (Happy Eyeballs) connects.
 
 Windows binds stdio to the console code page (cp1252), so ``print("café")`` raises
@@ -10,7 +10,7 @@ process still needs an explicit ``encoding="utf-8"`` (ruff ``PLW1514``). POSIX i
 alone deliberately — users' ``LANG``/``LC_*`` choices are respected.
 
 Stdlib only: entry points import this before ``harden_import_path()`` runs, so nothing
-here may pull in a Hermes package that a project-local directory could shadow.
+here may pull in a Turing package that a project-local directory could shadow.
 """
 
 from __future__ import annotations
@@ -410,7 +410,7 @@ def install_never_free_environ() -> None:
     On glibc < 2.41 adding a name reallocs ``environ`` and frees the old array while a
     thread that dropped the GIL (``getaddrinfo``, OpenSSL's ``SSL_CERT_FILE`` lookup) may
     still be walking it; the freed slots hold tcache pointers, so the walk segfaults the
-    whole process. Hermes writes new names at runtime from many places (``session.create``
+    whole process. Turing writes new names at runtime from many places (``session.create``
     turns on gateway prompts, the agent build sets ``HERMES_SESSION_ID``) while background
     threads fetch catalogs, so the tui_gateway died with SIGSEGV. This is glibc 2.41's own
     fix: entry strings are cached per ``NAME=value`` and never freed; a new name is
@@ -546,13 +546,13 @@ def _drop_zipapp_launcher_from_sys_path() -> None:
 
 
 def harden_import_path(src_root: str | None = None) -> None:
-    """Stop a package in the current directory from shadowing Hermes modules.
+    """Stop a package in the current directory from shadowing Turing modules.
 
-    Hermes ships top-level modules with common names (``utils``, ``proxy``, ``ui``); a
+    Turing ships top-level modules with common names (``utils``, ``proxy``, ``ui``); a
     project with its own ``utils/`` launched from its directory would win the import.
     The cwd reaches ``sys.path`` as ``""``/``"."`` (script/``-m`` launches) AND as an
     absolute path (venv activation, PYTHONPATH), so both are handled: relative forms are
-    dropped and the Hermes root is *relocated* to the front, not merely inserted when
+    dropped and the Turing root is *relocated* to the front, not merely inserted when
     absent. ``src_root`` defaults to this module's directory (the repo root for every
     shipped entry point), never an inherited ``HERMES_PYTHON_SRC_ROOT``: a checkout's dev
     shell exports that, and an install started from it would import the checkout's code.
@@ -570,7 +570,7 @@ def harden_import_path(src_root: str | None = None) -> None:
 def export_scratch_tmp_env() -> None:
     """Point ``TMPDIR``/``TMP``/``TEMP`` at ``HERMES_HOME/cache/scratch`` unless the user set them.
 
-    System temp is tmpfs on most Linux hosts and containers; Hermes' browser profiles, PTY
+    System temp is tmpfs on most Linux hosts and containers; Turing's browser profiles, PTY
     probes and every ``tempfile`` default a child script makes would eat RAM there. Runs at
     import so every entry point and every child they spawn inherits it; ``hermes_cli.main``
     re-runs it after ``--profile`` re-homes the process. Never raises.
@@ -618,7 +618,7 @@ def _legacy_post_swap_invocation(argv: list[str]) -> tuple[Path, list[str]] | No
     return Path(argv[marker + 1]), argv[1:marker]
 
 
-# Everything below imports Hermes packages, so the root goes on sys.path first. A venv
+# Everything below imports Turing packages, so the root goes on sys.path first. A venv
 # editable-installed from a pre-PM tree maps only the top-level packages it knew then:
 # without this, ``pm`` is unimportable and the launch silently skips PM adoption.
 harden_import_path(str(_root))
@@ -626,7 +626,7 @@ harden_import_path(str(_root))
 
 def _settle_interrupted_update() -> None:
     """Put back the tree a killed ``hermes update`` left half-moved, before PM, launch preparation or
-    any Hermes package imports from it (``hermes_cli._early_recovery``; ``hermes_cli.main`` repeats the
+    any Turing package imports from it (``hermes_cli._early_recovery``; ``hermes_cli.main`` repeats the
     call for entries that never reach this module). A killed ZIP swap can leave ``hermes_cli/`` itself
     moved aside: the journal-driven restore then runs from that moved-aside copy, the code that wrote
     the journal. Root files are never absent mid-swap (``update_cmd_zip._commit_staged_replacements``)."""
@@ -728,7 +728,7 @@ if not _pm_repair:
             raise SystemExit(1) from None
         # Degrade, never brick the CLI: the previous dependency generation is still selected
         # (a failed sync commits nothing), so an offline or half-finished update leaves a
-        # usable Hermes plus a warning. Activation below is the real gate — a tree whose
+        # usable Turing plus a warning. Activation below is the real gate — a tree whose
         # dependencies cannot load still exits with the repair remedy.
         print(f"hermes: source-update completion failed: {exc}; "
               "running with the previous dependencies — run `hermes update` to finish it",

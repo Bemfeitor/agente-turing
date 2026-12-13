@@ -145,7 +145,7 @@ _token_inflight: dict[tuple[str, str], Future] = {}
 
 
 def _scope_id() -> tuple[str, str]:
-    """The requesting profile: its bound secret scope's home and the effective Hermes home."""
+    """The requesting profile: its bound secret scope's home and the effective Turing home."""
     from agent.secret_scope import current_secret_scope_home
     from hermes_constants import get_hermes_home
 
@@ -563,7 +563,7 @@ def _error_for(exc: _UpstreamError) -> PrPreviewError:
 # ── cache + coalescing ────────────────────────────────────────────────────────────────────────────
 
 _cache_lock = threading.Lock()
-# Keys: (scope home, Hermes home, owner, repo, number) — see ``_scope_id``.
+# Keys: (scope home, Turing home, owner, repo, number) — see ``_scope_id``.
 _CacheKey = tuple[str, str, str, str, int]
 _cache: OrderedDict[_CacheKey, tuple[float, Any]] = OrderedDict()
 _inflight: dict[_CacheKey, Future] = {}

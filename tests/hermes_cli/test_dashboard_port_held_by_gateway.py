@@ -38,7 +38,7 @@ def test_the_old_command_on_the_gateways_port_names_the_gateway_and_stops_retryi
     assert result.returncode == 78, out
     assert f"BACKEND_PORT_IN_USE port={gateway.port}" in out
     assert out.count("BACKEND_PORT_IN_USE") == 1
-    assert "held by this profile's Hermes gateway" in out
+    assert "held by this profile's Turing gateway" in out
     assert "serves the Webapp" in out
     assert "not the Web Dashboard's pages" in out
     assert f"`{name}` cannot start on this port while the gateway holds it" in out
@@ -84,7 +84,7 @@ def test_another_address_on_the_gateways_port_held_by_something_else_keeps_the_o
     assert out.splitlines() == [
         f"BACKEND_PORT_IN_USE port={gateway.port}",
         f"  Port {gateway.port} on {host} is already in use — likely another 'hermes serve' / 'hermes dashboard' "
-        "backend or the Hermes gateway. Stop the other process, or pass --port <other> "
+        "backend or the Turing gateway. Stop the other process, or pass --port <other> "
         "(--port 0 picks a free ephemeral port).",
     ], out
 

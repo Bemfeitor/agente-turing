@@ -1,6 +1,6 @@
-"""`llms.txt` is how an LLM learns what Hermes can do.
+"""`llms.txt` is how an LLM learns what Turing can do.
 
-It is the index every model reads when pointed at our docs — including Hermes
+It is the index every model reads when pointed at our docs — including Turing
 itself, whose `hermes-agent` skill routes unknown-feature questions there.
 `apps/docs/` is never packaged, so there is no shipped copy to fall back on.
 
@@ -128,12 +128,12 @@ def test_h1_titles_lose_their_anchor_suffixes(gen):
     """Fumadocs moved heading anchors into the heading text (`[#id]`,
     replacing Docusaurus's `{#id}`); a title parsed from an H1 must not
     carry either form into llms.txt."""
-    assert gen.strip_anchor_suffix("Configuring Hermes [#configuration]") == "Configuring Hermes"
-    assert gen.strip_anchor_suffix("Configuring Hermes {#configuration}") == "Configuring Hermes"
+    assert gen.strip_anchor_suffix("Configuring Turing [#configuration]") == "Configuring Turing"
+    assert gen.strip_anchor_suffix("Configuring Turing {#configuration}") == "Configuring Turing"
     assert gen.strip_anchor_suffix("插件路径（推荐）[#plugin-path-recommended]") == "插件路径（推荐）"
     # Not an anchor: braces/brackets that are prose stay verbatim.
     assert gen.strip_anchor_suffix("Using `{#foo}` in prose") == "Using `{#foo}` in prose"
-    assert gen.strip_anchor_suffix("Hermes [1]") == "Hermes [1]"
+    assert gen.strip_anchor_suffix("Turing [1]") == "Turing [1]"
 
 def test_fumadocs_anchors_do_not_leak_into_index_titles(gen, index):
     """Every indexed title must be clean prose — check the emitted entries

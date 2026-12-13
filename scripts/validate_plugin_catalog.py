@@ -268,17 +268,17 @@ def validate_entry(data: object) -> tuple[list[str], list[str]]:
 
 
 def _check_default(data: dict, errors: list[str]) -> None:
-    """``default: true`` installs the entry in every home (``default: ">=X"``: every home on Hermes X or
+    """``default: true`` installs the entry in every home (``default: ">=X"``: every home on Turing X or
     newer), so only an entry Nous or the vendor stands behind (tier official or verified) may carry it."""
     default = data.get("default")
     if default is None:
         return
     if isinstance(default, str):
         if not default.strip() or not all(_COMPARATOR_RE.match(c.strip()) for c in default.split(",")):
-            errors.append(f"default must be true, false or a Hermes version spec like '>=0.23.6', got {default!r}")
+            errors.append(f"default must be true, false or a Turing version spec like '>=0.23.6', got {default!r}")
             return
     elif not isinstance(default, bool):
-        errors.append(f"default must be true, false or a Hermes version spec like '>=0.23.6', got {default!r}")
+        errors.append(f"default must be true, false or a Turing version spec like '>=0.23.6', got {default!r}")
         return
     if default and data.get("tier", "community") not in DEFAULT_TIERS:
         errors.append(f"default is only allowed on tier {' or '.join(DEFAULT_TIERS)} entries")

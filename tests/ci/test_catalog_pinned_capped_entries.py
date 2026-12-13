@@ -115,7 +115,7 @@ def test_an_entry_that_admits_this_core_must_load_on_it(tmp_path, pinned):
 
 
 def test_a_capped_entry_still_passes_every_supply_chain_gate(tmp_path, pinned):
-    # Older Hermes installs this pin, so its source is gated as before; only the load may fail.
+    # Older Turing installs this pin, so its source is gated as before; only the load may fail.
     origin, _ = pinned
     (origin / "plugin" / "dl.js").write_text("releases/download fs.writeFileSync(", encoding="utf-8")
     _git(origin, "add", "-A")

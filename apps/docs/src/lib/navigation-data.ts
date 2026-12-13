@@ -23,7 +23,7 @@ const navigation: NavigationConfig = {
     },
     {
       type: 'category',
-      label: 'Using Hermes',
+      label: 'Using Turing',
       collapsed: true,
       items: [
         'user-guide/cli',
@@ -897,7 +897,7 @@ const navigation: NavigationConfig = {
     },
     {
       type: 'link',
-      label: 'Compare Hermes Agent',
+      label: 'Compare Turing Agent',
       href: 'https://hermesagent.com/compare',
     },
   ],

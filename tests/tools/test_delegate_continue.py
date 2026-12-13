@@ -261,7 +261,7 @@ def _write_profile(home, *, host, model, key):
     (home / ".env").write_text(f"PROFILE_KEY={key}\n", encoding="utf-8")
 
 
-@pytest.mark.live_system_guard_bypass  # its HOME is the test's own tmp dir: the "real" Hermes root is temporary
+@pytest.mark.live_system_guard_bypass  # its HOME is the test's own tmp dir: the "real" Turing root is temporary
 def test_profile_routed_child_continues_inside_its_profile_scope(tmp_path, monkeypatch):
     from agent.subagents.spawn import delegate_task
     from agent.subagents.routes import _route_to_task_route

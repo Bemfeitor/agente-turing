@@ -22,7 +22,7 @@ PLUGIN = "sandbox-plugin"
 
 @pytest.fixture
 def home(tmp_path, monkeypatch):
-    """A Hermes root with the named profile ``ops`` as this process's home (not marked yet)."""
+    """A Turing root with the named profile ``ops`` as this process's home (not marked yet)."""
     root = tmp_path / ".hermes"
     ops = root / "profiles" / "ops"
     ops.mkdir(parents=True)

@@ -156,7 +156,7 @@ def check_desktop(work: Path, image: Path) -> None:
             wait_window(ready, 240)
             log = Path(os.environ["HERMES_HOME"]) / "logs" / "desktop.log"
             deadline = time.monotonic() + 180
-            while not (log.is_file() and b"[backend] Hermes gateway is ready" in log.read_bytes()):
+            while not (log.is_file() and b"[backend] Turing gateway is ready" in log.read_bytes()):
                 if proc.poll() is not None or time.monotonic() >= deadline:
                     raise ValueError("desktop did not report a ready local gateway")
                 time.sleep(0.25)

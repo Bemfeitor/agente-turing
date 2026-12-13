@@ -74,7 +74,7 @@ def test_the_operator_grants_core_tools_to_one_plugins_forks_by_name(forks, cons
 
 
 def test_a_grant_naming_an_mcp_tool_grants_nothing(forks, consented):
-    """``fork_tools`` is for tools Hermes ships: an advertised MCP server tool named there stays
+    """``fork_tools`` is for tools Turing ships: an advertised MCP server tool named there stays
     refused (its handler is not core code)."""
     from tools.registry import registry
 

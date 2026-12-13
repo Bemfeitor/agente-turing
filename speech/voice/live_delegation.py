@@ -1,9 +1,9 @@
-"""Hand-offs from a live voice to Hermes, for surfaces that run the voice in Python.
+"""Hand-offs from a live voice to Turing, for surfaces that run the voice in Python.
 
 The live voice (``speech.voice.grok_live_client``) calls the shared hand-off tools
 (``speech.voice.live_policy.LIVE_TOOLS``: ``ask_hermes`` / ``steer_hermes`` / ``cancel_hermes``);
-this controller turns each call into Hermes turns through a surface-supplied ``TurnRunner`` (the
-CLI input queue, the Discord gateway pipeline) and speaks Hermes' answer back word for word, as
+this controller turns each call into Turing turns through a surface-supplied ``TurnRunner`` (the
+CLI input queue, the Discord gateway pipeline) and speaks Turing's answer back word for word, as
 the engine's persona promises. It is the Python twin of the Desktop renderer's delegation loop
 (``apps/desktop/src/lib/voice-live.ts``): the same tool vocabulary, the same rules.
 
@@ -65,7 +65,7 @@ class TurnRunner(Protocol):
 
 
 def spoken_reply(text: str) -> str:
-    """Hermes' reply as the voice says it: markdown removed by the spoken-text cleaner, and past
+    """Turing's reply as the voice says it: markdown removed by the spoken-text cleaner, and past
     ``SPOKEN_WORD_CAP`` words cut to its opening sentences plus a pointer to the chat, still
     ending on the question the reply asks the user."""
     # Markdown and non-spoken blocks only: the identifier pass of ``prepare_spoken_text`` drops

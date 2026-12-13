@@ -63,7 +63,7 @@ class StoppedUserUnitHost(FakeHost):
 
 
 def _owner_blocker(out):
-    (blocker,) = [b for b in out["plan"]["blockers"] if b.startswith("Cannot tell which Hermes home")]
+    (blocker,) = [b for b in out["plan"]["blockers"] if b.startswith("Cannot tell which Turing home")]
     return blocker
 
 

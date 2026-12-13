@@ -289,7 +289,7 @@ const KEEP_CODE_LABELS: Readonly<Record<string, string>> = {
   uncommitted_changes: 'it has uncommitted local changes',
   stashed_changes: 'it has stashed git changes',
   ignored_local_files: 'it contains gitignored local files',
-  foreign_home_service: 'another Hermes home still has a service pointing at this checkout',
+  foreign_home_service: 'another Turing home still has a service pointing at this checkout',
   unpushed_commits: 'it has unpushed local commits',
   unverified_remote_refs: 'its remote tracking refs could not be verified',
   git_inspection_failed: 'its git state could not be verified safely',
@@ -365,15 +365,15 @@ function buildMigrationDetailLines(
     lines.push(
       `Your source checkout will NOT be deleted because ${reasonText || 'it may contain local work'}. ` +
         (platform === 'win32'
-          ? `Switching over hands off CLI links, the gateway and the installer's Hermes shortcuts to bundled ${appName}.`
+          ? `Switching over hands off CLI links, the gateway and the installer's Turing shortcuts to bundled ${appName}.`
           : `Switching over only hands off CLI links and the gateway to bundled ${appName}.`)
     )
   }
 
   if (platform === 'win32' && report.source_root) {
     lines.push(
-      `${report.can_delete_checkout ? 'Migrating or switching over' : 'Switching over'} also removes the Start Menu Hermes shortcut the installer created for this checkout ` +
-        `(bundled ${appName} has its own Start Menu entry) and points its Desktop Hermes shortcut at bundled ${appName}; ` +
+      `${report.can_delete_checkout ? 'Migrating or switching over' : 'Switching over'} also removes the Start Menu Turing shortcut the installer created for this checkout ` +
+        `(bundled ${appName} has its own Start Menu entry) and points its Desktop Turing shortcut at bundled ${appName}; ` +
         `other shortcuts are left unchanged.`
     )
   }
@@ -874,5 +874,5 @@ export async function guardSourceToBundleMigration(
 }
 
 function appNameOrFallback(appName: string): string {
-  return appName || 'Hermes Agent'
+  return appName || 'Turing Agent'
 }

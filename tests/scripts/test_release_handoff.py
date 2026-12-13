@@ -656,11 +656,11 @@ def test_a_rebuild_replaces_an_unpublished_partial_stage_but_not_a_published_one
     tag, commit, prefix = "rc.2-v1.0.2", "a" * 40, "releases/tag/rc.2-v1.0.2/"
     root = tmp_path / "built"
     root.mkdir()
-    (root / "Hermes-mac-arm64.zip").write_bytes(b"rebuilt zip bytes")
-    (root / "Hermes-mac-arm64.zip.blockmap").write_bytes(b"rebuilt blockmap")
+    (root / "Turing-mac-arm64.zip").write_bytes(b"rebuilt zip bytes")
+    (root / "Turing-mac-arm64.zip.blockmap").write_bytes(b"rebuilt blockmap")
     (root / "arm64-stable-mac.yml").write_bytes(b"rebuilt feed")
     # Leftovers of the dead attempt, and another leg's published files.
-    server.store[prefix + "Hermes-mac-arm64.zip.blockmap"] = (b"attempt-1 blockmap", '"old"')
+    server.store[prefix + "Turing-mac-arm64.zip.blockmap"] = (b"attempt-1 blockmap", '"old"')
     server.store[prefix + "arm64-stable-mac.yml"] = (b"attempt-1 feed", '"old"')
     other = {"schema": 1, "tag": tag, "commit": commit, "name": "win32-x64",
              "files": [{"path": "app.msix", "size": 3, "sha256": "0" * 64}]}
@@ -668,7 +668,7 @@ def test_a_rebuild_replaces_an_unpublished_partial_stage_but_not_a_published_one
     stage = lambda: handoff.stage(tag, commit, "darwin-arm64", root, ["*.zip", "*.blockmap", "*-mac.yml"])
 
     stage()
-    for name in ("Hermes-mac-arm64.zip", "Hermes-mac-arm64.zip.blockmap", "arm64-stable-mac.yml"):
+    for name in ("Turing-mac-arm64.zip", "Turing-mac-arm64.zip.blockmap", "arm64-stable-mac.yml"):
         assert server.store[prefix + name][0] == (root / name).read_bytes()
     assert server.store[prefix + "handoff-win32-x64.json"][0] == json.dumps(other).encode()
 
@@ -692,8 +692,8 @@ def test_a_commit_build_stage_never_replaces_a_file_another_stager_may_commit(tm
     prefix = f"releases/commit/{commit}/"
     root = tmp_path / "built"
     root.mkdir()
-    (root / "Hermes-mac-arm64.zip").write_bytes(b"second build")
-    server.store[prefix + "Hermes-mac-arm64.zip"] = (b"first build", '"first"')
+    (root / "Turing-mac-arm64.zip").write_bytes(b"second build")
+    server.store[prefix + "Turing-mac-arm64.zip"] = (b"first build", '"first"')
     with pytest.raises(ValueError, match="checksum mismatch"):
         handoff.stage_commit_build(commit, "darwin-arm64", root, ["*.zip"])
-    assert server.store[prefix + "Hermes-mac-arm64.zip"][0] == b"first build"
+    assert server.store[prefix + "Turing-mac-arm64.zip"][0] == b"first build"

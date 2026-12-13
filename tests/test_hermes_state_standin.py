@@ -389,7 +389,7 @@ def test_the_stand_in_is_removed_before_its_removal_release_ships(monkeypatch):
     if running == "unknown":
         pytest.skip("no install stamp or release tag names the running release")
     assert not version_satisfies(f">={hermes_state._REMOVAL_RELEASE}", running), (
-        f"Hermes {running} has reached {hermes_state._REMOVAL_RELEASE}, the release that removes the hermes_state "
+        f"Turing {running} has reached {hermes_state._REMOVAL_RELEASE}, the release that removes the hermes_state "
         "stand-in. Remove together: hermes_state.py, hermes_state_registry.py and tests/test_hermes_state_standin.py; "
         "the session_db= argument "
         "plugin context engines get (context_engine_session_db and close_context_engine_session_db in "

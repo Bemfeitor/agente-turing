@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 
 _MEMORY_PLUGINS_DIR = Path(__file__).parent
 ENTRY_POINTS_GROUP = "hermes_agent.memory_providers"
-# Per Hermes home (plugin managers are per home too): pruning under one multiplexed profile must
+# Per Turing home (plugin managers are per home too): pruning under one multiplexed profile must
 # only retract that profile's provider skills, never a sibling profile's.
 _REGISTERED_MEMORY_PROVIDER_SKILLS: dict[str, dict[str, Path]] = {}
 # Native extensions whose first import must not race another thread (#58083 warm-up).
@@ -602,7 +602,7 @@ def parked_provider_notice(name: str) -> Optional[str]:
 
 def missing_dependencies_notice(name: str) -> str:
     """How to restore a provider in the user plugins dir whose declared Python dependencies the
-    environment Hermes runs in cannot import (an update or repair rebuilt it without them, #134469),
+    environment Turing runs in cannot import (an update or repair rebuilt it without them, #134469),
     or "". Only those are PM members (``pm.plugins_state.enabled_selection`` adds the active
     provider of the home's plugins dir), so only for them does ``hermes pm repair`` restore the
     packages; bundled, project-local and pip providers keep the generic notice."""
@@ -617,12 +617,12 @@ def missing_dependencies_notice(name: str) -> str:
     deps = ", ".join(missing)
     if unfit := _hermes_fit_error(provider_dir):  # PM's build leaves it out; no repair installs them
         return (f"Its Python dependencies ({deps}) are left out of the environment because it does not support "
-                f"this Hermes ({unfit}): update Hermes, or install a version of the provider that supports this one.")
+                f"this Turing ({unfit}): update Turing, or install a version of the provider that supports this one.")
     if installed_in_selected_environment(missing):  # activation is a boot decision
         return (f"Its Python dependencies ({deps}) were installed after this process started, and a running "
-                "process never switches dependency environments: restart Hermes to load them.")
-    return (f"Its Python dependencies are missing from the environment Hermes runs in ({deps}): "
-            "run `hermes pm repair`, then restart Hermes.")
+                "process never switches dependency environments: restart Turing to load them.")
+    return (f"Its Python dependencies are missing from the environment Turing runs in ({deps}): "
+            "run `hermes pm repair`, then restart Turing.")
 
 
 def _hermes_fit_error(provider_dir: Path) -> Optional[str]:

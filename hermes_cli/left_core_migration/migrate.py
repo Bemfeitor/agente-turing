@@ -142,7 +142,7 @@ def record_core_use(home: Path, config: dict, version: int, *, first_stamp: bool
 def _predates_split(home: Path, feature: LeftCoreFeature) -> bool:
     """*home* ran *feature* in core: its config is still below ``left_at`` (this pass ran before the
     config step), that step recorded the feature in use, or config.yaml is missing or unstamped. Every
-    config.yaml Hermes writes carries a stamp, and the first save that stamps one records the rows in use
+    config.yaml Turing writes carries a stamp, and the first save that stamps one records the rows in use
     (``config_version_stamp.note_first_stamp``), so only a home from before the split lacks it; core ran
     the feature there from its .env alone. A :attr:`~LeftCoreFeature.labs` row takes only the stamp as
     proof: a missing or unstamped config.yaml is also a new home whose setup wrote only .env."""
@@ -339,7 +339,7 @@ def _pending(home: Path, *, say: Callable[[str], None], process_env: bool = Fals
         if catalog_source(feature.plugin) is None:
             _note_failure(home, feature.plugin)
             say(_noticed(f"  ⚠ {feature.label} moved out of core into the '{feature.plugin}' plugin, which this "
-                         f"Hermes cannot find in the plugin catalog yet. Run "
+                         f"Turing cannot find in the plugin catalog yet. Run "
                          f"`{_install_command(feature.plugin, home)}` once it is listed.", home, feature, process_env))
             continue
         out.append(feature)
@@ -442,7 +442,7 @@ def _install_one(home: Path, feature: LeftCoreFeature, *, install: Callable[[str
     try:
         with installer_lock(wait):
             if _installed_for_good(home, feature.plugin):
-                logger.info("%s: the '%s' plugin was installed for %s by another Hermes process meanwhile",
+                logger.info("%s: the '%s' plugin was installed for %s by another Turing process meanwhile",
                             feature.label, feature.plugin, home)
                 _record_installed(home, feature)
                 # Loaded here as this process's own install would load it (its platform starts in this start).
@@ -464,8 +464,8 @@ def _install_one(home: Path, feature: LeftCoreFeature, *, install: Callable[[str
             say(_noticed(f"  ℹ {feature.label}: the '{feature.plugin}' plugin is being installed in the background "
                          f"now; {then}.", home, feature, process_env))
             return False
-        say(_noticed(f"  ⚠ {feature.label}: another Hermes process is still installing plugins, so the "
-                     f"'{feature.plugin}' plugin was not installed now. Hermes retries at the next start; "
+        say(_noticed(f"  ⚠ {feature.label}: another Turing process is still installing plugins, so the "
+                     f"'{feature.plugin}' plugin was not installed now. Turing retries at the next start; "
                      f"`{_install_command(feature.plugin, home)}` installs it now.", home, feature, process_env))
         return False
 
@@ -505,7 +505,7 @@ def _install_locked(home: Path, feature: LeftCoreFeature, *, install: Callable[[
     subject = (f"{feature.label} is set up in this profile, but its" if default
                else f"{feature.label} moved out of core and its")
     say(_noticed(f"  ⚠ {subject} '{feature.plugin}' plugin could not be installed automatically: {error}. "
-                 f"Hermes retries at the next gateway start; `{_install_command(feature.plugin, home)}` installs "
+                 f"Turing retries at the next gateway start; `{_install_command(feature.plugin, home)}` installs "
                  "it now." if feature.platform else
                  f"  ⚠ {subject} '{feature.plugin}' plugin could not be installed automatically: {error}. "
                  f"Run `{_install_command(feature.plugin, home)}`.", home, feature, process_env))
@@ -691,7 +691,7 @@ def _attempt(home: Path, *, deliver: Callable[[str], None], gateway_start: bool,
                 subject = (f"{feature.label} is set up in this profile, but its" if _ships_by_default(feature)
                            else f"{feature.label} moved out of core and its")
                 report(_noticed(f"⚠ {subject} '{feature.plugin}' plugin is not installed, so it is off. "
-                                f"security.allow_lazy_installs is off, so Hermes did not fetch it: run "
+                                f"security.allow_lazy_installs is off, so Turing did not fetch it: run "
                                 f"`{_install_command(feature.plugin, home)}`.", home, feature, True))
             return []
         installed = []
@@ -747,13 +747,13 @@ def _recover_platform_plugin(home: Path, feature: LeftCoreFeature, *, say: Calla
             with installer_lock(startup_lock_wait(gateway_start=False)):
                 pass  # the lock only says that installer stopped: the recheck below says whether it placed it
         except TimeoutError:
-            say("  ⚠ Another Hermes process is installing plugins right now; retry in a minute, once it finishes.")
+            say("  ⚠ Another Turing process is installing plugins right now; retry in a minute, once it finishes.")
             return
     if not _pending(home, say=say, process_env=True, backoff=True, rows=(feature,)):
         return  # ready, removed after its install, or backed off
     from pm.install import lazy_installs_allowed
     if not lazy_installs_allowed():
-        say(f"  ⚠ {feature.label}: security.allow_lazy_installs is off, so Hermes did not fetch its "
+        say(f"  ⚠ {feature.label}: security.allow_lazy_installs is off, so Turing did not fetch its "
             f"'{feature.plugin}' plugin: run `{_install_command(feature.plugin, home)}`.")
         return
     _install_one(home, feature, install=_install_into(home, consent=True), say=say, process_env=True,
@@ -764,7 +764,7 @@ def recover_for_command(name: Optional[str]) -> None:
     """``hermes <name>`` names a command a left-core plugin registers, and the active home uses that
     feature but lacks the plugin: run :func:`recover_at_startup` now, before plugin commands are
     discovered, so the command it installs runs in this same invocation. A home nothing migrated yet
-    (a Docker image swap runs no ``hermes update``) whose only Hermes process is a scheduled
+    (a Docker image swap runs no ``hermes update``) whose only Turing process is a scheduled
     ``hermes import-agent --sync`` never starts an agent or a gateway to do it."""
     from hermes_constants import get_hermes_home
     home = Path(get_hermes_home())

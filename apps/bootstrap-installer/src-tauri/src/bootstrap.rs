@@ -50,7 +50,7 @@ pub struct StartBootstrapArgs {
     /// Optional override for HERMES_HOME. Tests use this; production
     /// almost always falls back to the OS default.
     pub hermes_home: Option<String>,
-    /// The welcome screen's "Run Hermes in the background at login" box
+    /// The welcome screen's "Run Turing in the background at login" box
     /// (checked by default). Decides the gateway stage's service flag.
     #[serde(default = "default_true")]
     pub install_gateway_service: bool,
@@ -178,7 +178,7 @@ pub async fn get_bootstrap_status(
     })
 }
 
-/// Spawn the locally-built Hermes desktop binary, then close the installer
+/// Spawn the locally-built Turing desktop binary, then close the installer
 /// window. Caller resolves the binary path from `install_root`.
 ///
 /// Returns Err with a human-readable message if the binary doesn't exist
@@ -190,7 +190,7 @@ pub async fn get_bootstrap_status(
 /// a second invoke while the first is still in flight — e.g. the frontend's
 /// recovery timeout re-enabling Launch while the first command is stalled in
 /// its AV-held probe — reports an error instead of spawning a second
-/// Hermes.exe moments before the first one appears.
+/// Turing.exe moments before the first one appears.
 #[tauri::command]
 pub async fn launch_hermes_desktop(
     app: AppHandle,
@@ -223,7 +223,7 @@ pub async fn launch_hermes_desktop(
         Ok(Some(path)) => path,
         Ok(None) => {
             return Err(format!(
-                "Couldn't find a built Hermes desktop at {}. The desktop build step \
+                "Couldn't find a built Turing desktop at {}. The desktop build step \
                  may have been skipped or failed. Run `hermes desktop` from a \
                  terminal to build and launch it.",
                 install_root.join("apps").join("desktop").join("release").display()
@@ -232,10 +232,10 @@ pub async fn launch_hermes_desktop(
         Err(message) => return Err(message),
     };
 
-    tracing::info!(?exe_path, "launching Hermes desktop");
+    tracing::info!(?exe_path, "launching Turing desktop");
 
     // Detach from us — the installer is about to exit. On macOS launch the
-    // bundle through LaunchServices instead of exec'ing Contents/MacOS/Hermes
+    // bundle through LaunchServices instead of exec'ing Contents/MacOS/Turing
     // directly; this matches user double-click/open behavior and avoids cwd /
     // quarantine oddities after a self-update rebuild.
     let mut cmd = desktop_launch_command(&exe_path, &install_root);
@@ -249,7 +249,7 @@ pub async fn launch_hermes_desktop(
     // Spawned: the slot stays claimed for the rest of the process. `app.exit(0)`
     // can return without exiting (update.rs::exit_after_success), and returning
     // Ok would otherwise drop the guard and let a second click spawn another
-    // Hermes.exe once the frontend backstop re-enables Launch.
+    // Turing.exe once the frontend backstop re-enables Launch.
     std::mem::forget(slot);
 
     // Give Windows ~150ms to actually start the new process before we exit.
@@ -268,13 +268,13 @@ pub(crate) fn resolve_hermes_desktop_exe(install_root: &std::path::Path) -> Opti
     let release_dir = install_root.join("apps").join("desktop").join("release");
     let candidates: &[(&str, &str)] = if cfg!(target_os = "windows") {
         &[
-            ("win-unpacked", "Hermes.exe"),
-            ("win-arm64-unpacked", "Hermes.exe"),
+            ("win-unpacked", "Turing.exe"),
+            ("win-arm64-unpacked", "Turing.exe"),
         ]
     } else if cfg!(target_os = "macos") {
         &[
-            ("mac/Hermes.app/Contents/MacOS", "Hermes"),
-            ("mac-arm64/Hermes.app/Contents/MacOS", "Hermes"),
+            ("mac/Turing.app/Contents/MacOS", "Turing"),
+            ("mac-arm64/Turing.app/Contents/MacOS", "Turing"),
         ]
     } else {
         // electron-builder names the x64 dir `linux-unpacked` and every other
@@ -291,7 +291,7 @@ pub(crate) fn resolve_hermes_desktop_exe(install_root: &std::path::Path) -> Opti
 }
 
 /// One launch may ever run per process: a success exits the installer, and a
-/// second `Hermes.exe` moments after the first would double-launch the app.
+/// second `Turing.exe` moments after the first would double-launch the app.
 /// The frontend's recovery timeout can re-enable Launch while the first
 /// invoke is still stalled on its (AV-held) exe probe, so the guard lives on
 /// the backend where both invokes land. Compare-and-swap lets exactly one
@@ -325,7 +325,7 @@ pub(crate) fn claim_launch_slot() -> Result<(), String> {
 /// so a probe still blocked past its deadline keeps the slot claimed until it
 /// returns. A successful spawn `mem::forget`s it, so the flag stays claimed
 /// for the life of the process: a second launch attempt racing the exit (or a
-/// wedged `app.exit`) must not spawn another Hermes.exe.
+/// wedged `app.exit`) must not spawn another Turing.exe.
 struct LaunchSlotReleaseOnExit;
 
 impl Drop for LaunchSlotReleaseOnExit {
@@ -350,7 +350,7 @@ pub(crate) fn probe_deadline_error(install_root: &std::path::Path) -> String {
         "timed out locating the desktop exe after 30s"
     );
     format!(
-        "Timed out looking for the Hermes desktop under {}. Antivirus \
+        "Timed out looking for the Turing desktop under {}. Antivirus \
          software can hold a freshly built binary; retry, or start it \
          with `hermes desktop` from a terminal.",
         install_root
@@ -403,7 +403,7 @@ where
             Err(join_err) => {
                 tracing::error!(%join_err, "desktop exe lookup task failed");
                 Err(format!(
-                    "Couldn't start the search for the Hermes desktop under {}. \
+                    "Couldn't start the search for the Turing desktop under {}. \
                      Run `hermes desktop` from a terminal to launch it.",
                     install_root
                         .join("apps")
@@ -421,7 +421,7 @@ pub(crate) fn resolve_hermes_desktop_app(install_root: &std::path::Path) -> Opti
     let exe = resolve_hermes_desktop_exe(install_root)?;
     #[cfg(target_os = "macos")]
     {
-        // .../Hermes.app/Contents/MacOS/Hermes -> .../Hermes.app
+        // .../Turing.app/Contents/MacOS/Turing -> .../Turing.app
         let app = exe.parent()?.parent()?.parent()?.to_path_buf();
         if app.extension().and_then(|e| e.to_str()) == Some("app") && app.is_dir() {
             return Some(app);
@@ -437,7 +437,7 @@ pub(crate) fn resolve_hermes_desktop_app(install_root: &std::path::Path) -> Opti
 
 /// True when a prior install completed (bootstrap-complete marker present) AND a
 /// launchable desktop app exists on disk. Used by the installer's launcher fast
-/// path so a bare re-open just opens Hermes instead of re-running setup.
+/// path so a bare re-open just opens Turing instead of re-running setup.
 pub(crate) fn hermes_is_installed(install_root: &std::path::Path) -> bool {
     install_root.join(".hermes-bootstrap-complete").exists()
         && resolve_hermes_desktop_exe(install_root).is_some()
@@ -641,7 +641,7 @@ fn spawn_detached_desktop(cmd: &mut std::process::Command) -> std::io::Result<st
 /// installer UI.
 pub(crate) fn spawn_installed_desktop(install_root: &std::path::Path) -> std::io::Result<()> {
     let exe = resolve_hermes_desktop_exe(install_root).ok_or_else(|| {
-        std::io::Error::new(std::io::ErrorKind::NotFound, "no built Hermes desktop app")
+        std::io::Error::new(std::io::ErrorKind::NotFound, "no built Turing desktop app")
     })?;
     let mut cmd = desktop_launch_command_std(&exe, install_root);
     spawn_detached_desktop(&mut cmd).map(|_child| ())
@@ -1344,16 +1344,16 @@ mod tests {
         if cfg!(target_os = "macos") {
             let macos_dir = release
                 .join("mac-arm64")
-                .join("Hermes.app")
+                .join("Turing.app")
                 .join("Contents")
                 .join("MacOS");
             std::fs::create_dir_all(&macos_dir).unwrap();
-            std::fs::write(macos_dir.join("Hermes"), b"#!/bin/sh\n").unwrap();
-            macos_dir.parent().unwrap().parent().unwrap().to_path_buf() // .../Hermes.app
+            std::fs::write(macos_dir.join("Turing"), b"#!/bin/sh\n").unwrap();
+            macos_dir.parent().unwrap().parent().unwrap().to_path_buf() // .../Turing.app
         } else if cfg!(target_os = "windows") {
             let dir = release.join("win-unpacked");
             std::fs::create_dir_all(&dir).unwrap();
-            let exe = dir.join("Hermes.exe");
+            let exe = dir.join("Turing.exe");
             std::fs::write(&exe, b"stub").unwrap();
             exe
         } else {
@@ -1367,7 +1367,7 @@ mod tests {
 
     // The relaunch / install target is derived from the rebuilt desktop app.
     // On macOS this MUST resolve to the .app bundle (what `open` relaunches and
-    // what the updater ditto's over /Applications/Hermes.app). A regression in
+    // what the updater ditto's over /Applications/Turing.app). A regression in
     // this derivation breaks the post-update auto-relaunch, so guard it.
     #[test]
     fn resolve_hermes_desktop_app_finds_built_bundle() {
@@ -1574,7 +1574,7 @@ mod tests {
     // The frontend's recovery timeout can re-enable Launch while the first
     // invoke is still stalled on its exe probe. The slot guarantees a retry
     // is idempotent: the second invoke is refused instead of spawning a
-    // second Hermes.exe moments before the first one appears.
+    // second Turing.exe moments before the first one appears.
 
     #[tokio::test]
     async fn a_stalled_probe_settles_with_the_deadline_error() {

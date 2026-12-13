@@ -473,7 +473,7 @@ def _migrate_misaligned_fts_source(holder: StoreHolder, cursor: sqlite3.Cursor, 
         cursor.execute(_DROP_RETIRED_TOOL_HIGH_WATER_SQL)
         if marker_only and has_messages:
             logger.warning(
-                "%s carried the tool-row high-water marker that only Hermes releases older than FTS storage v%d "
+                "%s carried the tool-row high-water marker that only Turing releases older than FTS storage v%d "
                 "write; rebuilt messages_fts from the aligned projection in %.1fs. Downgrading is unsupported.",
                 holder.db_path, FTS_STORAGE_VERSION, time.monotonic() - started)
 

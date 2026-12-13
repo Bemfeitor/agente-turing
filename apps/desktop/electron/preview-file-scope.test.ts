@@ -324,7 +324,7 @@ describe('pages opened from a shared folder load only themselves', () => {
   })
 
   // Trailing spaces are legal in POSIX names (not on Windows); a registered home is never trimmed.
-  it.skipIf(process.platform === 'win32')('a registered Hermes home whose name ends in a space', async () => {
+  it.skipIf(process.platform === 'win32')('a registered Turing home whose name ends in a space', async () => {
     for (const rel of ['spaced/hermes /attachments/uploaded.html', 'spaced/hermes /attachments/other-chat.txt']) {
       write(rel)
     }
@@ -393,7 +393,7 @@ describe('pages opened from a shared folder load only themselves', () => {
     expect(await load(at('later', 'attachments', 'other-chat.txt'), 'xhr', guest)).toBe(false)
   })
 
-  it('a profile home linked from outside the Hermes home', async context => {
+  it('a profile home linked from outside the Turing home', async context => {
     if (!linked) {
       context.skip('Windows symlinks require Developer Mode or elevation')
     }

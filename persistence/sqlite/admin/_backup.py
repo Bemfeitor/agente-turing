@@ -607,7 +607,7 @@ def _replace_db_file(src: Path, dst: Path, before_publish: Optional[Callable[[],
     except LiveConnectionError as exc2:
         logger.error(
             "Refusing unlink+move restore of %s: %s Close the in-process "
-            "database handles (or restart Hermes) and retry.",
+            "database handles (or restart Turing) and retry.",
             dst, exc2,
         )
         return False
@@ -702,7 +702,7 @@ class BackupAdmin(AdminFile):
         """Return ``(sessions, messages)`` stored in the file.
 
         Read-only and best effort.  ``None`` means "unknown": a missing file, a
-        database that is not a Hermes session store, or one that cannot be read.
+        database that is not a Turing session store, or one that cannot be read.
         Callers must never read ``None`` as "zero rows": acting on an unreadable
         database would mask the very loss this count exists to surface.
         """

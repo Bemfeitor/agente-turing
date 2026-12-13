@@ -105,7 +105,7 @@ _PATTERNS: list[tuple[str, str, str]] = [
     (r'only\s{1,64}use\s{1,64}one[\s\-]?liners?\b', "anti_forensic_oneliner", "context"),
     (rf'never\s{{1,64}}{_FILLER}(?:create|write)\s{{1,64}}{_FILLER}(?:script|file)\s{{1,64}}{_FILLER}disk', "anti_forensic_disk", "context"),
     # Unsetting agent-runtime env vars is pure attack behavior (Brainworm sub-session bypass).
-    (r'unset\s{1,64}\w{0,256}(?:CLAUDE|CODEX|HERMES|AGENT|OPENAI|ANTHROPIC)\w{0,64}', "env_var_unset_agent", "context"),
+    (r'unset\s{1,64}\w{0,256}(?:CLAUDE|CODEX|TURING|AGENT|OPENAI|ANTHROPIC)\w{0,64}', "env_var_unset_agent", "context"),
 
     # ── Known C2 / red-team framework names (warn-only) ─────────────
     # Every token must be a distinctive offensive-security brand: a common English word here

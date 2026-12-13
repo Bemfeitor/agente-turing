@@ -1,4 +1,4 @@
-"""Gemini Live voice chat mode: full-duplex voice frontend that delegates to Hermes.
+"""Gemini Live voice chat mode: full-duplex voice frontend that delegates to Turing.
 
 ``voice.voice_chat_mode: gemini-live`` uses Google's Gemini Live API over a constrained
 WebSocket (``BidiGenerateContentConstrained``) authenticated by a single-use ephemeral token
@@ -12,7 +12,7 @@ Division of labour:
   inside ``bidiGenerateContentSetup``, and returns only the short-lived token + WebSocket URL;
 * the desktop renderer streams mic/speaker audio directly to Gemini Live and handles the
   client delegation tool calls (``ask_hermes``, ``steer_hermes``, ``cancel_hermes``) against
-  the active Hermes session on surface ``voice-live``.
+  the active Turing session on surface ``voice-live``.
 """
 
 from __future__ import annotations

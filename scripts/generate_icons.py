@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Generate every app icon in the repo from the nous-girl art + platform backgrounds.
+"""Generate every app icon from the Turing monogram and platform backgrounds.
+
+The source and output filenames retain their upstream names for build
+compatibility. Their artwork is the Turing mark in this fork.
 
 Usage (from repo root):
     node scripts/generate-icons.mjs           # write
@@ -50,7 +53,7 @@ Containers: Pillow for multi-size .ico and .icns.
 
 Dependencies:
     Pillow and resvg-py are core runtime dependencies; run this file with a
-    Hermes runtime interpreter (scripts/generate-icons.mjs uses HERMES_PYTHON).
+    Turing runtime interpreter (scripts/generate-icons.mjs uses HERMES_PYTHON).
 
 Outputs (99 files):
   assets/icon-master.svg                              generated light master
@@ -109,7 +112,7 @@ try:
     import resvg_py
 except ImportError:
     sys.exit(
-        "resvg-py is missing: run the generator with a Hermes runtime interpreter\n"
+        "resvg-py is missing: run the generator with a Turing runtime interpreter\n"
         "  (HERMES_PYTHON=<hermes venv python> node scripts/generate-icons.mjs)"
     )
 

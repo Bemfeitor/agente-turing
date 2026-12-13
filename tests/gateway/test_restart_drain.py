@@ -587,7 +587,7 @@ async def test_windows_detached_restart_scrubs_gateway_marker(monkeypatch, tmp_p
 @pytest.mark.asyncio
 async def test_windows_restart_respawn_is_bound_to_this_checkout(monkeypatch):
     """The watcher's bootstrap drops PYTHONPATH, so a bare ``python -m hermes_cli.main`` respawn
-    from a PYTHONPATH-only checkout could not import Hermes (#152714)."""
+    from a PYTHONPATH-only checkout could not import Turing (#152714)."""
     runner, _adapter = make_restart_runner()
     popen_calls = []
     monkeypatch.setattr(gateway_run, "_resolve_hermes_bin", lambda: [sys.executable, "-m", "hermes_cli.main"])

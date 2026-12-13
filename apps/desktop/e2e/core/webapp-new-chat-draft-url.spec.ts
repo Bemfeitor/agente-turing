@@ -230,9 +230,9 @@ test('New chat picker syncs local ?profile= and remote #/?connection=...&profile
       })
       .toBe(`?profile=work#/${encodeURIComponent(workSessionId)}`)
 
-    // 2. Pick local `Hermes` (default) while saved local default is `work` -> URL becomes ?profile=default#/,
+    // 2. Pick local `Turing` (default) while saved local default is `work` -> URL becomes ?profile=default#/,
     //    survives reload, and sends to Hub `default`.
-    await pickNewChatAgent(page, 'Hermes · This device')
+    await pickNewChatAgent(page, 'Turing · This device')
     await expect
       .poll(() => {
         const u = new URL(page.url())
@@ -274,7 +274,7 @@ test('New chat picker syncs local ?profile= and remote #/?connection=...&profile
     await expect(page.getByRole('group', { name: 'reviewer · Mini' }).locator('[data-active-agent]')).toBeVisible({
       timeout: 30_000
     })
-    await expect(page.getByRole('group', { name: 'Hermes · This device' }).locator('[data-active-agent]')).toHaveCount(
+    await expect(page.getByRole('group', { name: 'Turing · This device' }).locator('[data-active-agent]')).toHaveCount(
       0
     )
     await expect
@@ -306,7 +306,7 @@ test('New chat picker syncs local ?profile= and remote #/?connection=...&profile
       timeout: 30_000
     })
     await expect(
-      coldTab.getByRole('group', { name: 'Hermes · This device' }).locator('[data-active-agent]')
+      coldTab.getByRole('group', { name: 'Turing · This device' }).locator('[data-active-agent]')
     ).toHaveCount(0)
     const coldUrl = new URL(coldTab.url())
     expect(coldUrl.search).toBe('')
@@ -354,9 +354,9 @@ test('New chat picker syncs local ?profile= and remote #/?connection=...&profile
       })
       .toBe(expectedNotesChatUrl)
 
-    const miniDefaultGroup = page.getByRole('group', { name: 'Hermes · Mini' })
+    const miniDefaultGroup = page.getByRole('group', { name: 'Turing · Mini' })
     await expect(miniDefaultGroup).toBeVisible({ timeout: 60_000 })
-    await miniDefaultGroup.getByRole('button', { name: 'New chat with this agent: Hermes' }).click()
+    await miniDefaultGroup.getByRole('button', { name: 'New chat with this agent: Turing's }).click()
     await expect(page.getByRole('tab', { name: 'Untitled chat', selected: true })).toBeVisible({ timeout: 30_000 })
     const afterStackUrl = new URL(page.url())
     expect(`${afterStackUrl.search}${afterStackUrl.hash}`).toBe(expectedNotesChatUrl)

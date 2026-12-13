@@ -17,7 +17,7 @@
  *
  * A retry after any failure is idempotent: the backend holds a one-shot
  * launch slot, so a second invoke while the first is still in flight is
- * refused with its own message instead of spawning a second Hermes.exe.
+ * refused with its own message instead of spawning a second Turing.exe.
  */
 export const LAUNCH_INVOKE_BACKSTOP_MS = 35_000
 
@@ -36,7 +36,7 @@ export const LAUNCH_EXIT_GRACE_MS = 10_000
 export class LaunchStillOpenError extends Error {
   constructor() {
     super(
-      "Hermes was started, but Setup didn't close by itself. If the desktop app hasn't opened, " +
+      "Turing was started, but Setup didn't close by itself. If the desktop app hasn't opened, " +
         'run `hermes desktop` from a terminal.'
     )
     this.name = 'LaunchStillOpenError'

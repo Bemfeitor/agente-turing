@@ -123,7 +123,7 @@ def capture_initial_singletons_before_test() -> None:
 
 
 def _restore_uvicorn_logging() -> None:
-    # Both real test servers and the Hermes listener configure these process-wide loggers.
+    # Both real test servers and the Turing listener configure these process-wide loggers.
     # A handler that outlives its file points at the previous capture stream.
     for name, (handlers, level, propagate, disabled) in _uvicorn_before_file.items():
         logger = logging.getLogger(name)

@@ -42,7 +42,7 @@ stuck at 100% with an empty destination file. If you set
 same path in `config.yaml` (see below).
 :::
 
-## Configure Hermes
+## Configure Turing
 
 ### Via setup wizard
 
@@ -75,7 +75,7 @@ SIMPLEX_HOME_CHANNEL=<contact-id>
 
 ### Received attachments (`config.yaml`)
 
-If the daemon runs with `--files-folder`, tell Hermes where that folder is
+If the daemon runs with `--files-folder`, tell Turing where that folder is
 under `platforms.simplex.extra` in `~/.hermes/config.yaml`:
 
 ```yaml
@@ -170,7 +170,7 @@ hermes send simplex:<contact-id> "Done!"
 ## Privacy notes
 
 - SimpleX never reveals phone numbers or email addresses — contacts use opaque IDs
-- The connection between Hermes and the daemon is local WebSocket (`ws://127.0.0.1:5225`) — no data leaves your machine
+- The connection between Turing and the daemon is local WebSocket (`ws://127.0.0.1:5225`) — no data leaves your machine
 - Messages are end-to-end encrypted by the SimpleX protocol before reaching the daemon
 
 ## Troubleshooting

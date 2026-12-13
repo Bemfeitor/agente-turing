@@ -53,7 +53,7 @@ def model_retirement(provider: str, model: str) -> ModelRetirement | None:
     """The retirement for ``model`` on ``provider`` (aliases accepted), else None.
 
     The model goes through the same normalizer the request path uses (``openai/x``, ``openai:x``
-    reach the wire as ``x``), then loses the Hermes-only ``-900k`` picker suffix."""
+    reach the wire as ``x``), then loses the Turing-only ``-900k`` picker suffix."""
     from hermes_cli.model_normalize import normalize_model_for_provider
 
     canonical = normalize_provider(str(provider or ""))

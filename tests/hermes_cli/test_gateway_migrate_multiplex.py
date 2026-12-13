@@ -697,7 +697,7 @@ def test_failed_legacy_disable_during_default_install_runs_migration_recovery(fl
     legacy_dir.mkdir()
     legacy_unit = legacy_dir / "hermes.service"
     legacy_unit.write_bytes(
-        b"[Unit]\nDescription=Hermes Gateway\n[Service]\n"
+        b"[Unit]\nDescription=Turing Gateway\n[Service]\n"
         b"ExecStart=/usr/bin/python -m hermes_cli.main gateway run --replace\n"
     )
     new_unit = tmp_path / "user-units" / "hermes-gateway.service"

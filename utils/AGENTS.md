@@ -3,7 +3,7 @@
 Applies on top of the root `AGENTS.md`.
 
 `utils/` is the bottom of the import graph: small helpers that several top-level packages call
-and that know nothing about Hermes as a product. It is not the place for shared code in general,
+and that know nothing about Turing as a product. It is not the place for shared code in general,
 and it is never the fix for an import cycle.
 
 | Module | Subject |
@@ -12,7 +12,7 @@ and it is never the fix for an import cycle.
 | `urls.py` | base URL hostname, path, origin, host matching |
 | `env.py` | truthy values, numeric env vars, proxy env vars |
 | `git.py` | one git command run and returned: output as UTF-8 text, stdin closed; the caller passes argv, environment and timeout |
-| `url_safety.py` | the SSRF guard: which URLs Hermes may fetch, and httpx clients that check again at connect; the stated exception to test 3, since it reads the `security.*` URL policy keys |
+| `url_safety.py` | the SSRF guard: which URLs Turing may fetch, and httpx clients that check again at connect; the stated exception to test 3, since it reads the `security.*` URL policy keys |
 | `spill_safety.py` | files and directories a caller creates for output it saves aside: exclusive create, no symlink followed, owner-only modes unless the caller asks otherwise |
 | `path_safety.py` | a path checked before use: resolves inside a root, holds a literal `..`, holds control characters or line separators |
 | `text.py` | characters that must not reach a terminal or a model: ANSI escapes, control characters, Unicode TAG and bidi controls; `strip_tool_metadata_text` predates test 3 and keeps its name |
@@ -24,7 +24,7 @@ and it is never the fix for an import cycle.
 2. **Subject.** The code fits an existing module, or it starts a module named for a subject a
    newcomer would guess (`processes.py`, `text.py`) with enough code to be worth a file. Refused
    names: `misc`, `common`, `helpers`, `shared`, `base`, `core`, `compat`.
-3. **Product.** The code reads no config, no secret and no Hermes home, and its names and
+3. **Product.** The code reads no config, no secret and no Turing home, and its names and
    parameters mention no profile, session, agent, tool, gateway or plugin. The caller passes in
    the path, the value or the timeout. The one standing exception: the atomic writers in
    `files.py` call `hermes_constants.mkdir_under_hermes_home`, so a write never resurrects a
@@ -35,7 +35,7 @@ Code that fails a test has an owner elsewhere:
 | Kind of code | Owner |
 |---|---|
 | Used by one package | that package |
-| Hermes home and paths | `hermes_constants.py` |
+| Turing home and paths | `hermes_constants.py` |
 | Host facts, executable lookup | `hermes_platform/` |
 | Secrets and credentials | `agent/secret_scope.py` |
 | `.env` file contents, process-global env names, the process's own home | `hermes_cli/profile_env.py` |

@@ -24,7 +24,7 @@ from tests.hermes_cli.test_gateway_migrate_backends_apply import (
 
 @pytest.fixture(autouse=True)
 def _standard_root(monkeypatch):
-    """The homes here stand for the user's standard Hermes root, so steps say `hermes -p NAME`; the root
+    """The homes here stand for the user's standard Turing root, so steps say `hermes -p NAME`; the root
     pin for any other root is tested in test_gateway_migrate_backends_root_pin.py."""
     monkeypatch.setattr("hermes_cli.gateway_migrate_backends_plan._is_standard_root", lambda root: True)
 
@@ -49,10 +49,10 @@ def _dump(*tasks: str) -> str:
 
 def test_the_task_that_runs_the_backends_arguments_is_named_with_its_folder():
     xml = _dump(_task(r"\Hermes_Gateway", "wscript.exe", r'"C:\x\gateway.vbs"'),
-                _task(r"\Hermes Dashboard", _EXE, "dashboard --no-open --host 0.0.0.0 --port 9119"),
+                _task(r"\Turing Dashboard", _EXE, "dashboard --no-open --host 0.0.0.0 --port 9119"),
                 _task(r"\Me\Other", _EXE, "dashboard --port 9200"),
                 _task(r"\Microsoft\Windows\Defrag", "defrag.exe", "-c"))
-    assert gw.tasks_running(xml, _BACKEND) == [("Hermes Dashboard", True)]
+    assert gw.tasks_running(xml, _BACKEND) == [("Turing Dashboard", True)]
     assert gw.tasks_running(xml, [_PY, "-I", _EXE, "dashboard", "--port", "9200"]) == [(r"Me\Other", True)]
 
 
@@ -87,7 +87,7 @@ _ARGS = "dashboard --no-open --host 0.0.0.0 --port 9119"
 
 
 def test_startup_folder_entries_are_found_by_the_exact_command_they_start(tmp_path):
-    lnk = tmp_path / "Hermes dashboard.lnk"
+    lnk = tmp_path / "Turing dashboard.lnk"
     lnk.write_bytes(_lnk(_EXE, _ARGS))
     (tmp_path / "other port.lnk").write_bytes(_lnk(_EXE, "dashboard --no-open --host 0.0.0.0 --port 9200"))
     (tmp_path / "fewer args.lnk").write_bytes(_lnk(_EXE, "dashboard"))
@@ -154,15 +154,15 @@ def _item(**kw):
 
 
 def test_steps_for_a_scheduled_task_end_and_disable_it_before_the_gateway_is_installed():
-    steps = gw.manual_steps("0.0.0.0", 9119, _item(supervisor="scheduled-task", unit="Hermes Dashboard", pid=11))
+    steps = gw.manual_steps("0.0.0.0", 9119, _item(supervisor="scheduled-task", unit="Turing Dashboard", pid=11))
     assert steps == [f"{_H} webapp --build-only", f"{_H} config set webapp.enabled true",
                      f"{_H} config set webapp.host 0.0.0.0", f"{_H} config set webapp.port 9119",
-                     'schtasks /End /TN "Hermes Dashboard"', 'schtasks /Change /TN "Hermes Dashboard" /DISABLE',
+                     'schtasks /End /TN "Turing Dashboard"', 'schtasks /Change /TN "Turing Dashboard" /DISABLE',
                      *_TAIL]
 
 
 def test_steps_never_use_posix_only_syntax_and_name_env_keys_without_values(tmp_path):
-    entry = tmp_path / "Hermes dashboard.lnk"
+    entry = tmp_path / "Turing dashboard.lnk"
     for item in (_item(supervisor="startup-folder", unit=entry.name, unit_path=str(entry), pid=42),
                  _item(supervisor="scheduled-task"), _item(pid=42), _item()):
         steps = gw.manual_steps("127.0.0.1", 9120, item, env_keys=["HERMES_DASHBOARD_BASIC_AUTH_PASSWORD"],
@@ -211,8 +211,8 @@ class WindowsHost(FakeHost):
     def backends(self):
         if not self.old["active"]:
             return []  # the no-wmic scan lists running processes only
-        path = r"C:\Users\u\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\Hermes Dashboard.lnk"
-        unit = {"scheduled-task": "Hermes Dashboard", "startup-folder": "Hermes Dashboard.lnk"}.get(self.supervisor_name)
+        path = r"C:\Users\u\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\Turing Dashboard.lnk"
+        unit = {"scheduled-task": "Turing Dashboard", "startup-folder": "Turing Dashboard.lnk"}.get(self.supervisor_name)
         return [BackendItem(supervisor=self.supervisor_name, running=True, pid=4242, argv=list(_BACKEND), unit=unit,
                             unit_path=path if self.supervisor_name == "startup-folder" else None,
                             hermes_home=str(self.home), this_home=True)]
@@ -267,7 +267,7 @@ def test_a_task_this_user_cannot_change_exits_6_changes_nothing_and_prints_the_t
     lines = [line.strip() for line in out.splitlines()]
     steps = lines[lines.index("Steps, in this order (one command per line):") + 1:]
     assert steps[4].startswith("# copy HERMES_DASHBOARD_BASIC_AUTH_PASSWORD, HERMES_DASHBOARD_BASIC_AUTH_SECRET")
-    assert steps[5:] == ['schtasks /End /TN "Hermes Dashboard"', 'schtasks /Change /TN "Hermes Dashboard" /DISABLE',
+    assert steps[5:] == ['schtasks /End /TN "Turing Dashboard"', 'schtasks /Change /TN "Turing Dashboard" /DISABLE',
                          *_TAIL]
     assert _PASSWORD not in out and "chmod" not in out and "&&" not in out
 
@@ -285,7 +285,7 @@ def test_windows_steps_block_when_a_turn_is_running_unless_force_interrupt(home,
     assert engine.cmd_apply(host, _args(dry_run=True, force_interrupt=True)) == engine.EXIT_UNSUPPORTED
     out = capsys.readouterr().out
     assert "1 turn(s) are running on it now: stopping it interrupts them" in out
-    assert 'schtasks /End /TN "Hermes Dashboard"' in out
+    assert 'schtasks /End /TN "Turing Dashboard"' in out
 
 
 def test_forced_windows_steps_with_unreadable_turns_carry_a_warning(home, capsys):
@@ -296,7 +296,7 @@ def test_forced_windows_steps_with_unreadable_turns_carry_a_warning(home, capsys
     out = capsys.readouterr().out
     assert "Its turn activity could not be read, so turns may be running on it now: stopping it interrupts them." \
         in out
-    assert 'schtasks /End /TN "Hermes Dashboard"' in out
+    assert 'schtasks /End /TN "Turing Dashboard"' in out
 
 
 def test_an_already_blocked_windows_plan_reads_no_turns_and_adds_no_turn_blocker(home, capsys):
@@ -353,7 +353,7 @@ def test_wmic_missing_follows_the_path_through_the_shared_resolver(tmp_path, mon
 def test_a_task_of_another_install_with_the_same_arguments_is_not_named():
     """InstallB's task runs the same arguments, but stopping it leaves InstallA's backend starting at sign-in."""
     other = r"C:\InstallB\hermes\bin\hermes.exe"
-    xml = _dump(_task(r"\Hermes Dashboard", other, "dashboard --no-open --host 0.0.0.0 --port 9119"))
+    xml = _dump(_task(r"\Turing Dashboard", other, "dashboard --no-open --host 0.0.0.0 --port 9119"))
     assert gw.tasks_running(xml, _BACKEND) == []
     # A task that names a bare `hermes` cannot be tied to an install: it is not named either.
     assert gw.tasks_running(_dump(_task(r"\Bare", "hermes", "dashboard --no-open --host 0.0.0.0 --port 9119")),
@@ -389,12 +389,12 @@ def test_a_backend_found_without_wmic_gets_its_profile_home_from_its_exact_argv(
 def test_a_startup_shortcut_is_moved_out_of_the_startup_folder_with_its_undo():
     """A renamed `.lnk.disabled` left in Startup makes Windows ask which app opens it at every sign-in."""
     startup = r"C:\Users\u\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"
-    entry, home = startup + r"\Hermes dashboard.lnk", r"C:\Users\u\.hermes"
-    item = _item(supervisor="startup-folder", unit="Hermes dashboard.lnk", unit_path=entry, pid=42)
+    entry, home = startup + r"\Turing dashboard.lnk", r"C:\Users\u\.hermes"
+    item = _item(supervisor="startup-folder", unit="Turing dashboard.lnk", unit_path=entry, pid=42)
 
     steps = gw.manual_steps("127.0.0.1", 9120, item, home=home)
 
-    backup = home + r"\backend_migration\Hermes dashboard.lnk"
+    backup = home + r"\backend_migration\Turing dashboard.lnk"
     i = steps.index(f'move "{entry}" "{backup}"')
     assert steps[i - 2] == f'mkdir "{home}\\backend_migration"'
     assert steps[i + 1] == f'# to undo later: move "{backup}" "{entry}"'
@@ -413,7 +413,7 @@ def test_a_windows_backend_without_api_health_is_unknown_activity(home, capsys, 
     host = no_health_host(WindowsHost, home, no_health_backend)
     argv = [a if a != "9119" else str(no_health_backend.port) for a in _BACKEND]
     host.backends = lambda: [BackendItem(supervisor="scheduled-task", running=True, pid=4242, argv=argv,
-                                         unit="Hermes Dashboard", hermes_home=str(home), this_home=True)]
+                                         unit="Turing Dashboard", hermes_home=str(home), this_home=True)]
 
     assert engine.cmd_apply(host, _args(dry_run=True, json=True)) == engine.EXIT_BLOCKED
     blocked = json.loads(capsys.readouterr().out)["plan"]
@@ -421,7 +421,7 @@ def test_a_windows_backend_without_api_health_is_unknown_activity(home, capsys, 
     assert blocked["running_turns"] is None and blocked["unsupported"][0]["steps"] == []
 
     assert engine.cmd_apply(host, _args(dry_run=True, force_interrupt=True)) == engine.EXIT_UNSUPPORTED
-    assert 'schtasks /End /TN "Hermes Dashboard"' in capsys.readouterr().out
+    assert 'schtasks /End /TN "Turing Dashboard"' in capsys.readouterr().out
 
 
 def test_a_forced_windows_plan_with_running_turns_keeps_the_count_in_its_instructions(home, capsys):
@@ -502,7 +502,7 @@ def test_who_may_change_a_task_is_read_from_its_security_descriptor(sddl, writab
 
 def _drive(**kw):
     item = BackendItem(supervisor=kw.pop("supervisor", "scheduled-task"), running=True, pid=4242,
-                       unit=kw.pop("unit", "Hermes Dashboard"), unit_path=kw.pop("unit_path", None))
+                       unit=kw.pop("unit", "Turing Dashboard"), unit_path=kw.pop("unit_path", None))
     host = SimpleNamespace(windows_store_autostart=lambda: kw.get("store"),
                            windows_caller=lambda: kw.get("caller", {"elevated": False, "session": 1}),
                            windows_process=lambda pid: kw.get("backend", {"elevated": False, "session": 1}),
@@ -553,7 +553,7 @@ def test_a_task_the_user_registered_is_ended_disabled_and_the_gateway_started(ho
     assert code == engine.EXIT_OK, out
     assert host.calls[:2] == ["set_env", "set_config"]
     assert host.calls[2:] == ["install_gateway", "old_stop", "old_disable", "gateway_start"]
-    assert "its task Hermes Dashboard disabled" in out and "starts when you sign in to Windows" in out
+    assert "its task Turing Dashboard disabled" in out and "starts when you sign in to Windows" in out
     assert json.loads((home / "backend_migration.json").read_text())["state"] == "done"
 
 
@@ -593,7 +593,7 @@ def test_an_elevated_run_keeps_the_printed_steps_and_changes_nothing(home, capsy
     code, out = _moved(host, home, capsys)
 
     assert code == engine.EXIT_UNSUPPORTED and host.calls == [] and _files(home) == before
-    assert "This command runs as administrator" in out and 'schtasks /End /TN "Hermes Dashboard"' in out
+    assert "This command runs as administrator" in out and 'schtasks /End /TN "Turing Dashboard"' in out
 
 
 def test_detach_on_windows_starts_the_background_run_for_a_task_it_can_move(home, capsys):
@@ -607,7 +607,7 @@ def test_detach_on_windows_starts_the_background_run_for_a_task_it_can_move(home
 def test_a_startup_entry_is_moved_into_the_home_and_back(tmp_path):
     startup = tmp_path / "Startup"
     startup.mkdir()
-    entry = startup / "Hermes Dashboard.lnk"
+    entry = startup / "Turing Dashboard.lnk"
     entry.write_bytes(_lnk(_EXE, _ARGS))
     host = SimpleNamespace(home=tmp_path / "home")
     rec = {"supervisor": "startup-folder", "unit_path": str(entry)}
@@ -623,12 +623,12 @@ def test_a_startup_entry_is_moved_into_the_home_and_back(tmp_path):
 
 
 def test_the_printed_and_the_automatic_move_park_a_startup_entry_in_the_same_place(tmp_path):
-    entry = r"C:\Users\u\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\Hermes dashboard.lnk"
+    entry = r"C:\Users\u\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\Turing dashboard.lnk"
     home = r"C:\Users\u\AppData\Local\hermes"
     steps = gw.manual_steps("127.0.0.1", 9120, _item(supervisor="startup-folder", unit_path=entry, pid=4), home=home)
     import ntpath
-    assert f'move "{entry}" "{ntpath.join(home, "backend_migration", "Hermes dashboard.lnk")}"' in steps
-    assert gw.startup_backup(home, entry).name == "Hermes dashboard.lnk"
+    assert f'move "{entry}" "{ntpath.join(home, "backend_migration", "Turing dashboard.lnk")}"' in steps
+    assert gw.startup_backup(home, entry).name == "Turing dashboard.lnk"
     assert gw.startup_backup(home, entry).parent.name == "backend_migration"
 
 
@@ -799,7 +799,7 @@ def test_a_store_install_keeps_the_printed_steps_and_changes_nothing(home, capsy
     out = capsys.readouterr().out
 
     assert code == engine.EXIT_UNSUPPORTED and host.calls == [] and _files(home) == before
-    assert "Microsoft Store (MSIX) install" in out and 'schtasks /End /TN "Hermes Dashboard"' in out
+    assert "Microsoft Store (MSIX) install" in out and 'schtasks /End /TN "Turing Dashboard"' in out
 
 
 # --------------------------------------------------------------------------- a backend this user cannot read
@@ -831,7 +831,7 @@ def test_hidden_listeners_lists_only_unreadable_processes_inside_the_install(mon
     procs = {
         1: (psutil.AccessDenied(1), root + r"\tools\python\python.exe"),  # elevated backend
         2: (["python.exe", "-m", "x"], root + r"\tools\python\python.exe"),  # readable: the scan saw it
-        3: (psutil.AccessDenied(3), r"C:\Windows\System32\svchost.exe"),  # not Hermes
+        3: (psutil.AccessDenied(3), r"C:\Windows\System32\svchost.exe"),  # not Turing
     }
 
     class P:
@@ -861,8 +861,8 @@ def test_hidden_listeners_lists_only_unreadable_processes_inside_the_install(mon
 
 
 @pytest.mark.parametrize(("tasks", "expected"), [
-    ([("Hermes Dashboard", True)], ("scheduled-task", "Hermes Dashboard", None)),
-    ([("Hermes Dashboard", False)], ("manual", None, None)),  # a disabled task does not start it again
+    ([("Turing Dashboard", True)], ("scheduled-task", "Turing Dashboard", None)),
+    ([("Turing Dashboard", False)], ("manual", None, None)),  # a disabled task does not start it again
     ([("A", True), ("B", True)], ("scheduled-task", None, None)),  # which to disable: printed steps
     ([], ("manual", None, None)),
 ])
@@ -960,4 +960,4 @@ def test_a_listener_that_only_shares_the_python_is_not_called_hermes(monkeypatch
     row = {"pid": 7, "exe": r"C:\Python314\python.exe", "host": "127.0.0.1", "port": 7777, "session": 0}
     text = gw.hidden_listener_blocker([{**row, "hermes": False}])
     assert text.startswith("An unidentified process") and "taskkill" not in text
-    assert gw.hidden_listener_blocker([{**row, "hermes": True}]).startswith("A Hermes process")
+    assert gw.hidden_listener_blocker([{**row, "hermes": True}]).startswith("A Turing process")

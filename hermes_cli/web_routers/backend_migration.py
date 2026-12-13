@@ -13,7 +13,7 @@
 * ``GET  /api/gateway/migrate/backends/status``  the ``--status --json`` shape, plus the run log's tail and
   ``alive`` (whether a ``running`` record's process still lives).
 
-Every route takes ``?profile=``: it acts on that profile's Hermes home, resolved per request as the rest of
+Every route takes ``?profile=``: it acts on that profile's Turing home, resolved per request as the rest of
 the dashboard resolves it (``_config_profile_scope``), and the detached run is started with ``-p <profile>``.
 A profile this server does not have is a 404 ``unknown_profile``; there is no fallback to another home.
 Without ``?profile=`` the routes act on this process's own home.
@@ -108,7 +108,7 @@ class UnknownProfile(Exception):
 
 @dataclass(frozen=True)
 class Target:
-    """The Hermes home a request acts on. ``profile`` is the name a ``hermes -p`` command takes (None when
+    """The Turing home a request acts on. ``profile`` is the name a ``hermes -p`` command takes (None when
     this home is no profile home, e.g. a custom ``HERMES_HOME``); ``requested`` is the query's own value."""
 
     home: Path
@@ -616,7 +616,7 @@ async def backend_migration_apply(body: Optional[ApplyBody] = None, profile: Opt
         return refusal
     plan = await _off_loop(target, lambda: _build_plan(host, body))
     if plan.nothing_to_do:
-        return _refuse(host, 409, "nothing_to_do", "No older Hermes server serves this home: nothing to move.")
+        return _refuse(host, 409, "nothing_to_do", "No older Turing server serves this home: nothing to move.")
     view = _plan_view(plan, target.profile)
     from hermes_cli.gateway_migrate_backends_apply import plan_token
     if body.expect is not None and plan_token(plan) != body.expect:

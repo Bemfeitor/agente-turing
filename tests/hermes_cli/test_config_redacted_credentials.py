@@ -38,7 +38,7 @@ _SAMPLES = {
 
 
 def _redactor_values():
-    """Every value Hermes's own redactor/maskers show the agent for the sample credentials."""
+    """Every value Turing's own redactor/maskers show the agent for the sample credentials."""
     from agent.redact import _mask_token, _mask_token_nonreusable, mask_secret, redact_sensitive_text
     shown = {"***", "sk-...", "****redacted****", "[REDACTED]"}
     for name, secret in _SAMPLES.items():

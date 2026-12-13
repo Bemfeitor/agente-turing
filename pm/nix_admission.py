@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 REMEDY = ("add them to the Nix package (extraPythonPackages for plugin requirements, "
-          "extraDependencyGroups for Hermes extras) and rebuild; nothing was changed")
+          "extraDependencyGroups for Turing extras) and rebuild; nothing was changed")
 
 
 @dataclass(frozen=True)
@@ -62,7 +62,7 @@ class NixPackage:
 
 
     def unavailable(self, extras: Iterable[str]) -> list[str]:
-        """The requested extras no rebuild of this package can add: unknown to this Hermes, or
+        """The requested extras no rebuild of this package can add: unknown to this Turing, or
         gated to other platforms (``matrix`` on macOS)."""
         return _unavailable(list(extras), _installed(list(self.import_path)))
 
@@ -71,7 +71,7 @@ def _unavailable(extras: list[str], installed: dict) -> list[str]:
     report = []
     for extra in extras:
         if _extra_requirements(extra, installed, set()) is None:
-            report.append(f"extra '{extra}' (no such extra in this Hermes)")
+            report.append(f"extra '{extra}' (no such extra in this Turing)")
         elif _gated_off(extra, installed):
             report.append(f"extra '{extra}' (not supported on this platform)")
     return report
@@ -82,7 +82,7 @@ def nix_package() -> NixPackage | None:
 
     A PM worker's ``repo_root`` is the tree its caller named (pm/worker.py), and
     ``install_stamp_path`` reads ``HERMES_INSTALL_ROOT``'s stamp for it, which update staging relies
-    on. Only the tree executing this code is the Nix package, so a checkout a Nix-installed Hermes
+    on. Only the tree executing this code is the Nix package, so a checkout a Nix-installed Turing
     was asked to sync is judged by its own stamp.
     """
     from pm.package import InstallError
@@ -172,7 +172,7 @@ def _feature_requirements(distribution, feature: str) -> list[str]:
 
 
 def _extra_requirements(extra: str, installed: dict, seen: set[str]) -> list[str] | None:
-    """Requirements the installed Hermes declares for *extra*; None when it declares no such extra."""
+    """Requirements the installed Turing declares for *extra*; None when it declares no such extra."""
     from packaging.requirements import Requirement
     from packaging.utils import canonicalize_name
 
@@ -203,7 +203,7 @@ def _extra_requirements(extra: str, installed: dict, seen: set[str]) -> list[str
 
 
 def _gated_off(extra: str, installed: dict) -> bool:
-    """The installed Hermes declares requirements for *extra* and none applies on this platform.
+    """The installed Turing declares requirements for *extra* and none applies on this platform.
 
     pyproject's ``[tool.hermes.extras-platforms]`` gate is not in the package, so the requirements'
     own markers are the only record that an extra (``matrix`` on macOS) is unsupported here.

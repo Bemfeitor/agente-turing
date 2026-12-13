@@ -4,7 +4,7 @@ OSC 9 (``ESC ] 9 ; <body> BEL``): Ghostty, iTerm2, Kitty and WezTerm raise an OS
 others drop it. OSC 777 (``ESC ] 777 ; notify ; warp://cli-agent ; <json> BEL``): Warp's
 structured CLI-agent protocol (tab status + notification mailbox). OSC 7501 reports live
 turn/prompt status. OSC 7577 reports an authenticated resume command so supporting terminals
-can bring Hermes back across terminal/server restarts.
+can bring Turing back across terminal/server restarts.
 
 Inside the running CLI, ``HermesCLI._ring_bell`` sends ``notification_sequence()`` through the
 prompt_toolkit output on the app loop (a second writer on the tty would splice into an in-flight kitty
@@ -65,7 +65,7 @@ def osc9(body: str) -> str:
 
 
 def program_status_sequence(state: str, *, kind: str = "", message: str = "") -> str:
-    """Encode one OSC 7501 Program Status Protocol report for Hermes' root record."""
+    """Encode one OSC 7501 Program Status Protocol report for Turing's root record."""
     if state not in _PROGRAM_STATES:
         raise ValueError(f"unsupported program status state: {state}")
     # The spec treats a kind on any other state, or an unknown kind, as absent; the TUI encoder agrees.
@@ -224,7 +224,7 @@ def warp_osc777(event: str, detail: str, session_id: str = "") -> str:
 
 def notification_sequence(context: str, *, prompt: bool, session_id: str = "", detail: str = "") -> str:
     """OSC 9 (plus Warp OSC 777 when supported) for a blocking prompt or turn end."""
-    seq = osc9(f"Hermes: {context}")
+    seq = osc9(f"Turing: {context}")
     if warp_supported():
         event = "permission_request" if prompt else "stop"
         seq += warp_osc777(event, detail or context, session_id)

@@ -1,6 +1,6 @@
 import type { LiveTranscriptFragment } from '@/lib/voice-live'
 
-/** The Hermes turn a live voice delegation becomes, read off the call's transcript. */
+/** The Turing turn a live voice delegation becomes, read off the call's transcript. */
 
 type Turn = { speaker: 'assistant' | 'user'; text: string }
 
@@ -38,7 +38,7 @@ function answered(question: Turn | undefined, reply: Turn): boolean {
   )
 }
 
-/** Turn transcript fragments into the Hermes turn: `prompt` is what the user
+/** Turn transcript fragments into the Turing turn: `prompt` is what the user
  *  said for this request (the persisted user row), `context` the recent spoken
  *  exchange that rides the model input only (see speech/voice/live.py). `said`
  *  is the user's words alone ('' when there are none: `prompt` then falls back

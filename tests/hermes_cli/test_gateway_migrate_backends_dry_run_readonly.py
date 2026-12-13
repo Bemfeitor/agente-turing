@@ -32,7 +32,7 @@ from tests.waiting import wait_until
 pytestmark = pytest.mark.platforms("linux")  # a scratch POSIX account with a systemd user unit dir
 
 _UNIT = """[Unit]
-Description=Hermes backend (written by hand from the docs)
+Description=Turing backend (written by hand from the docs)
 
 [Service]
 ExecStart=%h/.local/bin/hermes serve --host 127.0.0.1 --port 9119

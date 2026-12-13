@@ -66,7 +66,7 @@ def _payload(app_root: Path, *, resources_name: str = "resources") -> Path:
 def _linux_bundle(tmp_path: Path) -> Path:
     app = tmp_path / "linux-unpacked"
     repo = _payload(app)
-    _exe(app / "Hermes")
+    _exe(app / "Turing")
     # The helpers a Linux Electron tree ships beside its launcher.
     _exe(app / "chrome-sandbox")
     _exe(app / "chrome_crashpad_handler")
@@ -76,17 +76,17 @@ def _linux_bundle(tmp_path: Path) -> Path:
 
 
 def _windows_bundle(tmp_path: Path) -> Path:
-    app = tmp_path / "Hermes"
+    app = tmp_path / "Turing"
     repo = _payload(app)
-    _exe(app / "Hermes.exe")
-    _exe(app / "Uninstall Hermes.exe")
+    _exe(app / "Turing.exe")
+    _exe(app / "Uninstall Turing.exe")
     return repo
 
 
 def _macos_bundle(tmp_path: Path) -> Path:
-    app = tmp_path / "Hermes.app"
+    app = tmp_path / "Turing.app"
     repo = _payload(app / "Contents", resources_name="Resources")
-    _exe(app / "Contents" / "MacOS" / "Hermes")
+    _exe(app / "Contents" / "MacOS" / "Turing")
     return repo
 
 
@@ -99,11 +99,11 @@ def _host_bundle(tmp_path: Path) -> tuple[Path, Path]:
     """
     if sys.platform == "win32":
         repo = _windows_bundle(tmp_path)
-        return repo, tmp_path / "Hermes" / "Hermes.exe"
+        return repo, tmp_path / "Turing" / "Turing.exe"
     if sys.platform == "darwin":
-        return _macos_bundle(tmp_path), tmp_path / "Hermes.app/Contents/MacOS/Hermes"
+        return _macos_bundle(tmp_path), tmp_path / "Turing.app/Contents/MacOS/Turing"
     repo = _linux_bundle(tmp_path)
-    return repo, tmp_path / "linux-unpacked" / "Hermes"
+    return repo, tmp_path / "linux-unpacked" / "Turing"
 
 
 class TestResolveBundleLayout:
@@ -113,19 +113,19 @@ class TestResolveBundleLayout:
         layout = resolve_bundle_layout(repo, platform="linux")
         assert layout.app_root == tmp_path / "linux-unpacked"
         assert layout.payload.name == "agent-payload"
-        assert layout.launcher == tmp_path / "linux-unpacked" / "Hermes"
+        assert layout.launcher == tmp_path / "linux-unpacked" / "Turing"
 
     def test_windows_launcher_is_never_the_uninstaller(self, tmp_path):
         repo = _windows_bundle(tmp_path)
         layout = resolve_bundle_layout(repo, platform="win32")
-        assert layout.launcher == tmp_path / "Hermes" / "Hermes.exe"
+        assert layout.launcher == tmp_path / "Turing" / "Turing.exe"
 
     def test_macos_app_root_climbs_out_of_contents_resources(self, tmp_path):
         repo = _macos_bundle(tmp_path)
         layout = resolve_bundle_layout(repo, platform="darwin")
-        assert layout.app_root == tmp_path / "Hermes.app"
-        assert layout.resources == tmp_path / "Hermes.app" / "Contents" / "Resources"
-        assert layout.launcher == tmp_path / "Hermes.app" / "Contents" / "MacOS" / "Hermes"
+        assert layout.app_root == tmp_path / "Turing.app"
+        assert layout.resources == tmp_path / "Turing.app" / "Contents" / "Resources"
+        assert layout.launcher == tmp_path / "Turing.app" / "Contents" / "MacOS" / "Turing"
 
     def test_ambiguous_launcher_reports_none_rather_than_guessing(self, tmp_path):
         repo = _windows_bundle(tmp_path)
@@ -184,10 +184,10 @@ class TestLaunchDetached:
             return SimpleNamespace(pid=1234)
 
         with patch("hermes_cli.bundled_app.subprocess.Popen", side_effect=fake_popen):
-            pid = launch_detached(["/app/Hermes", "--no-sandbox"], cwd="/app")
+            pid = launch_detached(["/app/Turing", "--no-sandbox"], cwd="/app")
 
         assert pid == 1234
-        assert seen["argv"] == ["/app/Hermes", "--no-sandbox"]
+        assert seen["argv"] == ["/app/Turing", "--no-sandbox"]
         assert seen["kwargs"]["cwd"] == "/app"
         assert seen["kwargs"]["stdout"] is subprocess.DEVNULL
         assert seen["kwargs"]["stderr"] is subprocess.DEVNULL
@@ -332,8 +332,8 @@ class TestCmdGuiOnABundle:
     def test_a_bundle_with_no_resolvable_launcher_reports_damage(self, tmp_path, monkeypatch):
         app = tmp_path / "linux-unpacked"
         repo = _payload(app)
-        _exe(app / "Hermes")
-        _exe(app / "Hermes-Other")
+        _exe(app / "Turing")
+        _exe(app / "Turing-Other")
         code, builds, launches = self._run(monkeypatch, repo, self._args())
 
         assert code == 1
@@ -398,11 +398,11 @@ class TestAppImagePayloadCopy:
     def test_unpacked_app_with_a_store_named_root_still_uses_its_launcher(self, tmp_path):
         app = tmp_path / "hermes" / "bundles"
         repo = _payload(app)
-        launcher = _exe(app / "Hermes")
+        launcher = _exe(app / "Turing")
         assert resolve_bundle_layout(repo).launcher == launcher
 
     def test_launcher_is_the_appimage_named_by_the_copy_marker(self, tmp_path):
-        image = _appimage(tmp_path / "Applications" / "Hermes-1.0.3.AppImage")
+        image = _appimage(tmp_path / "Applications" / "Turing-1.0.3.AppImage")
         store = tmp_path / "bundles"
         # Unrelated executables in the store must never be picked up.
         _exe(store / "stray-tool")
@@ -428,7 +428,7 @@ class TestAppImagePayloadCopy:
         ],
     )
     def test_an_unowned_or_unfinished_copy_has_no_launcher(self, tmp_path, marker, expect):
-        image = _appimage(tmp_path / "Hermes.AppImage")
+        image = _appimage(tmp_path / "Turing.AppImage")
         other = _exe(tmp_path / "unrelated-binary")
         subst = {"IMAGE": str(image), "MISSING": str(tmp_path / "gone.AppImage"), "NOT_APPIMAGE": str(other)}
         marker = {k: subst.get(v, v) if isinstance(v, str) else v for k, v in marker.items()}
@@ -442,7 +442,7 @@ class TestAppImagePayloadCopy:
     def test_a_copy_whose_appimage_was_adopted_by_a_newer_copy_is_stale(self, tmp_path):
         import os
 
-        image = _appimage(tmp_path / "Hermes.AppImage")
+        image = _appimage(tmp_path / "Turing.AppImage")
         store = tmp_path / "bundles"
         old = _store_copy(store, "1.0.2-old", marker={"appImagePath": str(image), "channel": "stable"})
         _store_copy(store, "1.0.3-new", marker={"appImagePath": str(image), "channel": "stable"})
@@ -454,7 +454,7 @@ class TestAppImagePayloadCopy:
         assert "1.0.3-new" in (layout.problem or "")
 
     def test_cmd_gui_launches_the_owning_appimage_with_profile(self, tmp_path, monkeypatch):
-        image = _appimage(tmp_path / "Applications" / "Hermes.AppImage")
+        image = _appimage(tmp_path / "Applications" / "Turing.AppImage")
         repo = _store_copy(tmp_path / "bundles", "1.0.3-abc", marker={"appImagePath": str(image), "channel": "stable"})
         root = tmp_path / "hermes-root"
         (root / "profiles" / "work").mkdir(parents=True)

@@ -32,8 +32,8 @@ DISCOVER_TIMEOUT = 5.0
 # can start the gateway elevated (#152218), which trades gateway_other_session for gateway_elevated.
 SERVICE_SESSION_START_WARNING = (
     "warning: this is an elevated Windows session-0 login (e.g. an administrator OpenSSH login); unless a "
-    "registered Hermes Scheduled Task starts it, a gateway started here refuses the user's normal Hermes windows "
-    "(gateway_other_session). Start Hermes from a normal (non-administrator) window on this machine's desktop, "
+    "registered Turing Scheduled Task starts it, a gateway started here refuses the user's normal Turing windows "
+    "(gateway_other_session). Start Turing from a normal (non-administrator) window on this machine's desktop, "
     "then attach without --start")
 
 
@@ -94,7 +94,7 @@ def attach_gateway(home: str | Path, *, start: bool, recover: bool = False, time
 
     ``start`` ensures the owner (a client's first launch); otherwise this only discovers it, except
     ``recover``, which re-ensures whenever the owner is not ready: crashed, ended by its idle exit,
-    stopped with ``hermes gateway stop``, or an older Hermes's gateway (ensure replaces that one). A
+    stopped with ``hermes gateway stop``, or an older Turing's gateway (ensure replaces that one). A
     restart's after-turn wait is attachable as it is (#139041). ``timeout`` bounds an ensure; a
     discovery waits at most ``DISCOVER_TIMEOUT`` of it. A daemon this starts ends itself once idle.
     A failed mint (control socket I/O, a refused or changed grant) raises ``TicketUnavailable``.

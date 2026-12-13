@@ -358,7 +358,7 @@ class Shell:
         if cached:
             return cached
 
-        # A host search is Hermes's own work, so it runs the pinned ripgrep, never the
+        # A host search is Turing's own work, so it runs the pinned ripgrep, never the
         # first rg on the terminal PATH, where the user's tools come first.
         on_host = self.host_fs
         bundled = _bundled_rg() if on_host else None
@@ -419,7 +419,7 @@ class Shell:
     def quote_native(self, arg: str) -> str:
 
         """Quote a path for a NATIVE Windows binary (rg, node, git ...): those don't
-        understand the MSYS ``/c/...`` form and Hermes disables MSYS argument
+        understand the MSYS ``/c/...`` form and Turing disables MSYS argument
         conversion, so nothing translates it back (→ ``os error 3``). ``C:/Users/x``
         is accepted by every layer. Identical to ``quote`` off Windows."""
         if _IS_WINDOWS and arg:

@@ -1,4 +1,4 @@
-"""An enabled plugin whose declared Python dependency is missing from the environment Hermes runs in
+"""An enabled plugin whose declared Python dependency is missing from the environment Turing runs in
 (an update, repair or Store update rebuilt it without them) must not be silently off (#134469):
 agent init names the dependency and the repair once per home, like the memory provider's notice."""
 

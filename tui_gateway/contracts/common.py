@@ -80,7 +80,7 @@ class SessionLiveInfo(OpenModel):
     provider: str = ""
     reasoning_effort: str = ""
     # The level the route's entry clamp actually sends for ``reasoning_effort`` ("" when unset/none;
-    # equal when verbatim). Lets clients label a clamped Hermes step ("ultra sends max on this route").
+    # equal when verbatim). Lets clients label a clamped Turing step ("ultra sends max on this route").
     reasoning_effort_wire: str = ""
     service_tier: str = ""
     fast: bool = False
@@ -238,7 +238,7 @@ class VoiceAside(Params):
     """Words the client heard said aloud to a voice chat (``session.steer`` / ``session.redirect`` /
     ``prompt.submit``; agent/voice_turn_route.py ``VOICE_ASIDE_MODES``). ``mode``: ``live`` when a live
     voice (GPT-Live, Grok, Gemini Live) already answered the user aloud, ``chained`` for standard Voice
-    Chat, where Hermes still owes the spoken answer."""
+    Chat, where Turing still owes the spoken answer."""
 
     spoken: bool
     mode: Literal["live", "chained"] | None = None

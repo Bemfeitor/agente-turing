@@ -27,7 +27,7 @@ from hermes_cli.gateway_migrate_backends_plan import WEBAPP_STATUS_WAIT
 
 @pytest.fixture(autouse=True)
 def _standard_root(monkeypatch):
-    """The homes here stand for the user's standard Hermes root, so steps say `hermes -p NAME`; the root
+    """The homes here stand for the user's standard Turing root, so steps say `hermes -p NAME`; the root
     pin for any other root is tested in test_gateway_migrate_backends_root_pin.py."""
     monkeypatch.setattr("hermes_cli.gateway_migrate_backends_plan._is_standard_root", lambda root: True)
 
@@ -792,7 +792,7 @@ def test_a_stopped_unit_whose_environment_cannot_be_read_blocks(home, capsys):
     code, out = _plan(host, capsys)
 
     assert code == engine.EXIT_BLOCKED
-    assert any("Cannot tell which Hermes home hermes-dashboard.service serves" in b for b in out["plan"]["blockers"])
+    assert any("Cannot tell which Turing home hermes-dashboard.service serves" in b for b in out["plan"]["blockers"])
 
 
 class UnreadableArgvHost(FakeHost):
@@ -1494,7 +1494,7 @@ def test_an_old_backend_without_api_health_is_not_restarted_mid_reply(home, caps
 
 @contextlib.contextmanager
 def no_health_server():
-    """A real HTTP server on loopback that answers 404 on every path, as a Hermes before v2026.7.30 does
+    """A real HTTP server on loopback that answers 404 on every path, as a Turing before v2026.7.30 does
     for GET /api/health (it has no such route and writes no turn markers)."""
     import threading
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer

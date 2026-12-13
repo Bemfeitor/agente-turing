@@ -213,7 +213,7 @@ def test_a_siblings_new_approval_never_inherits_this_grants_deadline(homes):
     hermes_home, _ = homes
     old_grant = {**_state("K-old", "RT-old", issued=-1000, sid="grant-old"),
                  "grant_obtained_at": _iso(-29 * 86400), "refresh_expires_at": _iso(86400)}
-    # Written by a client that records no expiry metadata (an older Hermes, another client).
+    # Written by a client that records no expiry metadata (an older Turing, another client).
     _seed(hermes_home, old_grant, _state("K-new", "RT-new", issued=0, sid="grant-new"))
     auth_mod.resolve_nous_access_token()
     adopted = _profile_state(hermes_home)

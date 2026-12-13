@@ -1,4 +1,4 @@
-"""Uninstall only ever deletes a directory that is provably a Hermes home."""
+"""Uninstall only ever deletes a directory that is provably a Turing home."""
 from __future__ import annotations
 
 import sqlite3
@@ -12,17 +12,17 @@ from hermes_cli import uninstall
 
 @pytest.fixture
 def user_tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    """A user home with personal files, a real Hermes home, and a git checkout outside both."""
+    """A user home with personal files, a real Turing home, and a git checkout outside both."""
     user_home = tmp_path / "users" / "me"
     (user_home / "Documents").mkdir(parents=True)
     (user_home / "Documents" / "taxes.txt").write_text("keep", encoding="utf-8")
     (user_home / "Pictures").mkdir()
     (user_home / "Pictures" / "a.jpg").write_text("keep", encoding="utf-8")
     # Launching any ``hermes`` command seeds SOUL.md and the skeleton into HERMES_HOME;
-    # that alone must not make a directory a Hermes home.
+    # that alone must not make a directory a Turing home.
     (user_home / "Pictures" / "SOUL.md").write_text("seeded", encoding="utf-8")
     (user_home / "Pictures" / "sessions").mkdir()
-    # A project with its own config.yaml and auth.json: the names alone are not Hermes's.
+    # A project with its own config.yaml and auth.json: the names alone are not Turing's.
     project_dir = user_home / "code" / "app"
     (project_dir / "src").mkdir(parents=True)
     (project_dir / "src" / "main.py").write_text("keep", encoding="utf-8")
@@ -121,7 +121,7 @@ def test_code_uninstall_still_accepts_a_home_whose_data_was_removed(user_tree, m
 
 def test_ownership_check_reads_the_local_config_under_the_remote_backend(user_tree, monkeypatch, capsys):
     """Ownership is about the directory on disk: an unreachable remote config backend must not
-    stop the uninstall from recognising a local Hermes home."""
+    stop the uninstall from recognising a local Turing home."""
     from types import SimpleNamespace
 
     _root, _user_home, hermes_home, _project = user_tree

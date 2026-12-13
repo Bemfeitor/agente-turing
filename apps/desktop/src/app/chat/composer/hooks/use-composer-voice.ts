@@ -248,7 +248,7 @@ export function useComposerVoice({
     await submitFromVoice(() => onSubmit(text, { voiceTurn: true, ...(voiceAside && { voiceAside }) }))
   }
 
-  /** A GPT-Live delegation → Hermes turn. The bubble and the persisted row are
+  /** A GPT-Live delegation → Turing turn. The bubble and the persisted row are
    *  what the user said; the transcript window rides the model input only. */
   const submitLiveDelegation = async (text: string, voiceContext: string) => {
     triggerHaptic('submit')
@@ -260,7 +260,7 @@ export function useComposerVoice({
   /** Recent text turns of this chat, as the live voice model's startup history. */
   const seedLiveHistory = () => chatLiveHistory($messages.get())
 
-  /** The tool Hermes is running right now, for quiet progress in the voice. */
+  /** The tool Turing is running right now, for quiet progress in the voice. */
   const activeTool = (): null | VoiceToolActivity => {
     const last = $messages.get().findLast(m => m.role === 'assistant' && !m.hidden)
     const running = last?.parts.findLast(part => part.type === 'tool-call' && part.result === undefined)

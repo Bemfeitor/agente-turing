@@ -45,7 +45,7 @@ def test_the_old_command_on_another_address_of_the_gateways_port_stops_after_a_m
     out = result.stdout
     assert result.returncode == 78, out
     assert f"BACKEND_PORT_IN_USE port={gateway.port}" in out
-    assert "held by this profile's Hermes gateway" in out
+    assert "held by this profile's Turing gateway" in out
     assert "HERMES_DASHBOARD_READY" not in out
 
 

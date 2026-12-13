@@ -13,8 +13,8 @@ import pytest
 from agent import conversation_compression as cc
 from gateway.run import _seed_hygiene_system_prompt
 
-STORED = "You are Hermes.\n\n## Skills (mandatory)\n<available_skills>\n- a: b\n</available_skills>"
-DEGRADED = "You are Hermes."
+STORED = "You are Turing.\n\n## Skills (mandatory)\n<available_skills>\n- a: b\n</available_skills>"
+DEGRADED = "You are Turing."
 
 
 def _agent(**over):

@@ -162,7 +162,7 @@ def one_worker():
 
     A pass that sends many requests (the default-plugins pass sends two per profile home) then pays
     the interpreter start, the runtime check and the worker's per-process reads (the core lock
-    closure, Hermes's version, unchanged manifests) once instead of once per request. Each request
+    closure, Turing's version, unchanged manifests) once instead of once per request. Each request
     still runs whole and alone, under the worker's install lock, with the environment and context it
     would have started its own worker with. A request made while another one is in flight (another
     thread) starts its own worker, as outside the block.

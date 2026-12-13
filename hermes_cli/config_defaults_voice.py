@@ -4,7 +4,7 @@ VOICE_DEFAULTS = {
     # How the Desktop voice conversation is wired (speech/voice/live_engines.py):
     #   auto        — the first live engine below whose key resolves for this profile
     #                 (gpt-live, then grok-live, then gemini-live), else chained
-    #   chained     — STT → Hermes turn → TTS (the stt.* / tts.* providers below)
+    #   chained     — STT → Turing turn → TTS (the stt.* / tts.* providers below)
     #   gpt-live    — OpenAI GPT-Live speech-to-speech over WebRTC; a ChatGPT sign-in (the plan's
     #                 voice allowance) or an OpenAI API key ($0.05/min voice layer billing)
     #   grok-live   — xAI Grok Voice speech-to-speech over WebSocket; a SuperGrok / X Premium+
@@ -14,7 +14,7 @@ VOICE_DEFAULTS = {
     #   elevenlabs-live — ElevenLabs Realtime speech-to-speech over WebSocket; needs an ElevenLabs
     #                 API key ($0.08/min + model tokens, from the plan's credits); never picked by auto
     # A live engine answers small talk, general knowledge and arithmetic itself and hands real
-    # work (tools, files, accounts, current information) to Hermes, which answers with the model
+    # work (tools, files, accounts, current information) to Turing, which answers with the model
     # and tools you have selected. Existing configs keep "chained" (config migration v58).
     "voice_chat_mode": "auto",
     # The live voice greets you ("Hey, what can I do?") as soon as a call connects.
@@ -51,10 +51,10 @@ VOICE_DEFAULTS = {
         # audio). 0 disables.
         "idle_pause_seconds": 120,
         # Also run Grok Voice in Discord voice channels (/voice join): it converses in the
-        # channel and hands real work to Hermes.
+        # channel and hands real work to Turing.
         "discord": False,
         # Discord crowded rooms: an utterance must start or end with a wake name (the bot's
-        # name, "Hermes", or wake_names) or it is ignored. "auto" = only while 2+ humans
+        # name, "Turing", or wake_names) or it is ignored. "auto" = only while 2+ humans
         # are in the channel; true/false force it.
         "require_wake_name": "auto",
         "wake_names": [],  # extra 1-2 word names (max 16)
@@ -67,7 +67,7 @@ VOICE_DEFAULTS = {
         "voice": "Kore",  # Kore | Laomedeia | Puck | Charon | Fenrir | Aoede | Zephyr | ...
         # Extra sentences appended to the Gemini Live voice persona (tone, pacing, language).
         "instructions": "",
-        # Let Gemini ground answers with its own Google Search instead of asking Hermes.
+        # Let Gemini ground answers with its own Google Search instead of asking Turing.
         "google_search": False,
         "turn_detection": "balanced",  # patient | balanced | snappy
         # optional "api_key" key overrides GEMINI_API_KEY / GOOGLE_API_KEY

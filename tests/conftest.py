@@ -5,10 +5,10 @@ Hermetic-test invariants enforced here (see AGENTS.md for rationale):
 1. **No credential env vars.** All provider/credential-shaped env vars
    (ending in _API_KEY, _TOKEN, _SECRET, _PASSWORD, _CREDENTIALS, etc.)
    are unset before every test. Local developer keys cannot leak in.
-2. **Isolated Hermes homes.** HERMES_HOME and the platform-default root
+2. **Isolated Turing homes.** HERMES_HOME and the platform-default root
    resolve inside a per-test tempdir. Profile/root resolution can inspect
    both without probing production state. HOME and Path.home() stay intact
-   for subprocesses and non-Hermes paths. Explicit test overrides still win.
+   for subprocesses and non-Turing paths. Explicit test overrides still win.
 3. **Deterministic runtime.** TZ=UTC, LANG=C.UTF-8, PYTHONHASHSEED=0.
 4. **No HERMES_SESSION_* inheritance** — the agent's current gateway
    session must not leak into tests.
@@ -73,7 +73,7 @@ _version_info._cached_version_info = _SEEDED_VERSION_INFO
 # window. The per-test fixture still applies for everything after import.
 #
 # ORDER MATTERS: the kanban write guard's deny-list (further down) must know
-# the REAL Hermes root — capture it BEFORE the sandbox rewires HERMES_HOME,
+# the REAL Turing root — capture it BEFORE the sandbox rewires HERMES_HOME,
 # otherwise the deny-list would point at the throwaway tempdir and the guard
 # would silently stop protecting the operator's actual ~/.hermes (#69385).
 _PRE_SANDBOX_KANBAN_OVERRIDE = os.environ.get("HERMES_KANBAN_HOME", "").strip()
@@ -120,12 +120,12 @@ def _hermes_home_points_at_production(value: str) -> bool:
 # ``import hermes_bootstrap`` (transitively: any entry-point module) runs
 # ``export_scratch_tmp_env()``, which points TMPDIR/TMP/TEMP at
 # ``<HERMES_HOME>/cache/scratch`` unless a temp var is already set — and a
-# Hermes-launched shell (agent terminal, ``hermes`` child) arrives with that
+# Turing-launched shell (agent terminal, ``hermes`` child) arrives with that
 # redirect already applied, tagged by HERMES_SCRATCH_DIR. Either way the tmp
 # root ends up INSIDE a guarded real home (the operator's, or a custom one
 # honored below), so the session sandbox, pytest's basetemp and every
 # ``tempfile`` default in the code under test trip the real-home guard. Strip
-# Hermes' own export (the marker tells it apart from a user-set var), and
+# Turing's own export (the marker tells it apart from a user-set var), and
 # relocate even user-set temp directories inside a guarded home. Pin the
 # system default so the import-time hook stays a no-op. The parallel runner
 # exports its own disk-backed TMPDIR anyway.
@@ -350,7 +350,7 @@ def _hermetic_environment(tmp_path, tmp_path_factory, monkeypatch):
     # 3. Isolate both inputs to profile/root resolution. HERMES_HOME alone
     #    is insufficient: get_default_hermes_root() resolves the native root
     #    too, to distinguish standard profiles from custom deployments.
-    #    Patch only the Hermes default, not HOME/Path.home(). Subprocesses need
+    #    Patch only the Turing default, not HOME/Path.home(). Subprocesses need
     #    a stable HOME. Hardcoded real-home I/O must still trip the guard.
     import hermes_constants
 
@@ -403,7 +403,7 @@ def _hermetic_environment(tmp_path, tmp_path_factory, monkeypatch):
     # Relay normally discovers the user's XDG plugins.toml and merges the machine
     # policy above it. Select a per-test user file with a deny-by-default dynamic
     # plugin policy so ordinary tests do not activate ambient worker/native plugins,
-    # without changing XDG_CONFIG_HOME for unrelated Hermes code under test.
+    # without changing XDG_CONFIG_HOME for unrelated Turing code under test.
     # Outside tmp_path: tests that list or git-status their tmp dir must not see it.
     relay_plugins = tmp_path_factory.getbasetemp() / "relay-plugins.toml"
     if not relay_plugins.exists():
@@ -712,7 +712,7 @@ def _capture_real_kanban_root() -> Path:
     deny-list keeps pointing at the operator's actual root. Mirrors
     ``kanban_db.kanban_home()`` resolution order:
     1. ``HERMES_KANBAN_HOME`` env var when set and non-empty
-    2. the real (pre-sandbox) Hermes root otherwise
+    2. the real (pre-sandbox) Turing root otherwise
     """
     if _PRE_SANDBOX_KANBAN_OVERRIDE:
         return Path(_PRE_SANDBOX_KANBAN_OVERRIDE).expanduser().resolve()
@@ -806,7 +806,7 @@ def scratch_prune_spawns(monkeypatch):
 # Companion to the kanban guard above, for the MAIN state database.
 # ``persistence.sqlite._holder._ensure_test_isolation`` (the single choke point every
 # store holder's construction goes through) refuses, under pytest, any DB
-# path that resolves inside the REAL Hermes root. This fixture wires the
+# path that resolves inside the REAL Turing root. This fixture wires the
 # test-side knobs:
 #   • honors ``@pytest.mark.live_system_guard_bypass`` (the established
 #     escape-hatch marker) by disabling the state-db guard for that test;
@@ -958,7 +958,7 @@ def _reset_tui_gateway_server_state():
             if hasattr(mod, attr):
                 setattr(mod, attr, None)
 
-    # A leaked context-local Hermes home override redirects every later
+    # A leaked context-local Turing home override redirects every later
     # ``get_hermes_home()`` call (active-session registry, config paths)
     # to a stale per-test tmpdir. Force the main-thread ContextVar back
     # to its default.
@@ -989,7 +989,7 @@ def authority_cwd_in_tmp(tmp_path, monkeypatch):
 
 @pytest.fixture(autouse=True)
 def _checkout_home_guard(monkeypatch):
-    """Fail a test that seeds a Hermes home inside the repo checkout. A symbolic ``profile_id``
+    """Fail a test that seeds a Turing home inside the repo checkout. A symbolic ``profile_id``
     ('owned', 'fixture', ...) bound as a home is a RELATIVE path: its first config load seeded
     ``<cwd>/<id>/SOUL.md`` into the checkout, and such files got committed. The seed is skipped
     (nothing lands in the tree) and the test fails at teardown, since the scoped reads that hit
@@ -1006,7 +1006,7 @@ def _checkout_home_guard(monkeypatch):
     monkeypatch.setattr(config_home, "initialize_home", guarded)
     yield
     if hits:
-        pytest.fail(f"test seeded a Hermes home inside the repo checkout {root}: {sorted(set(hits))}; "
+        pytest.fail(f"test seeded a Turing home inside the repo checkout {root}: {sorted(set(hits))}; "
                     "a symbolic profile_id is a relative home, use usefixtures('authority_cwd_in_tmp')")
 
 
@@ -1083,9 +1083,9 @@ _REQUIRES_WAL_MARK = "requires_wal"
 
 
 def _wal_is_usable() -> bool:
-    """True when Hermes will actually put a database into WAL mode here.
+    """True when Turing will actually put a database into WAL mode here.
 
-    Hermes refuses journal_mode=WAL on SQLite builds carrying the upstream
+    Turing refuses journal_mode=WAL on SQLite builds carrying the upstream
     WAL-reset corruption bug (3.7.0–3.51.2, excluding backports 3.50.7 /
     3.44.6) and falls back to DELETE. On such a build NO ``-wal`` sidecar is
     ever created, so a test asserting on WAL frames, ``-wal`` file size, or
@@ -1093,8 +1093,8 @@ def _wal_is_usable() -> bool:
     declined to enable, not a regression.
 
     This matters because the interpreter running the tests and the interpreter
-    running Hermes can link DIFFERENT SQLite versions: a repo ``.venv`` on
-    3.50.4 (vulnerable → DELETE) alongside a Hermes managed runtime on 3.53.1
+    running Turing can link DIFFERENT SQLite versions: a repo ``.venv`` on
+    3.50.4 (vulnerable → DELETE) alongside a Turing managed runtime on 3.53.1
     (fixed → WAL). The same test then passes in one and fails in the other.
 
     The version predicate is duplicated from
@@ -1163,7 +1163,7 @@ _ALLOW_MACOS_KEYCHAIN_MARK = "allow_macos_keychain"
 
 
 def _relocate_basetemp_outside_operator_home(config) -> None:
-    """Move pytest's basetemp out of the operator's platform-native Hermes home.
+    """Move pytest's basetemp out of the operator's platform-native Turing home.
 
     Every per-test sandbox is ``<basetemp>/.../hermes_test``. ``get_default_hermes_root()``
     prefers the platform-native home whenever ``HERMES_HOME`` sits *under* it, so a basetemp
@@ -1182,7 +1182,7 @@ def _relocate_basetemp_outside_operator_home(config) -> None:
     if not candidate.resolve().is_relative_to(native):
         return
     # The system temp dir may itself be inside the home (Windows TEMP under the
-    # Hermes home). The repo is no escape either: the default install checks it
+    # Turing home). The repo is no escape either: the default install checks it
     # out *inside* the home (~/.hermes/hermes-agent). The relocated basetemp goes
     # into ONE prunable root outside the home, never loose into the operator's
     # $HOME (123 ``hermes-pytest-basetemp-*`` dirs piled up there in a day, one per
@@ -1190,7 +1190,7 @@ def _relocate_basetemp_outside_operator_home(config) -> None:
     # and, for runs that were killed before that, swept once it is 24h idle.
     safe = Path(tempfile.mkdtemp(prefix="b-", dir=_pytest_disk_temp_root(native)))
     assert not safe.resolve().is_relative_to(native), (
-        f"pytest basetemp {safe} still resolves inside the operator's Hermes home {native}; "
+        f"pytest basetemp {safe} still resolves inside the operator's Turing home {native}; "
         "refusing to run the suite against the live install (pass --basetemp outside it)"
     )
     factory._given_basetemp = safe
@@ -1254,7 +1254,7 @@ def _processes_with_hermes_home_under(roots) -> list[int]:
 
 
 def _reap_session_hermes_processes(config) -> list[int]:
-    """SIGTERM every process still running against a Hermes home this session created.
+    """SIGTERM every process still running against a Turing home this session created.
 
     Tests that run a real ``hermes chat -q`` child get a grandchild ``gateway run`` (detached, own
     session) that no per-test subprocess patch can see, and pytest's tmp cleanup removes only
@@ -1359,7 +1359,7 @@ def pytest_configure(config):
     if _leaked_pythonpath:
         config.issue_config_time_warning(
             UserWarning(
-                "dropped Hermes-owned PYTHONPATH entries so this run tests the checkout: "
+                "dropped Turing-owned PYTHONPATH entries so this run tests the checkout: "
                 + os.pathsep.join(_leaked_pythonpath)
             ),
             stacklevel=1,
@@ -1394,7 +1394,7 @@ def pytest_configure(config):
     config.addinivalue_line(
         "markers",
         f"{_REQUIRES_WAL_MARK}: test needs the runtime to actually enable "
-        "SQLite WAL mode; skipped on builds where Hermes falls back to "
+        "SQLite WAL mode; skipped on builds where Turing falls back to "
         "journal_mode=DELETE for the WAL-reset bug.",
     )
     config.addinivalue_line(
@@ -1530,7 +1530,7 @@ def pytest_collection_modifyitems(config, items):
         return
 
     reason = (
-        f"SQLite {sqlite3.sqlite_version} has the WAL-reset bug — Hermes uses "
+        f"SQLite {sqlite3.sqlite_version} has the WAL-reset bug — Turing uses "
         "journal_mode=DELETE here, so no -wal sidecar exists to assert on"
     )
     skip_marker = pytest.mark.skip(reason=reason)
@@ -1798,9 +1798,9 @@ _REAL_HERMES_ROOT_CANDIDATES = _capture_real_hermes_root()
 
 
 def _hermes_exported_pythonpath(entries: list[str], roots: list[Path]) -> list[str]:
-    """The PYTHONPATH *entries* that resolve inside one of the guarded Hermes *roots*.
+    """The PYTHONPATH *entries* that resolve inside one of the guarded Turing *roots*.
 
-    A Hermes-hosted shell exports its own install on PYTHONPATH — the exec kernel hands children
+    A Turing-hosted shell exports its own install on PYTHONPATH — the exec kernel hands children
     ``<install>/hermes-agent`` plus the runtime venv's ``site-packages``, because that interpreter has no
     editable install — and a pytest started from such a shell inherits them. Every child of a test then
     searches the production install, and the first read under the guarded home dies with ``TEST BUG: file
@@ -1825,7 +1825,7 @@ def _hermes_exported_pythonpath(entries: list[str], roots: list[Path]) -> list[s
 
 
 def _drop_hermes_exported_pythonpath() -> list[str]:
-    """Drop Hermes' own PYTHONPATH entries, keeping a developer's untouched: in ``os.environ`` so tests'
+    """Drop Turing's own PYTHONPATH entries, keeping a developer's untouched: in ``os.environ`` so tests'
     children inherit a clean search path, and in ``sys.path`` so this process does not import, and so read,
     from the guarded home. Returns what went, for the startup warning."""
     entries = os.environ.get("PYTHONPATH", "").split(os.pathsep)
@@ -1844,7 +1844,7 @@ def _drop_hermes_exported_pythonpath() -> list[str]:
 
 
 # Captured before any test can patch sys.platform, HOME or XDG_*: a test that runs the real
-# GUI uninstall or update swap would otherwise delete the developer's own Hermes app. Only the
+# GUI uninstall or update swap would otherwise delete the developer's own Turing app. Only the
 # ones present (none on CI runners, so the guard costs nothing there), each literal and resolved.
 from hermes_cli.gui_uninstall import packaged_gui_app_paths
 

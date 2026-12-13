@@ -288,21 +288,21 @@ def _start_loopback_receiver(flow) -> http.server.HTTPServer:
                 if err_code == "access_denied":
                     body = render_oauth_callback_page(
                         heading="Sign-in canceled.",
-                        subtitle="You can close this tab and try again from Hermes Agent.",
+                        subtitle="You can close this tab and try again from Turing Agent.",
                         status="canceled",
                         pill=server_label,
                     )
                 elif err_code or not parsed_query.get("code"):
                     body = render_oauth_callback_page(
                         heading="Authorization failed.",
-                        subtitle="Return to Hermes Agent for details.",
+                        subtitle="Return to Turing Agent for details.",
                         status="error",
                         pill=server_label,
                     )
                 else:
                     body = render_oauth_callback_page(
                         heading="Authorization received.",
-                        subtitle="You can close this tab and return to Hermes Agent.",
+                        subtitle="You can close this tab and return to Turing Agent.",
                         status="success",
                         pill=server_label,
                     )

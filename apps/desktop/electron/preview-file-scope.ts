@@ -62,10 +62,10 @@ function realLocalPath(value: string): null | string {
 
 // Folders that hold unrelated files side by side: a page opened from one of them may load
 // only itself, or it could read its neighbours (the whole home folder, other tasks' temp files).
-// Anywhere inside a Hermes or profile home counts: chat attachments, uploads, gateway media
+// Anywhere inside a Turing or profile home counts: chat attachments, uploads, gateway media
 // caches and tool output share flat folders across chats, and nothing there needs a sibling.
 function isSharedFolder(root: string): boolean {
-  // no-tmp: ok — the system temp folder stays shared even when TMPDIR points at Hermes scratch.
+  // no-tmp: ok — the system temp folder stays shared even when TMPDIR points at Turing scratch.
   const folders = [os.homedir(), os.tmpdir(), ...(process.platform === 'win32' ? [] : ['/tmp'])]
   const homes: string[] = []
 

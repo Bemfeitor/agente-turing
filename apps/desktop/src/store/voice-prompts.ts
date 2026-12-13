@@ -109,7 +109,7 @@ const NO_RE =
   /(?:^| )(?:no|nope|nah|not|never|never mind|don't|dont|do not|deny|denied|reject|cancel|stop|abort|refuse|negative)(?= |$)|n't(?= |$)/
 
 // An approval is the whole answer made of yes-phrases, optionally joined by "and", with a lead-in
-// ("Hermes", "um") and a polite tail ("please", "thanks"), nothing else. A yes with a condition
+// ("Turing", "um") and a polite tail ("please", "thanks"), nothing else. A yes with a condition
 // ("yes, but delete the other folder first"), a hesitation ("sure wait"), a sentence the transcript
 // cut off ("okay and") or a question ("you sure?") is no answer: the card stays pending.
 const YES_WORDS =

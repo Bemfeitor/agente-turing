@@ -39,7 +39,7 @@ Before #168133 a packaged Windows app quits for an in-app update while the gatew
 - **It never counts as a pass.** Auto-waive counts only legs that ran (`waiver.emptied`), so a skipped Windows leg never lets another Windows failure be waived.
 - **The next release still gets its Windows smokes.** The leg starts running again once the published stable has the drain, so the release after the first drain-capable stable is the first one this leg upgrades from.
 
-For users still on v1.0.0–v1.0.2, the advice proven live (run 48940779102, v1.0.0 → v1.0.2 x64) is: **if the update fails, end the Hermes gateway process (`python.exe`), then click Update in the "Update Hermes Agent?" App Installer window.** In that run the swap, the automatic relaunch, the leftover-process check, NEW health and data carry-over all passed. `hermes gateway stop` was not proven at that point: with the update pending, App Installer holds a CLI launch behind its own update window.
+For users still on v1.0.0–v1.0.2, the advice proven live (run 48940779102, v1.0.0 → v1.0.2 x64) is: **if the update fails, end the Turing gateway process (`python.exe`), then click Update in the "Update Turing Agent?" App Installer window.** In that run the swap, the automatic relaunch, the leftover-process check, NEW health and data carry-over all passed. `hermes gateway stop` was not proven at that point: with the update pending, App Installer holds a CLI launch behind its own update window.
 
 ## Proof boundaries
 
@@ -47,6 +47,6 @@ The native drivers run only on disposable GitHub Actions hosts. They verify old 
 
 ## When an arm fails
 
-Both drivers record the OLD app's own stdout and stderr (`old-app-output.log` on macOS, `proof/app-output.log` on Windows). When the macOS update phase fails, `update-evidence/` in its artifact holds what separates OLD crashing on quit, NEW crashing at launch and a swap that never ran: ShipIt's logs and a listing of its cache (from the sandbox and the runner's real home), crash reports written since the phase began, the installed bundle's version, stamp, signature and Gatekeeper verdict, the app's Hermes logs, matching processes and the unified log for ShipIt, the app and ReportCrash. The job log prints a summary of the same.
+Both drivers record the OLD app's own stdout and stderr (`old-app-output.log` on macOS, `proof/app-output.log` on Windows). When the macOS update phase fails, `update-evidence/` in its artifact holds what separates OLD crashing on quit, NEW crashing at launch and a swap that never ran: ShipIt's logs and a listing of its cache (from the sandbox and the runner's real home), crash reports written since the phase began, the installed bundle's version, stamp, signature and Gatekeeper verdict, the app's Turing logs, matching processes and the unified log for ShipIt, the app and ReportCrash. The job log prints a summary of the same.
 
 Unit tests of feed/manifest helpers use transport fixtures only. Passing them does not prove native signing, deployment, update, or relaunch. A green merge/typecheck does not establish those properties either. Each release acceptance claim needs a real native run and its parsed receipts.

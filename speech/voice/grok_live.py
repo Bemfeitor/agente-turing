@@ -1,8 +1,8 @@
-"""Grok Voice live engine: xAI's realtime speech-to-speech model as the voice of Hermes.
+"""Grok Voice live engine: xAI's realtime speech-to-speech model as the voice of Turing.
 
 ``voice.voice_chat_mode: grok-live`` (or ``auto`` with an xAI credential and no OpenAI key) gives
 the microphone and speaker to xAI's Voice Agent API (``wss://api.x.ai/v1/realtime``). The model
-answers what it can itself and hands real work to Hermes through the shared ``ask_hermes`` /
+answers what it can itself and hands real work to Turing through the shared ``ask_hermes`` /
 ``steer_hermes`` / ``cancel_hermes`` tools (``speech.voice.live_policy``).
 
 Division of labour:
@@ -11,7 +11,7 @@ Division of labour:
   (``POST /v1/realtime/client_secrets``) and builds the ``session.update`` the renderer sends
   verbatim after the handshake, so the key and the persona stay on this host;
 * the renderer (``apps/desktop/src/lib/grok-live.ts``) holds the WebSocket, streams PCM16 both
-  ways, turns tool calls into Hermes turns and speaks Hermes' streamed reply with
+  ways, turns tool calls into Turing turns and speaks Turing's streamed reply with
   ``force_message`` (exact text, no extra model pass).
 
 Salvaged from the xAI realtime work in #163685 (Jaaneek) and #111940 (pswong661-eng); the

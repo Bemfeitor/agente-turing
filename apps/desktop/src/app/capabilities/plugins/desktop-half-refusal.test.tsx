@@ -84,7 +84,7 @@ it('withholds "Use vX in the app" for the refused package, and still offers anot
   // The default agent's v1.0.0 was not refused, so switching to it stays on offer.
   cleanup()
   render(
-    <DesktopHalfMismatchNotice agent={row('1.0.0')} agentLabel="Hermes (default)" desktop={record} profile="default" />
+    <DesktopHalfMismatchNotice agent={row('1.0.0')} agentLabel="Turing (default)" desktop={record} profile="default" />
   )
   await vi.waitFor(() => expect(report).toHaveBeenCalledTimes(2))
   expect((screen.getByRole('button', { name: 'Use v1.0.0 in the app' }) as HTMLButtonElement).disabled).toBe(false)
@@ -100,7 +100,7 @@ it('asks one reconcile for every notice on a page, and none for a row with nothi
   render(
     <>
       <DesktopHalfMismatchNotice agent={row('2.1.0')} agentLabel="work" desktop={record} profile="work" />
-      <DesktopHalfMismatchNotice agent={row('2.0.0')} agentLabel="Hermes" desktop={record} profile="default" />
+      <DesktopHalfMismatchNotice agent={row('2.0.0')} agentLabel="Turing" desktop={record} profile="default" />
       <DesktopHalfRefusalNotice agent={row('2.1.0')} desktop={record} />
     </>
   )

@@ -456,7 +456,7 @@ class PluginContext(PluginCapabilityCtxMixin, PluginIdleTaskCtxMixin):
         return turn_client()
 
     def turn_origin(self) -> str | None:
-        """The Hermes producer of the running turn (``plugin_session.turn_origin``).
+        """The Turing producer of the running turn (``plugin_session.turn_origin``).
         Under ``plugins.isolation: host`` this runs in the gateway, in the calling hook's context."""
         from hermes_cli.plugin_session import turn_origin
         return turn_origin()
@@ -786,7 +786,7 @@ class PluginContext(PluginCapabilityCtxMixin, PluginIdleTaskCtxMixin):
         return count
 
     def redact_text(self, text: str, *, force: bool = False) -> str:
-        """Return *text* with credentials replaced by Hermes's non-reusable sentinel (``«redacted:sk-…»``,
+        """Return *text* with credentials replaced by Turing's non-reusable sentinel (``«redacted:sk-…»``,
         no key characters), credential assignments masked, and URL credentials (userinfo and
         credential-named query params) removed, since a stored or uploaded link would otherwise still
         work. Honours ``security.redact_secrets`` unless ``force``; use ``force=True`` for text that

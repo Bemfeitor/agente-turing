@@ -106,11 +106,11 @@ test('markup smuggled into a highlight stays inert text', () => {
 const pageHit = {
   url: 'https://hermesagent.com/docs/skills/',
   type: 'lvl1',
-  hierarchy: { lvl0: 'Documentation', lvl1: 'Skills Hub | Hermes Agent' },
+  hierarchy: { lvl0: 'Documentation', lvl1: 'Skills Hub | Turing Agent' },
   _highlightResult: {
     hierarchy: {
       lvl0: { value: 'Documentation' },
-      lvl1: { value: '<mark>Skills</mark> Hub | Hermes Agent' },
+      lvl1: { value: '<mark>Skills</mark> Hub | Turing Agent' },
     },
   },
 };
@@ -118,7 +118,7 @@ const pageHit = {
 test('result titles come from the deepest highlighted hierarchy level', () => {
   assert.deepEqual(resultTitle(pageHit), [
     { text: 'Skills', marked: true },
-    { text: ' Hub | Hermes Agent', marked: false },
+    { text: ' Hub | Turing Agent', marked: false },
   ]);
   assert.deepEqual(resultBreadcrumb(pageHit), []);
 });
@@ -127,17 +127,17 @@ test('anchor hits show their parent page as the breadcrumb', () => {
   const anchorHit = {
     url: 'https://hermesagent.com/docs/user-guide/messaging/telegram#setup',
     type: 'lvl2',
-    hierarchy: { lvl0: 'Documentation', lvl1: 'Telegram | Hermes Agent', lvl2: 'Setup' },
+    hierarchy: { lvl0: 'Documentation', lvl1: 'Telegram | Turing Agent', lvl2: 'Setup' },
     _highlightResult: {
       hierarchy: {
         lvl0: { value: 'Documentation' },
-        lvl1: { value: 'Telegram | Hermes Agent' },
+        lvl1: { value: 'Telegram | Turing Agent' },
         lvl2: { value: '<mark>Setup</mark>' },
       },
     },
   };
   assert.deepEqual(resultTitle(anchorHit), [{ text: 'Setup', marked: true }]);
-  assert.deepEqual(resultBreadcrumb(anchorHit), ['Telegram | Hermes Agent']);
+  assert.deepEqual(resultBreadcrumb(anchorHit), ['Telegram | Turing Agent']);
 });
 
 test('plain titles and breadcrumbs decode crawler HTML entities once', () => {
@@ -151,7 +151,7 @@ test('hits without highlight payloads fall back to plain hierarchy values', () =
   const plainHit = {
     url: 'https://hermesagent.com/docs/skills/',
     type: 'lvl1',
-    hierarchy: { lvl0: 'Documentation', lvl1: 'Skills Hub | Hermes Agent' },
+    hierarchy: { lvl0: 'Documentation', lvl1: 'Skills Hub | Turing Agent' },
   };
-  assert.deepEqual(resultTitle(plainHit), [{ text: 'Skills Hub | Hermes Agent', marked: false }]);
+  assert.deepEqual(resultTitle(plainHit), [{ text: 'Skills Hub | Turing Agent', marked: false }]);
 });

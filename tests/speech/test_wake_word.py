@@ -1,4 +1,4 @@
-"""Tests for speech.wake_word.listener — the "Hey Hermes" hotword detector.
+"""Tests for speech.wake_word.listener — the "Hey Turing" hotword detector.
 
 No live audio or network: the sounddevice import is faked, engines are stubbed,
 and lazy-dep availability is monkeypatched. Covers config resolution, engine

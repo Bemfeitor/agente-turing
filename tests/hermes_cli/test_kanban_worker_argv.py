@@ -1,7 +1,7 @@
 """A Kanban worker's imports never come from its task workspace.
 
 The worker is spawned with ``cwd=workspace``; under a plain ``-m`` Python prepends that cwd to
-``sys.path``, so a workspace that is a git worktree of the Hermes repo shadowed the pinned tree and
+``sys.path``, so a workspace that is a git worktree of the Turing repo shadowed the pinned tree and
 the worker died on "no dependency environment is committed for this install".
 """
 
@@ -76,7 +76,7 @@ def _spawn_in_workspace(tmp_path, monkeypatch, files):
 @pytest.mark.platforms("posix")
 def test_spawned_worker_ignores_same_named_modules_in_its_workspace(tmp_path, monkeypatch):
     """A workspace ``hermes_bootstrap.py`` / ``inspect.py`` replaced the real modules in the spawned
-    worker (boot crash on ``inspect.signature``, or the workspace's code running instead of Hermes)."""
+    worker (boot crash on ``inspect.signature``, or the workspace's code running instead of Turing)."""
     monkeypatch.delenv("PYTHONPATH", raising=False)
     workspace, log, _ = _spawn_in_workspace(tmp_path, monkeypatch, ["hermes_bootstrap.py", "inspect.py"])
 

@@ -25,7 +25,7 @@ function requestContext(fragments: LiveTranscriptFragment[], utterance: number):
 
 /** What the hold reads from (and hands delegations to) the GPT-Live session that owns it. */
 export interface UtteranceHoldHost {
-  /** The delegation Hermes is answering now; an aside goes to it. */
+  /** The delegation Turing is answering now; an aside goes to it. */
   activeDelegationId(): null | string
   /** The session closed: nothing more is handed to the hook. */
   finalized(): boolean

@@ -1,4 +1,4 @@
-"""The sudo password Hermes pipes to ``sudo -S`` is masked by exact value in the profile's output.
+"""The sudo password Turing pipes to ``sudo -S`` is masked by exact value in the profile's output.
 
 sudo reads its stdin line only when it authenticates. With a cached timestamp the line is left on
 stdin, so a later reader in the same command (``cat``) prints the password into the tool result
@@ -25,7 +25,7 @@ from terminal_backends.lifecycle import cleanup_all_environments
 
 TYPED = "Hunter2-typed-sudo-pw"
 
-# A sudo with a cached timestamp: authenticates nothing, reads no stdin, rejects -A (so Hermes
+# A sudo with a cached timestamp: authenticates nothing, reads no stdin, rejects -A (so Turing
 # keeps the stdin form, as for a sudo built without askpass support).
 _CACHED_SUDO = """#!/bin/sh
 while [ $# -gt 0 ]; do

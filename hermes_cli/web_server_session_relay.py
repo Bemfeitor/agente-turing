@@ -9,7 +9,7 @@ the socket with a named reason: in the log and the close frame, and on ``/api/st
 home only (a named profile's refusal is logged and sent to that client, not shown on status).
 
 Switch: config ``dashboard.sessions`` (``gateway`` | ``legacy``; a runtime-read key, ``config_runtime_keys``;
-unset = ``gateway``, or ``legacy`` on an agent Hermes Cloud runs; false/off/no = ``legacy``). ``legacy`` keeps the in-process dispatcher. An old Desktop shell's local pool backend
+unset = ``gateway``, or ``legacy`` on an agent Turing Cloud runs; false/off/no = ``legacy``). ``legacy`` keeps the in-process dispatcher. An old Desktop shell's local pool backend
 always keeps it.
 """
 
@@ -42,7 +42,7 @@ _MAX_EARLY_FRAMES = 64
 def sessions_mode(load: Callable[[], dict[str, Any]] | None = None) -> str:
     """``gateway`` or ``legacy`` from ``dashboard.sessions`` of this home's config (or of the config *load*
     returns, for a caller that asks about another home or may only read). Absent or null is ``gateway``, except on an
-    agent Hermes Cloud runs (``hosting.hosted_by_nous_cloud``), whose Portal talks to this process: there the
+    agent Turing Cloud runs (``hosting.hosted_by_nous_cloud``), whose Portal talks to this process: there the
     default stays ``legacy`` and only an explicit ``gateway`` relays. An explicit
     false/off/no/0 is ``legacy``, as is any other value (with a warning) and a config read that raises. A
     ``config.yaml`` the loader cannot parse is set aside by the loader, which returns defaults: unset."""

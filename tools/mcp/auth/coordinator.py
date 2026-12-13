@@ -80,10 +80,10 @@ def interactive_login() -> Generator[None, None, None]:
 
 
 def _default_auth_request_user_agent() -> str:
-    """``Hermes-Agent/<version>`` for SDK-built OAuth requests that would otherwise carry no User-Agent at
+    """``Turing-Agent/<version>`` for SDK-built OAuth requests that would otherwise carry no User-Agent at
     all; versioned so an operator debugging a WAF block can tell which client they are looking at."""
     from hermes_cli.version_info import get_version_info
-    return f"Hermes-Agent/{get_version_info().base_version}"
+    return f"Turing-Agent/{get_version_info().base_version}"
 
 
 DEFAULT_AUTH_REQUEST_USER_AGENT = _default_auth_request_user_agent()
@@ -289,7 +289,7 @@ def google_offline_access_params(context: Any) -> dict[str, str]:
 
 def bind_issuer_from_context(context: Any) -> None:
     """Record the discovered issuer so the next ``storage.set_tokens`` (exchange or refresh) carries
-    it. No-op when metadata is not discovered yet or storage is not Hermes'."""
+    it. No-op when metadata is not discovered yet or storage is not Turing'."""
     from tools.mcp.auth.storage import HermesTokenStorage
     storage = getattr(context, "storage", None)
     issuer = _metadata_issuer(context)
@@ -505,7 +505,7 @@ class HermesMCPOAuthProvider(_SDKOAuthClientProvider):
         self._hermes_configured_client_id = configured_client_id
         self._hermes_configured_client_secret = configured_client_secret
         # Set once the live record is not the configured registration: the SDK refused it for this
-        # server, the device flow registered instead, or a (re)load read a record Hermes did not write
+        # server, the device flow registered instead, or a (re)load read a record Turing did not write
         # from config. Whatever client_id such a record was handed, it never binds the configured client.
         self._hermes_configured_client_refused = False
         # A refresh token set aside because no metadata could say where it would go; reloaded from disk,
@@ -770,7 +770,7 @@ class HermesMCPOAuthProvider(_SDKOAuthClientProvider):
         installed on the context here and the SDK is handed an empty 204: ``handle_auth_metadata_response``
         reads that as "stop trying", leaving the installed document in place. ``auth_server_url`` is left
         untouched, so the SEP-2352 credential binding still uses the advertised identifier (stable across
-        runs), while the RFC 9207 ``iss`` check and Hermes' refresh-token binding use the document's issuer.
+        runs), while the RFC 9207 ``iss`` check and Turing's refresh-token binding use the document's issuer.
         Every other response goes back to the SDK unchanged, including its issuer check."""
         # This compatibility shim is only for authorization-server metadata
         # responses. Never consume arbitrary 200 responses here: MCP resource
@@ -872,7 +872,7 @@ class HermesMCPOAuthProvider(_SDKOAuthClientProvider):
 
     def _hermes_stamp_token_request(self, request):
         """Stamp a token/refresh request's User-Agent: the configured ``oauth.user_agent`` when set,
-        else the shared ``Hermes-Agent/<version>`` default. These requests are built by hand — the
+        else the shared ``Turing-Agent/<version>`` default. These requests are built by hand — the
         SDK's ``_exchange_token_authorization_code``/``_refresh_token`` and ``tools.mcp.auth.flows``
         — and travel through ``client.send()``, which never merges the client's default headers, so
         without a stamp the POST leaves with NO ``User-Agent`` at all and a WAF-fronted authorization
@@ -956,7 +956,7 @@ class HermesMCPOAuthProvider(_SDKOAuthClientProvider):
         await self._hermes_release_refresh_fence()
         storage = self.context.storage
         tokens_path = getattr(storage, "_tokens_path", None)
-        if tokens_path is None:  # pragma: no cover - non-Hermes storage
+        if tokens_path is None:  # pragma: no cover - non-Turing storage
             return
         self._hermes_fence = await acquire_refresh_fence(tokens_path())
 
@@ -1102,7 +1102,7 @@ class HermesMCPOAuthProvider(_SDKOAuthClientProvider):
         Returns True only when disk holds a pair that is BOTH different from
         the one we just failed with AND still live. That is the signature of
         a writer outside the fence (an interactive ``hermes mcp login`` or a
-        pre-fence Hermes) having rotated the grant between our read and our
+        pre-fence Turing) having rotated the grant between our read and our
         POST -- a recoverable race, not a dead credential.
 
         Returns False for the genuinely-expired case (nobody wrote a newer

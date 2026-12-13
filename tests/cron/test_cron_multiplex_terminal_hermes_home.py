@@ -15,7 +15,7 @@ import pytest
 @pytest.fixture
 def two_profiles(tmp_path, monkeypatch):
     # The owner bridge scopes to ``state.db``'s directory, so each profile's db lives in its home;
-    # the Hermes root sits beside (not at) ``Path.home()/.hermes`` so the live-db guard allows it.
+    # the Turing root sits beside (not at) ``Path.home()/.hermes`` so the live-db guard allows it.
     root = tmp_path / "hermes-root"
     beta = root / "profiles" / "beta"
     gamma = root / "profiles" / "gamma"

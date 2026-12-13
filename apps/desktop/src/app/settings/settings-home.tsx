@@ -138,7 +138,7 @@ export function SettingsHome() {
   const activeProfile = useStore($activeGatewayProfile)
   const pluginEntries = usePluginSettingsEntries()
   const navigate = useNavigate()
-  // A Webapp Hermes Cloud serves is backup only: that tab IS a cloud agent (settings/index.tsx).
+  // A Webapp Turing Cloud serves is backup only: that tab IS a cloud agent (settings/index.tsx).
   const cloudServed = servedByHermesCloud()
   const backupLabel = cloudServed ? t.settings.nav.backupOnly : t.settings.nav.backup
 

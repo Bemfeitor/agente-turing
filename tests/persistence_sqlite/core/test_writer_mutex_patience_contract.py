@@ -65,7 +65,7 @@ def test_refused_within_patience_and_classified_as_in_process_contention(db):
     # ... but it is told apart from a foreign SQLite writer.
     assert exc.sqlite_errorcode == sqlite3.SQLITE_BUSY
     assert "in-process" in str(exc)
-    assert "another Hermes process" not in str(exc)
+    assert "another Turing process" not in str(exc)
     assert get_session(db, "owned")["title"] == "kept"  # the refused write never ran
 
 

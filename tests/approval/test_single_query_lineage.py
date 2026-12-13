@@ -1,4 +1,4 @@
-"""A `hermes chat -q` that a Hermes turn ran is that turn's request, not a person's (#163453 follow-up).
+"""A `hermes chat -q` that a Turing turn ran is that turn's request, not a person's (#163453 follow-up).
 
 The terminal tool stamps every command it runs; the `-q` CLI it starts tells the gateway so
 (``hermes_launched``), and the admitted turn then refuses a remote repository write under
@@ -74,8 +74,8 @@ async def test_a_chat_q_a_hermes_turn_ran_cannot_push_main_but_a_persons_own_can
 
 @pytest.mark.platforms('posix')  # a bash parent
 def test_only_the_processs_own_env_decides_never_an_ancestor():
-    """A terminal command's `-q` is Hermes-launched; a process without the stamp is a person's own,
-    even when a Hermes-stamped process is its parent (a person's shell in a Hermes-started tmux)."""
+    """A terminal command's `-q` is Turing-launched; a process without the stamp is a person's own,
+    even when a Turing-stamped process is its parent (a person's shell in a Turing-started tmux)."""
     from terminal_backends.local import _make_run_env
     probe = 'from agent.turn_lineage import launched_by_hermes_turn; print(launched_by_hermes_turn())'
     command = (f'{sys.executable} -c "{probe}"; '

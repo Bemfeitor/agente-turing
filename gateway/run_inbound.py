@@ -1226,7 +1226,7 @@ class GatewayInboundMixin(
     ) -> tuple[bool, Optional[str]]:
         """``(True, reply)`` when a person's message ends here, before every turn path (authority
         FIFO, busy steer/interrupt, idle): a pending-reply intercept answered it, or ``/mute``
-        drops it (``reply`` None). Answers to a prompt Hermes is waiting on (clarify, confirm, a
+        drops it (``reply`` None). Answers to a prompt Turing is waiting on (clarify, confirm, a
         bare yes/no to a blocking approval) pierce the mute, so the running turn never hangs on
         them; commands pierce it too. Internal events skip both, so completions are never lost."""
         if is_internal:

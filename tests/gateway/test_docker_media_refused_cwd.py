@@ -1,6 +1,6 @@
 """Docker MEDIA delivery after the terminal refused to bind the launch cwd at ``/workspace``.
 
-With ``docker_mount_cwd_to_workspace`` on, a cwd that is or contains a home or a Hermes home is not
+With ``docker_mount_cwd_to_workspace`` on, a cwd that is or contains a home or a Turing home is not
 bound (``terminal_backends.docker_mount_guard``); the container's ``/workspace`` is then its own
 sandbox directory. Delivery has to look there, and must never treat the refused host directory as
 the host side of ``/workspace``: that would hand out host files the container never had.
@@ -32,7 +32,7 @@ from tools.terminal_tool import (
 
 @pytest.fixture
 def docker_media(tmp_path, monkeypatch):
-    """Persistent Docker with cwd mounting on, a fake user home holding the Hermes home, and the
+    """Persistent Docker with cwd mounting on, a fake user home holding the Turing home, and the
     profile sandbox's ``/workspace`` holding one container-made file. Marker files only."""
     home = tmp_path / "home"
     hermes_home = home / ".hermes"
@@ -88,7 +88,7 @@ def test_a_refused_launch_dir_is_never_the_host_side_of_workspace(docker_media, 
 @pytest.mark.parametrize("launch", ["profiles/work", "logs", "../../srv/work-home"])
 def test_a_launch_dir_linked_out_of_the_hermes_home_is_never_the_host_side_of_workspace(
         docker_media, monkeypatch, launch):
-    """A sibling profile or a state dir linked outside the Hermes home is refused like the terminal
+    """A sibling profile or a state dir linked outside the Turing home is refused like the terminal
     refuses it, by its link and by its real directory."""
     srv = docker_media["home"].parent / "srv"
     for name in ("work-home", "log-store"):

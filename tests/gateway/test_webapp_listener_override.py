@@ -132,7 +132,7 @@ def test_loopback_listen_accepts_provisioned_session_token_and_blocks_unauthenti
     """Live ungated loopback listener (withhold_session_token=True, auth_required=False):
     - Unauthenticated /api/status -> 200; /api/config -> 401; /api/ws & /api/pty -> 4401; / -> 404.
     - Provisioned HERMES_DASHBOARD_SESSION_TOKEN (literal or file:) -> 200 on Bearer and
-      X-Hermes-Session-Token, accepted on /api/ws?token=, survives browser_session_token rotation.
+      X-Turing-Session-Token, accepted on /api/ws?token=, survives browser_session_token rotation.
     """
     from gateway import webapp_listener as wl
     from gateway.run import GatewayRunner
@@ -178,7 +178,7 @@ def test_loopback_listen_accepts_provisioned_session_token_and_blocks_unauthenti
 
                 bearer = await client.get("/api/config", headers={"Authorization": f"Bearer {provisioned}"})
                 assert bearer.status_code == 200, bearer.text
-                header = await client.get("/api/config", headers={"X-Hermes-Session-Token": provisioned})
+                header = await client.get("/api/config", headers={"X-Turing-Session-Token": provisioned})
                 assert header.status_code == 200, header.text
 
                 # Browser credential rotation must not break the provisioned deployment token.
@@ -319,15 +319,15 @@ def test_loopback_provisioned_token_mints_redeemable_socket_and_file_tickets(tmp
             browser_tok = browser_credential.current()
             assert browser_tok != provisioned
             prov_headers = {"Authorization": f"Bearer {provisioned}"}
-            browser_headers = {"X-Hermes-Session-Token": browser_tok}
+            browser_headers = {"X-Turing-Session-Token": browser_tok}
 
             # Stale browser token racing rotation must still bind (fail closed) even when provisioned token is configured.
             stale_req = SimpleNamespace(
                 app=SimpleNamespace(state=handle.app.state),
-                headers={"X-Hermes-Session-Token": "stale-browser-token-before-rotate"},
+                headers={"X-Turing-Session-Token": "stale-browser-token-before-rotate"},
             )
             assert loopback_browser_token(
-                stale_req, browser_tok, "X-Hermes-Session-Token"
+                stale_req, browser_tok, "X-Turing-Session-Token"
             ) == "stale-browser-token-before-rotate"
 
             async with httpx.AsyncClient(base_url=origin, timeout=15) as client:

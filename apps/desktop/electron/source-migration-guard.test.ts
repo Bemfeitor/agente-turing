@@ -135,14 +135,14 @@ function makeDeps(overrides: Partial<SourceMigrationGuardDeps> = {}) {
 
   const deps: SourceMigrationGuardDeps = {
     dialog,
-    appName: 'Hermes Agent',
+    appName: 'Turing Agent',
     isPackaged: true,
     installStamp: makeStableStamp(),
     userDataDir,
     hermesHome: '/home/u/.hermes',
-    payloadRoot: '/Applications/Hermes Agent.app/Contents/Resources/agent-payload',
+    payloadRoot: '/Applications/Turing Agent.app/Contents/Resources/agent-payload',
     env: {},
-    argv: ['Hermes Agent'],
+    argv: ['Turing Agent'],
     inspectSource,
     migrateSource,
     afterMigrate,
@@ -710,8 +710,8 @@ describe('source migration consent wording', () => {
       expect(options.buttons).toContain('Not now')
       expect(detail).not.toMatch(/Either choice/i)
       expect(detail).toContain(
-        `${lead} also removes the Start Menu Hermes shortcut the installer created for this checkout ` +
-          '(bundled Hermes Agent has its own Start Menu entry) and points its Desktop Hermes shortcut at bundled Hermes Agent; ' +
+        `${lead} also removes the Start Menu Turing shortcut the installer created for this checkout ` +
+          '(bundled Turing Agent has its own Start Menu entry) and points its Desktop Turing shortcut at bundled Turing Agent; ' +
           'other shortcuts are left unchanged.'
       )
       expect(detail).not.toMatch(/points the Desktop and Start Menu/)
@@ -719,7 +719,7 @@ describe('source migration consent wording', () => {
 
       if (!inspection.can_delete_checkout) {
         expect(detail).toContain(
-          "Switching over hands off CLI links, the gateway and the installer's Hermes shortcuts to bundled Hermes Agent."
+          "Switching over hands off CLI links, the gateway and the installer's Turing shortcuts to bundled Turing Agent."
         )
       }
     }
@@ -732,7 +732,7 @@ describe('source migration consent wording', () => {
       await guardSourceToBundleMigration(deps)
       const detail = String((dialog.showMessageBox.mock.calls[0] as unknown as [{ detail: string }])[0].detail)
 
-      expect(detail).toContain('Switching over only hands off CLI links and the gateway to bundled Hermes Agent.')
+      expect(detail).toContain('Switching over only hands off CLI links and the gateway to bundled Turing Agent.')
       expect(detail).not.toMatch(/shortcut/i)
     }
   })

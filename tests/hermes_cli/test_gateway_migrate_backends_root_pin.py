@@ -1,4 +1,4 @@
-"""Every printed step targets the dry run's own home, also under a Hermes root other than ~/.hermes.
+"""Every printed step targets the dry run's own home, also under a Turing root other than ~/.hermes.
 
 ``hermes -p NAME`` resolves NAME against the root the shell's own HERMES_HOME names
 (``profiles.resolve_profile_env``), so a home under ``HERMES_HOME=/srv/team-hermes`` must pin that root, or the
@@ -123,7 +123,7 @@ def test_the_windows_pin_is_one_powershell_single_quoted_string(root):
 @_POSIX  # the team root is a POSIX path here; the pin's quoting is tested above on any host
 def test_the_windows_recipe_pins_the_root_on_every_hermes_line(team_root):
     home = str(team_root.root / "profiles" / "work")
-    item = SimpleNamespace(supervisor="scheduled-task", unit="Hermes Dashboard", unit_path=None, pid=11)
+    item = SimpleNamespace(supervisor="scheduled-task", unit="Turing Dashboard", unit_path=None, pid=11)
 
     steps = win.manual_steps("127.0.0.1", 9119, item, home=home)
 
@@ -137,7 +137,7 @@ def test_the_windows_recipe_pins_the_root_on_every_hermes_line(team_root):
 def test_the_windows_status_branch_still_reads_as_three_pinned_commands(team_root):
     from tests.hermes_cli.test_gateway_migrate_backends_steps_wording import _groups
     home = str(team_root.root / "profiles" / "work")
-    item = SimpleNamespace(supervisor="scheduled-task", unit="Hermes Dashboard", unit_path=None, pid=11)
+    item = SimpleNamespace(supervisor="scheduled-task", unit="Turing Dashboard", unit_path=None, pid=11)
 
     groups = _groups(win.manual_steps("127.0.0.1", 9119, item, home=home))
 

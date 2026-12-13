@@ -444,9 +444,9 @@ def test_a_same_named_unit_of_another_home_is_found_and_never_driven(tmp_path, m
 
     assert host.foreign_gateway_home() == other
     for verb in ("restart", "stop", "start"):
-        with pytest.raises(RuntimeError, match="belongs to another Hermes home"):
+        with pytest.raises(RuntimeError, match="belongs to another Turing home"):
             host.gateway_verb(verb)
-    with pytest.raises(RuntimeError, match="belongs to another Hermes home"):
+    with pytest.raises(RuntimeError, match="belongs to another Turing home"):
         host.uninstall_gateway()
     assert calls == []
 
@@ -481,9 +481,9 @@ def test_a_launchagent_of_another_home_is_found_and_never_driven(tmp_path, monke
 
     host = _Host(mine)
     assert host.foreign_gateway_home() == str(other)
-    with pytest.raises(RuntimeError, match="belongs to another Hermes home"):
+    with pytest.raises(RuntimeError, match="belongs to another Turing home"):
         host.gateway_verb("restart")
-    with pytest.raises(RuntimeError, match="belongs to another Hermes home"):
+    with pytest.raises(RuntimeError, match="belongs to another Turing home"):
         host.uninstall_gateway()
     assert called == []
 

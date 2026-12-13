@@ -1186,7 +1186,7 @@ def _probe_failure_next_step(name: str, exc: BaseException) -> str:
     if _is_auth_error(root) or getattr(getattr(root, "response", None), "status_code", None) in (401, 403):
         return f"The server rejected the sign-in. Run: hermes mcp login {name}"
     if isinstance(root, NodeAbiMismatchError):
-        return f"After rebuilding it under Hermes's Node as above, run: hermes mcp test {name}"
+        return f"After rebuilding it under Turing's Node as above, run: hermes mcp test {name}"
     if "missing executable" in _format_connect_error(exc):
         return (f"Install that command, or set mcp_servers.{name}.command in {display_hermes_home()}/config.yaml "
                 "to its full path.")
@@ -1274,7 +1274,7 @@ def _reauth_oauth_server(
             return False
         if _app_published_token(name):
             _error(f"Server '{name}' gets its access token from its app at connect time — not an OAuth server")
-            _info("Restart the app (or reconnect it in Hermes) to refresh that token.")
+            _info("Restart the app (or reconnect it in Turing) to refresh that token.")
             return False
         adopt_oauth = True
         server_config = {**server_config, "auth": "oauth"}

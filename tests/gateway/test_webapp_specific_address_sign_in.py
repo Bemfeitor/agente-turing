@@ -67,7 +67,7 @@ async def _gates(mount, base: str, peer) -> dict:
             "status": (await browser.get("/api/status")).status_code,
             "signed_out": (await browser.get("/api/sessions")).status_code,
             "session_token_header": (await browser.get(
-                "/api/sessions", headers={"X-Hermes-Session-Token": token})).status_code,
+                "/api/sessions", headers={"X-Turing-Session-Token": token})).status_code,
             "session_token_bearer": (await browser.get(
                 "/api/sessions", headers={"Authorization": "Bearer " + token})).status_code,
             "session_token_query": (await browser.get(f"/api/sessions?token={token}")).status_code,

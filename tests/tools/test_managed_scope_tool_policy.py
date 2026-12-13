@@ -84,7 +84,7 @@ def test_managed_credential_files_are_mounted(managed_profile):
 
 
 def test_managed_credential_files_reject_master_store(managed_profile):
-    """A managed mount list cannot bypass the guard for Hermes' own credentials."""
+    """A managed mount list cannot bypass the guard for Turing's own credentials."""
     (managed_profile / "auth.json").write_text("{}\n", encoding="utf-8")
     managed_dir = managed_scope.get_managed_dir()
     assert managed_dir is not None
@@ -107,7 +107,7 @@ def test_managed_credential_files_reject_master_store(managed_profile):
 
 
 def test_profile_credential_files_reject_master_stores(managed_profile):
-    """The guard is the same for the profile's own list (no managed list): Hermes's stores are
+    """The guard is the same for the profile's own list (no managed list): Turing's stores are
     skipped, a skill's service token and an ordinary file still mount."""
     for name in ("auth.json", ".env", "google_token.json"):
         (managed_profile / name).write_text("{}\n", encoding="utf-8")

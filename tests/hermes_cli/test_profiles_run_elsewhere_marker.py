@@ -16,7 +16,7 @@ from hermes_cli import profiles_run_elsewhere as pre
 
 @pytest.fixture
 def root(tmp_path, monkeypatch):
-    """A Hermes root with the default profile and two named profiles, ``ops`` and ``dev``."""
+    """A Turing root with the default profile and two named profiles, ``ops`` and ``dev``."""
     home = tmp_path / ".hermes"
     home.mkdir()
     (home / "config.yaml").write_text("{}\n", encoding="utf-8")
@@ -115,13 +115,13 @@ def test_the_refusal_names_the_marker_file_when_it_names_a_plugin(root):
     all the owner of the profile sees, and "turn this off in the plugin" is advice he cannot
     follow. So the refusal for a marker that names its plugin ends with one more sentence: when
     that plugin is no longer installed or no longer loads, deleting the marker file, named by its
-    path, lets Hermes run the profile here again. The sentences before it stay as they were."""
+    path, lets Turing run the profile here again. The sentences before it stay as they were."""
     entry = pre.mark_profile_run_elsewhere("ops", "plugin-that-is-gone", root=root)
 
     message = pre.run_elsewhere("ops", root=root).message()
 
-    as_before = ("Profile 'ops' runs elsewhere: the 'plugin-that-is-gone' plugin runs its backend, so Hermes "
-                 "does not run it on this host. Use the profile from the Hermes desktop app, or turn this off "
+    as_before = ("Profile 'ops' runs elsewhere: the 'plugin-that-is-gone' plugin runs its backend, so Turing "
+                 "does not run it on this host. Use the profile from the Turing desktop app, or turn this off "
                  "in the 'plugin-that-is-gone' plugin to run it here.")
     assert message.startswith(as_before + " "), message
     added = message[len(as_before):]
@@ -151,9 +151,9 @@ def test_a_file_where_the_marker_folder_belongs_runs_no_profile(root):
 
 def test_the_line_for_a_listed_backend_says_what_the_marker_tells(root):
     """The lists of ``hermes serve`` / ``hermes dashboard`` backends say why a backend of a marked home is
-    not one to move: the plugin by name, "a plugin" when the marker cannot be read, and that Hermes cannot
+    not one to move: the plugin by name, "a plugin" when the marker cannot be read, and that Turing cannot
     tell when the marker folder cannot be read."""
-    not_moved = "Hermes does not move this backend to the gateway on this host."
+    not_moved = "Turing does not move this backend to the gateway on this host."
     named = pre.mark_profile_run_elsewhere("ops", "sandbox-plugin", root=root)
     assert named.backend_note() == (
         f"Profile 'ops' runs elsewhere (the 'sandbox-plugin' plugin runs its backend): {not_moved}")
@@ -170,7 +170,7 @@ def test_the_line_for_a_listed_backend_says_what_the_marker_tells(root):
     cannot_tell = pre.run_elsewhere("ops", root=root)
     assert cannot_tell.folder_error
     assert cannot_tell.backend_note() == (
-        f"Hermes cannot read {folder}, so it cannot tell whether a plugin runs profile 'ops' elsewhere: it does "
+        f"Turing cannot read {folder}, so it cannot tell whether a plugin runs profile 'ops' elsewhere: it does "
         "not move this backend to the gateway on this host.")
 
 

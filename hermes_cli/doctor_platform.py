@@ -32,8 +32,8 @@ def _python_repair_hint() -> str:
         return recommended_update_command_for_method(method)
     if method in ("docker", "apt"):
         command = recommended_update_command_for_method(method)
-        return f"Run `{command}`" + (", then recreate the Hermes container" if method == "docker" else "")
-    return "Run `hermes pm repair`, then restart Hermes"
+        return f"Run `{command}`" + (", then recreate the Turing container" if method == "docker" else "")
+    return "Run `hermes pm repair`, then restart Turing"
 
 
 def _system_package_install_cmd(pkg: str) -> str:
@@ -47,12 +47,12 @@ def _sqlite_upgrade_hint(install_method: str | None = None) -> str:
     method = install_method or detect_install_method(PROJECT_ROOT)
     cmd = recommended_update_command_for_method(method)
     action = cmd if is_nix_install_method(method) else {  # nix: prose guidance, not a shell command
-        "docker": f"run `{cmd}`, then recreate all Hermes containers", "apt": f"run `{cmd}`"}.get(method, "run `hermes update`")
+        "docker": f"run `{cmd}`, then recreate all Turing containers", "apt": f"run `{cmd}`"}.get(method, "run `hermes update`")
     return f"({action}; fixed versions: 3.51.3+ / 3.50.7 / 3.44.6 — see https://sqlite.org/wal.html#walresetbug)"
 
 
 def _hermes_database_paths(hermes_home: Path) -> list[tuple[str, Path]]:
-    """(display name, path) pairs for Hermes-managed SQLite databases: backup.py's per-profile store list + per-board kanban.db."""
+    """(display name, path) pairs for Turing-managed SQLite databases: backup.py's per-profile store list + per-board kanban.db."""
     from hermes_cli.backup import _QUICK_STATE_FILES
     entries = [(name, hermes_home / name) for name in _QUICK_STATE_FILES if name.endswith(".db")]
     for board_db in sorted((hermes_home / "kanban" / "boards").glob("*/kanban.db")):
@@ -143,7 +143,7 @@ def _report_database_journal_modes(hermes_home: Path | None = None, version_info
     try:
         databases = _hermes_database_paths(hermes_home if hermes_home is not None else HERMES_HOME)
     except Exception as exc:
-        check_warn(f"Could not list Hermes databases: {exc}")
+        check_warn(f"Could not list Turing databases: {exc}")
         return
     exposed = []
     for name, path in databases:
@@ -162,7 +162,7 @@ def _report_database_journal_modes(hermes_home: Path | None = None, version_info
             check_warn(f"{name} is in WAL mode ({size}) despite database.journal_mode=delete",
                        "(the setting never applied: an existing WAL database is never live-downgraded"
                        + ("; also exposed to the WAL-reset bug" if vulnerable else "")
-                       + ". Stop every Hermes process for this profile, then run "
+                       + ". Stop every Turing process for this profile, then run "
                        f"`hermes sessions set-journal-mode delete{'' if name == 'state.db' else f' --db {path}'}`)")
             _report_database_holders(name, path)
         elif error is not None:
@@ -177,14 +177,14 @@ def _report_database_journal_modes(hermes_home: Path | None = None, version_info
             if vulnerable:
                 exposed.append(name)
             check_warn(f"{name} is in WAL mode on a cross-VM filesystem (virtiofs/9p, {size})",
-                       "(WAL can silently corrupt across the VM boundary; stop every Hermes process and run "
+                       "(WAL can silently corrupt across the VM boundary; stop every Turing process and run "
                        f"`hermes sessions set-journal-mode delete{'' if name == 'state.db' else f' --db {path}'}`, then "
                        "set `database.journal_mode: delete` — or move the database onto a native/named volume)")
         elif mode == "wal" and _path_on_network_fs(str(path)):
             # #110848 remainder: an existing WAL file on a network mount keeps WAL (never live-downgraded); its
             # -shm locks are network round trips, and concurrent writers are one step from silent corruption.
             check_warn(f"{name} is in WAL mode on a network filesystem (nfs/cifs/smb/sshfs, {size})",
-                       "(WAL shared-memory locking is slow and unsafe across network filesystems; stop every Hermes "
+                       "(WAL shared-memory locking is slow and unsafe across network filesystems; stop every Turing "
                        f"process and run `hermes sessions set-journal-mode delete{'' if name == 'state.db' else f' --db {path}'}`, "
                        "then set `database.journal_mode: delete` — or move the database onto local disk)")
         elif mode == "wal" and vulnerable:
@@ -331,17 +331,17 @@ def check_macos_tcc_grants() -> None:
     check_ok("macOS TCC signing identity is stable", _TCC_STABLE_DETAIL["certificate" in dr.lower()])
     check_info("If macOS still re-prompts for permissions (toggle shows ON): the stored grant is stale — run "
                "`tccutil reset ScreenCapture com.nousresearch.hermes` (repeat per affected service), toggle it ON in "
-               "System Settings, then fully quit & relaunch Hermes once.")
+               "System Settings, then fully quit & relaunch Turing once.")
 
 
 def _desktop_app_bundle() -> Path | None:
-    """Locate the locally-built desktop bundle (``apps/desktop/release/mac-<arch>/Hermes.app``), newest first.
+    """Locate the locally-built desktop bundle (``apps/desktop/release/mac-<arch>/Turing.app``), newest first.
 
-    The only layout whose ad-hoc re-signed bundle can invalidate TCC grants. ``/Applications/Hermes.app`` is
-    deliberately not probed: it is the separately-signed, certificate-anchored Hermes-Setup launcher.
+    The only layout whose ad-hoc re-signed bundle can invalidate TCC grants. ``/Applications/Turing.app`` is
+    deliberately not probed: it is the separately-signed, certificate-anchored Turing-Setup launcher.
     """
     release_dir = Path(project_root_str()) / "apps" / "desktop" / "release"
-    candidates = [p for p in release_dir.glob("mac*/Hermes.app") if p.is_dir()]
+    candidates = [p for p in release_dir.glob("mac*/Turing.app") if p.is_dir()]
     return max(candidates, key=lambda p: p.stat().st_mtime) if candidates else None
 
 
@@ -391,12 +391,12 @@ def check_macos_full_disk_access() -> None:
     try:
         os.listdir(Path.home() / "Library" / "Application Support" / "com.apple.TCC")
     except PermissionError:
-        check_info("One switch silences all macOS folder prompts: grant your terminal app Full Disk Access and Hermes "
+        check_info("One switch silences all macOS folder prompts: grant your terminal app Full Disk Access and Turing "
                    "will never trip per-folder dialogs (Desktop/Downloads/Documents/...) again. Open: System Settings → "
                    "Privacy & Security → Full Disk Access — or run:\n"
                    "      open \"x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles\"\n"
-                   "    then enable your terminal (and Hermes.app if you use Desktop), and restart them once. "
-                   "With Hermes' stable signing identities the grant survives every update.")
+                   "    then enable your terminal (and Turing.app if you use Desktop), and restart them once. "
+                   "With Turing's stable signing identities the grant survives every update.")
     except OSError:
         pass  # missing dir / other error: indeterminate, stay silent
     else:
@@ -460,7 +460,7 @@ def _check_python_environment(should_fix: bool, f: Finding) -> None:
         import sqlite3
         from sqlite_support import is_sqlite_wal_reset_vulnerable, sqlite_source_id
         src = sqlite_source_id()
-        # Warn-only: Hermes already refuses WAL on fresh DBs and runtime repair is best-effort.
+        # Warn-only: Turing already refuses WAL on fresh DBs and runtime repair is best-effort.
         check_bool(not is_sqlite_wal_reset_vulnerable(), f"SQLite {sqlite3.sqlite_version}",
                    (f"SQLite {sqlite3.sqlite_version} (WAL-reset bug)", _sqlite_upgrade_hint()))
         if src:
@@ -574,7 +574,7 @@ def _check_web_dashboard_import(should_fix: bool, f: Finding) -> None:
         _fail_and_issue(
             "Dashboard web surface",
             "(import probe timed out)",
-            "Repair the dashboard dependencies: `hermes pm repair`, then restart Hermes",
+            "Repair the dashboard dependencies: `hermes pm repair`, then restart Turing",
             f.issues,
         )
         return
@@ -591,7 +591,7 @@ def _check_web_dashboard_import(should_fix: bool, f: Finding) -> None:
     _fail_and_issue(
         "Dashboard web surface",
         detail,
-        "Repair the dashboard dependencies: `hermes pm repair`, then restart Hermes",
+        "Repair the dashboard dependencies: `hermes pm repair`, then restart Turing",
         f.issues,
     )
 
@@ -844,7 +844,7 @@ def _check_link_dir_on_path(
     link_dir: Path, display: str, cmd_name: str, entry_point: Path, termux: bool, f: Finding
 ) -> None:
 
-    # Startup put Hermes's own command dirs first on this PATH; a new terminal won't have them.
+    # Startup put Turing's own command dirs first on this PATH; a new terminal won't have them.
     terminal_path = inherited_path()
     if _dir_on_path(link_dir, terminal_path):
         return
@@ -933,7 +933,7 @@ def _resolve_command_entry_point(project_root: Path, f: Finding) -> tuple[Path, 
             entry = _bundled_launcher_target(project_root)
         except (OSError, ValueError, RuntimeError) as exc:
             check_fail("Cannot resolve bundled launcher", str(exc))
-            f.manual_issues.append("Reinstall the Hermes desktop app bundle")
+            f.manual_issues.append("Reinstall the Turing desktop app bundle")
             return None
         return entry, entry.name, True, False
     from hermes_cli._launchers import resolve_store_python
@@ -958,7 +958,7 @@ def _repair_command_link(
         from hermes_cli._launchers import stage_launcher
 
         if stage_launcher(cmd_name, project_root, link_dir) is None:
-            check_fail("Could not publish Hermes launcher")
+            check_fail("Could not publish Turing launcher")
             f.manual_issues.append(
                 "Repair the PM store interpreter through the installation owner, then rerun 'hermes doctor --fix'"
             )
@@ -992,9 +992,9 @@ def _check_command_installation(should_fix: bool, f: Finding) -> None:
     if is_nix_install_method(method) or method in ("docker", "apt"):
         command = shutil.which("hermes")
         if command:
-            check_ok(f"Hermes command managed by {method} ({command})")
+            check_ok(f"Turing command managed by {method} ({command})")
         else:
-            check_warn(f"Hermes command not on PATH ({method}-managed)")
+            check_warn(f"Turing command not on PATH ({method}-managed)")
             f.manual_issues.append(_python_repair_hint())
         return
     resolved = _resolve_command_entry_point(PROJECT_ROOT, f)
@@ -1002,9 +1002,9 @@ def _check_command_installation(should_fix: bool, f: Finding) -> None:
         return
     venv_bin, cmd_name, bundled, pm_launcher = resolved
     if not venv_bin.is_file():
-        check_warn("Hermes entry point not found", f"({venv_bin})")
-        return f.manual_issues.append("Repair or reinstall the Hermes launcher through the installation owner")
-    check_ok(f"Hermes entry point exists ({venv_bin})")
+        check_warn("Turing entry point not found", f"({venv_bin})")
+        return f.manual_issues.append("Repair or reinstall the Turing launcher through the installation owner")
+    check_ok(f"Turing entry point exists ({venv_bin})")
     prefix = os.environ.get("PREFIX", "")
     termux = bool(prefix and (os.environ.get("TERMUX_VERSION") or "com.termux/files/usr" in prefix))
     link_dir, display = (Path(prefix) / "bin", "$PREFIX/bin") if termux else (Path.home() / ".local" / "bin", "~/.local/bin")

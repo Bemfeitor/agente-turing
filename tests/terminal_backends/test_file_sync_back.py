@@ -702,7 +702,7 @@ class TestSyncBackLinkMembers:
 
     @pytest.mark.parametrize("kind", [tarfile.SYMTYPE, tarfile.LNKTYPE], ids=["symlink", "hardlink"])
     def test_link_is_dropped_even_when_the_extract_filter_lets_it_through(self, setup, kind, monkeypatch):
-        """Stands in for a ``data`` filter that misjudges a link: Hermes' own member check still applies."""
+        """Stands in for a ``data`` filter that misjudges a link: Turing's own member check still applies."""
         monkeypatch.setitem(tarfile._NAMED_FILTERS, "data", tarfile.fully_trusted_filter)
         tmp_path, marker, a, b, mapping = setup
         mgr = _make_manager(tmp_path, mapping, bulk_download_fn=self._link_tar(kind, str(marker)))

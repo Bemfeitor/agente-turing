@@ -134,7 +134,7 @@ def test_unset_matches_a_yaml_key_that_is_not_a_string(client):
 def test_a_managed_install_refuses_the_save_and_advertises_no_removal(client):
     """A package-managed config.yaml is never written: the PUT must say so, not answer ok."""
     c, path = client
-    config_mod.ensure_hermes_home()  # a managed home is laid out by its activation, not by Hermes
+    config_mod.ensure_hermes_home()  # a managed home is laid out by its activation, not by Turing
     (path.parent / ".managed").write_text("nixos", encoding="utf-8")
     before = path.read_bytes()
 

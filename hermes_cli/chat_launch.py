@@ -1,4 +1,4 @@
-"""What a local chat launcher does around its client process: the command that runs this Hermes
+"""What a local chat launcher does around its client process: the command that runs this Turing
 install, and the lines printed after the client exits. Public for plugins (plugin_api.json); the
 Ink launcher (``main_tui_launch.py``) uses the same functions.
 """
@@ -10,7 +10,7 @@ from agent.i18n import t
 
 
 def hermes_command(args=()) -> list[str]:
-    """The argv that runs this Hermes install with *args*, for a child process or a client that
+    """The argv that runs this Turing install with *args*, for a child process or a client that
     keeps it: the install's launcher file when it has one, else this interpreter with an inline
     bootstrap. It needs no extra environment (no ``PYTHONPATH``); the child serves the profile
     named by the inherited ``HERMES_HOME``. The first item is always a file a child process can

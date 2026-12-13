@@ -41,7 +41,7 @@ _SCOPE = "agent_dashboard:access"  # contract C3
 _EXPECTED_CONTRACT_VERSION = 1  # contract C11
 
 #: ``sid`` prefixes of the sessions the Portal's token exchange (RFC 8693) opens for its native apps:
-#: Hermes Desktop and the Hermes mobile apps. A browser login's auth-code grant carries ``acg_``.
+#: Turing Desktop and the Turing mobile apps. A browser login's auth-code grant carries ``acg_``.
 _NATIVE_APP_SID_PREFIXES = ("hdk_", "hmb_")
 #: The auth-code grant's session: a browser login on this listener can hold its token.
 _BROWSER_LOGIN_SID_PREFIX = "acg_"
@@ -117,7 +117,7 @@ class NousDashboardAuthProvider(JwtOAuthProvider):
 
     def issued_to_native_app(self, *, token: str) -> bool:
         """A Portal machine pass: minted by the token exchange for a native app (``sid`` of a Desktop
-        or mobile session) or derived from a Hermes install's login (the RFC 8693 ``act`` claim). A
+        or mobile session) or derived from a Turing install's login (the RFC 8693 ``act`` claim). A
         browser login's token (``sid`` ``acg_``, the auth-code grant) is never one, whatever else it
         carries. Read from the UNVERIFIED claims: this only admits the token, ``verify_session``
         verifies it."""

@@ -29,7 +29,7 @@ Teams 会议流水线使用**仅限应用**（daemon）身份验证从 Microsoft
 2. 导航至 **Identity → Applications → App registrations**。
 3. 点击 **New registration**。
 4. 填写以下内容：
-   - **Name：**`Hermes Teams Meeting Pipeline`（或任何你能识别的名称）。
+   - **Name：**`Turing Teams Meeting Pipeline`（或任何你能识别的名称）。
    - **Supported account types：***Accounts in this organizational directory only (Single tenant)*。
    - **Redirect URI：**留空——仅限应用的身份验证不需要此项。
 5. 点击 **Register**。
@@ -95,19 +95,19 @@ Microsoft 专门为 Teams 提供了**应用程序访问策略**（Application Ac
 在已安装并连接 MicrosoftTeams 模块的管理员 PowerShell 中（`Connect-MicrosoftTeams`）执行：
 
 ```powershell
-# Create a policy scoped to the Hermes app
+# Create a policy scoped to the Turing app
 New-CsApplicationAccessPolicy `
-  -Identity "Hermes-Meeting-Pipeline-Policy" `
+  -Identity "Turing-Meeting-Pipeline-Policy" `
   -AppIds "<MSGRAPH_CLIENT_ID>" `
-  -Description "Restrict Hermes meeting pipeline to allow-listed users"
+  -Description "Restrict Turing meeting pipeline to allow-listed users"
 
 # Grant the policy to specific users whose meetings the pipeline may read
 Grant-CsApplicationAccessPolicy `
-  -PolicyName "Hermes-Meeting-Pipeline-Policy" `
+  -PolicyName "Turing-Meeting-Pipeline-Policy" `
   -Identity "alice@example.com"
 
 Grant-CsApplicationAccessPolicy `
-  -PolicyName "Hermes-Meeting-Pipeline-Policy" `
+  -PolicyName "Turing-Meeting-Pipeline-Policy" `
   -Identity "bob@example.com"
 ```
 

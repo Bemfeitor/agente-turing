@@ -3,7 +3,7 @@ credential 401 must still fail fast.
 
 Cron fires (board-harness-watch, disposition-closer, plan-adherence, daily-briefing) died on
 ``HTTP 401: Authentication Error, All connection attempts failed`` — the LiteLLM proxy's relay
-of an unreachable vLLM deployment. Hermes read the 401 status as an auth refusal
+of an unreachable vLLM deployment. Turing read the 401 status as an auth refusal
 (``_V_AUTH_ROTATE``, ``retryable=False``), so one blip burned the whole fire and bumped
 ``failure_streak``. The proxy's genuine bad-credential refusal is worded differently
 (``Invalid proxy server token passed`` / ``type: token_not_found_in_db``), so the two bodies

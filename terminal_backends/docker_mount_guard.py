@@ -1,10 +1,10 @@
 """Host directories the Docker backend must not bind as the container's working directory.
 
 The cwd bind (``terminal.docker_mount_cwd_to_workspace``, or a Windows drive path) is read-write, so
-a source that is or contains a user home or a Hermes home would hand the container every profile's
-``config.yaml``, ``.env`` and ``state.db``. The same holds for anything below a Hermes home
+a source that is or contains a user home or a Turing home would hand the container every profile's
+``config.yaml``, ``.env`` and ``state.db``. The same holds for anything below a Turing home
 (``sessions/``, ``memories/``, the kanban board databases, a sibling profile under ``profiles/``)
-except a short list of work trees Hermes itself starts sessions in: a profile's ``workspace/``, kanban
+except a short list of work trees Turing itself starts sessions in: a profile's ``workspace/``, kanban
 task workspaces (the dispatcher starts workers there and points ``TERMINAL_CWD`` at them) and a Docker
 sandbox's ``workspace`` (another profile's shared container mounts its creator's sandbox at
 ``/workspace``). Those are trusted as work trees, not checked for content: a file the user put there
@@ -24,7 +24,7 @@ from hermes_constants import (
 )
 from terminal_backends.config import _host_path_key
 
-# Path prefixes below a Hermes (or profile) home that are work trees; "*" matches one component.
+# Path prefixes below a Turing (or profile) home that are work trees; "*" matches one component.
 _WORK_TREES = (
     ("workspace",), ("kanban", "workspaces", "*"), ("kanban", "boards", "*", "workspaces", "*"),
     ("sandboxes", "docker", "*", "workspace"),
@@ -85,7 +85,7 @@ def host_cwd_mount_refusal(host_dir: str) -> str | None:
     """Why *host_dir* must not be bound as the container's host working directory, or None.
 
     The path as spelled (normalized, links kept) and its resolved form are both judged, and either
-    refusal counts: a link to the home is judged as the home, and a link below a Hermes home (a
+    refusal counts: a link to the home is judged as the home, and a link below a Turing home (a
     ``profiles/<name>`` or state dir pointing elsewhere) is still inside it.
     """
     hermes_homes = _hermes_homes()
@@ -97,7 +97,7 @@ def host_cwd_mount_refusal(host_dir: str) -> str | None:
 
 
 def _source_refusal(source: Path, hermes_homes: list[Path], user_homes: list[Path]) -> str | None:
-    for label, homes in (("a Hermes home", hermes_homes), ("the home directory", user_homes)):
+    for label, homes in (("a Turing home", hermes_homes), ("the home directory", user_homes)):
         for home in homes:
             if home == source:
                 return f"it is {label} ({home})"
@@ -105,7 +105,7 @@ def _source_refusal(source: Path, hermes_homes: list[Path], user_homes: list[Pat
                 return f"it contains {label} ({home})"
     for home in hermes_homes:
         if source.is_relative_to(home) and not _is_work_tree(source.relative_to(home).parts):
-            return f"it is inside the Hermes home ({home}) outside its work trees"
+            return f"it is inside the Turing home ({home}) outside its work trees"
     return None
 
 

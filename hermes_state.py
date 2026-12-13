@@ -620,7 +620,7 @@ def _first_warning() -> "bool":
 
 
 def _engine_session_db(engine: "Any", db_path: "Path", read_only: "bool") -> "_SessionDB":
-    """The ``SessionDB`` Hermes hands a plugin context engine as ``session_db``. The stand-in's one warning goes to an
+    """The ``SessionDB`` Turing hands a plugin context engine as ``session_db``. The stand-in's one warning goes to an
     engine with a session hook that cannot take ``persistence``, naming its class."""
     from agent.context_compressor_summary import accepts_keyword_argument
 

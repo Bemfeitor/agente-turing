@@ -58,11 +58,11 @@ afterEach(() => {
 
 describe('simplified composer (HADESK-378)', () => {
   it('renders the placeholder as an aria-hidden visual overlay', () => {
-    const view = wrap(<PortalPlaceholder animated leaving={null} phrase="Ask Hermes anything" />)
+    const view = wrap(<PortalPlaceholder animated leaving={null} phrase="Ask Turing anything" />)
     const overlay = view.container.querySelector('[data-slot="portal-composer-placeholder"]')
 
     expect(overlay?.getAttribute('aria-hidden')).toBe('true')
-    expect(overlay?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Ask Hermes anything')
+    expect(overlay?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Ask Turing anything')
   })
 
   it('offers only files/photos + link and the paste hint in Simple', async () => {
@@ -178,7 +178,7 @@ describe('simplified composer (HADESK-378)', () => {
     const wake = screen.getByRole('menuitemcheckbox', { name: /Wake word/ })
     expect(wake.getAttribute('aria-checked')).toBe('false')
     expect(wake.querySelector('.sw')).toBeTruthy()
-    expect(screen.getByText('Say "Hey Hermes" to start')).toBeTruthy()
+    expect(screen.getByText('Say "Hey Turing" to start')).toBeTruthy()
     expect(screen.getByRole('menuitemcheckbox', { name: /Read replies aloud/ })).toBeTruthy()
     expect(screen.getByRole('menuitem', { name: /Voice settings/ })).toBeTruthy()
     expect(screen.queryByText(/GPT-Live/)).toBeNull()
@@ -202,7 +202,7 @@ describe('simplified composer (HADESK-378)', () => {
   })
 
   it('a listening ear that cannot hear an agent phrase says which, instead of "say the phrase"', async () => {
-    // The keyword model has no pieces for É: Hermes's "Hey José" is never heard. The switch is on
+    // The keyword model has no pieces for É: Turing's "Hey José" is never heard. The switch is on
     // (other phrases still work), but it must not stay silent about the deaf one.
     $wakeWord.set({ ...WAKE, enabled: true, listening: true, unheard: [{ phrase: 'hey josé', profile: 'default', reason: 'cannot_spell' }] })
     wrap(<PortalVoiceOptionsMenu autoSpeak={false} disabled={false} onToggleAutoSpeak={() => {}} />)
@@ -211,7 +211,7 @@ describe('simplified composer (HADESK-378)', () => {
     const wake = await screen.findByRole('menuitemcheckbox', { name: /Wake word/ })
 
     expect(wake.getAttribute('aria-checked')).toBe('true')
-    expect(wake.textContent).toContain("The wake model can't recognise 'Hey José' (Hermes); pick a phrase in plain letters")
+    expect(wake.textContent).toContain("The wake model can't recognise 'Hey José' (Turing); pick a phrase in plain letters")
     expect(wake.textContent).not.toContain('to start')
   })
 
@@ -235,7 +235,7 @@ describe('simplified composer (HADESK-378)', () => {
 
     expect(wake.getAttribute('aria-checked')).toBe('false')
     expect(wake.textContent).toContain(
-      "The wake model can't recognise 'Hey José' (Hermes); pick a phrase in plain letters · 'Hey Team' is also set for b; it opens a"
+      "The wake model can't recognise 'Hey José' (Turing); pick a phrase in plain letters · 'Hey Team' is also set for b; it opens a"
     )
   })
 
@@ -330,7 +330,7 @@ describe('PortalVoiceStrip state and identity', () => {
 
   it('names transcribing and thinking instead of saying the agent is still listening (HADESK-714)', () => {
     expect(statusText(wrap(<PortalVoiceStrip conversation={conversation('listening')} disabled={false} />))).toBe(
-      'Hermes is listening…'
+      'Turing is listening…'
     )
     cleanup()
     expect(statusText(wrap(<PortalVoiceStrip conversation={conversation('transcribing')} disabled={false} />))).toBe(
@@ -342,7 +342,7 @@ describe('PortalVoiceStrip state and identity', () => {
     )
     cleanup()
     expect(statusText(wrap(<PortalVoiceStrip conversation={conversation('speaking')} disabled={false} />))).toBe(
-      'Hermes is talking…'
+      'Turing is talking…'
     )
   })
 

@@ -75,7 +75,7 @@ async def _expand(homes, profile, ref, source=MESSAGING):
 async def test_secondary_profile_turn_cannot_attach_another_profiles_files(homes, ref, secret, source):
     text = await _expand(homes, "bob", ref, source=source)
     assert secret not in text
-    assert "another Hermes profile" in text
+    assert "another Turing profile" in text
 
 
 @pytest.mark.asyncio
@@ -101,14 +101,14 @@ async def test_a_sibling_profile_linked_outside_the_root_stays_unreadable(homes,
     (homes / "profiles" / "alice").rename(data)
     (homes / "profiles" / "alice").symlink_to(data, target_is_directory=True)
     text = await _expand(homes, "bob", "alice-data/memories/MEMORY.md")
-    assert "ALICE-SECRET" not in text and "another Hermes profile" in text
+    assert "ALICE-SECRET" not in text and "another Turing profile" in text
 
 
 @pytest.mark.asyncio
 async def test_a_bound_interactive_policy_does_not_lift_a_messaging_turns_confinement(homes, monkeypatch):
     monkeypatch.setattr(session_policy, "active_policy", lambda: SimpleNamespace(source="gui"))
     text = await _expand(homes, "bob", "~/.hermes/profiles/alice/memories/MEMORY.md")
-    assert "ALICE-SECRET" not in text and "another Hermes profile" in text
+    assert "ALICE-SECRET" not in text and "another Turing profile" in text
 
 
 @pytest.mark.asyncio
@@ -120,7 +120,7 @@ async def test_git_references_refuse_a_repository_that_holds_other_profiles(home
     git("add", ".hermes/profiles/alice/memories/MEMORY.md")
     git("commit", "-qm", "dotfiles")
     text = await _expand(homes, "bob", "@git:1")
-    assert "ALICE-SECRET" not in text and "holds other Hermes profiles" in text
+    assert "ALICE-SECRET" not in text and "holds other Turing profiles" in text
     assert "ALICE-SECRET" in await _expand(homes, "default", "@git:1")
 
 
@@ -200,7 +200,7 @@ async def test_secondary_profile_managed_turn_cannot_attach_another_profiles_fil
         homes, source, ignore_user_config):
     text = await _expand_managed(homes, "bob", "~/.hermes/profiles/alice/memories/MEMORY.md", source=source,
                                  ignore_user_config=ignore_user_config)
-    assert "ALICE-SECRET" not in text and "another Hermes profile" in text
+    assert "ALICE-SECRET" not in text and "another Turing profile" in text
     assert "BOB-OWN" in await _expand_managed(homes, "bob", "~/.hermes/profiles/bob/notes.md", source=source,
                                               ignore_user_config=ignore_user_config)
 

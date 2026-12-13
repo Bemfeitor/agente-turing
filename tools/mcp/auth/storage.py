@@ -43,7 +43,7 @@ _SDK_CLASSES: dict[str, Any] = {}
 _REFRESH_FENCE_TIMEOUT_SECONDS = 60.0
 _FENCE_CONTENTION_ERRNOS = frozenset({errno.EWOULDBLOCK, errno.EAGAIN, errno.EACCES, errno.EDEADLK})
 _TOKEN_DIR_NAME = "mcp-tokens"
-# Marks a client record Hermes wrote from ``oauth.client_id``. A registration response cannot carry it:
+# Marks a client record Turing wrote from ``oauth.client_id``. A registration response cannot carry it:
 # the SDK validates it into its model, which drops unknown keys, and ``set_client_info`` writes that.
 _CONFIGURED_CLIENT_MARK = "hermes_configured"
 # The authorization server a saved metadata document was fetched for (the PRM-advertised server). Its
@@ -340,7 +340,7 @@ class HermesTokenStorage:
                 data["expires_in"] = _remaining_seconds(self._tokens_path().stat().st_mtime + int(data["expires_in"]))
 
     def _fixup_loaded_tokens(self, data: dict) -> None:
-        # ``hermes_issuer`` is Hermes bookkeeping, not an SDK OAuthToken field: pop before validation.
+        # ``hermes_issuer`` is Turing bookkeeping, not an SDK OAuthToken field: pop before validation.
         self.loaded_issuer = data.pop("hermes_issuer", None)
         self._rebase_expires_in(data)
 
@@ -491,7 +491,7 @@ class HermesTokenStorage:
                 _write_json(self._client_binding_path(), {"client_id": client_id, "issuer": issuer})
 
     def record_configured_client_evidence(self) -> None:
-        """A client signed in by a Hermes from before bindings existed has no binding, but its sign-in left a
+        """A client signed in by a Turing from before bindings existed has no binding, but its sign-in left a
         record of the server: its tokens' ``hermes_issuer``, else the metadata saved with them (a device
         sign-in from back then stamped no ``hermes_issuer``). That holds whether or not the client record
         still carries the ``issuer`` a device login stamped on it. Keep that as evidence

@@ -1,4 +1,4 @@
-"""Every Hermes SQLite store shares the network-filesystem journal policy (one helper, not per-store copies).
+"""Every Turing SQLite store shares the network-filesystem journal policy (one helper, not per-store copies).
 
 Converting state.db alone left ``cron/executions.db``, ``cron/deliveries.db``, ``response_store.db`` and
 ``projects.db`` in WAL. Each store opens through ``sqlite_support.apply_wal_with_fallback`` (directly or via

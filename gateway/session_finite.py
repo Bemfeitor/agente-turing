@@ -58,7 +58,7 @@ def unattended_turn():
 
 
 def hermes_launched_turn():
-    """A finite turn a Hermes turn submitted (its ``chat -q`` ran under the terminal tool, or a Kanban
+    """A finite turn a Turing turn submitted (its ``chat -q`` ran under the terminal tool, or a Kanban
     worker): no person asked for it, so its remote repository writes are refused like the
     starting turn's (``approval.gate``). Admission only ever adds this, never clears it."""
     return _hermes_launched_turn.get()
@@ -115,7 +115,7 @@ def admit_finite(params, *, submitter=None):
         raise AuthorityRefusal('invalid_params')
     if params.get('unattended') and submitter is not None and not _may_run_unattended(*submitter):
         raise AuthorityRefusal('invalid_params')
-    # Any client may say a Hermes turn launched it: the flag only takes trust away, so it needs no
+    # Any client may say a Turing turn launched it: the flag only takes trust away, so it needs no
     # authority. ``false`` is its absence; ``true`` has a meaning only on a finite turn.
     if 'hermes_launched' in params and (type(params['hermes_launched']) is not bool
                                         or (params['hermes_launched'] and params.get('finite') is not True)):

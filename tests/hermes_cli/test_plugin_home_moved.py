@@ -258,7 +258,7 @@ def test_a_profiles_dashboard_plugins_scanned_through_a_name_since_reused_are_sc
 @contextlib.contextmanager
 def _launch_dashboard_profiles(tmp_path, monkeypatch, *names, plugin_in_root=False):
     """A launch home and another home, each enabling the hosted dashboard plugin ``dash``, installed in each home or
-    once in the Hermes root (*plugin_in_root*), with ``<root>/profiles/<name>`` linked to the launch home for each
+    once in the Turing root (*plugin_in_root*), with ``<root>/profiles/<name>`` linked to the launch home for each
     of *names*; the first is the process's home. Yields ``(home, other, profiles)``."""
     from hermes_cli import web_server
     from tests.hermes_cli.test_plugin_api_consent_gate import _install
@@ -374,7 +374,7 @@ def test_a_dashboard_plugin_whose_home_name_moves_after_its_lookup_is_not_loaded
 @pytest.mark.platforms("posix")  # directory symlinks
 def test_a_plugin_in_the_hermes_root_still_serves_the_renamed_launch_profile(tmp_path, monkeypatch):
     """After the launch link ops is renamed to ops2, a request through ops2 still finds a plugin installed in the
-    Hermes root. Its path never went through ops, so the moved launch name doesn't refuse it; a copy read through
+    Turing root. Its path never went through ops, so the moved launch name doesn't refuse it; a copy read through
     ops is refused (test_a_launch_home_name_that_moves_forwards_no_dashboard_plugin)."""
     from hermes_cli import web_server_dashboard
     from hermes_constants import reset_hermes_home_override, set_hermes_home_override
@@ -469,7 +469,7 @@ def test_a_provider_extraction_for_a_home_whose_link_was_repointed_runs_no_launc
     link.unlink()
     link.symlink_to(new, target_is_directory=True)
     monkeypatch.setenv("HERMES_HOME", str(link))
-    with pytest.raises(PluginHostUnavailable, match="restart Hermes"):
+    with pytest.raises(PluginHostUnavailable, match="restart Turing"):
         load_hosted_profiles(link / "plugins" / "model-providers" / "hostmodel", "hostmodel")
     assert not ran.exists()
 
@@ -500,7 +500,7 @@ def test_a_provider_extraction_whose_link_is_repointed_while_it_picks_its_launch
         return launcher
 
     monkeypatch.setattr(plugin_isolation, "extraction_launcher", repointed_while_picking)
-    with pytest.raises(PluginHostUnavailable, match="restart Hermes"):
+    with pytest.raises(PluginHostUnavailable, match="restart Turing"):
         load_hosted_profiles(link / "plugins" / "model-providers" / "hostmodel", "hostmodel")
     assert not ran.exists()
 
@@ -510,7 +510,7 @@ def test_a_provider_extraction_whose_link_is_repointed_while_it_picks_its_launch
 def test_a_host_start_whose_link_is_repointed_before_it_reads_ambient_credentials_imports_no_provider(
         moved, tmp_path, monkeypatch):
     """A start reads which providers take ambient credentials by scanning the home's provider plugins, and an
-    in-process home imports them into Hermes; so does the first import of the child-env builder, whose blocklist
+    in-process home imports them into Turing; so does the first import of the child-env builder, whose blocklist
     reads the provider registry (the cold case). A link repointed before either, or while the child's env is
     built, refuses the start, and the other directory's provider code never runs."""
     import sys

@@ -112,7 +112,7 @@ _IS_STANDARD_ROOT = gateway_migrate_backends_plan._is_standard_root
 
 @pytest.fixture(autouse=True)
 def _standard_root(monkeypatch):
-    """The homes here stand for the user's standard Hermes root, so commands read ``hermes -p NAME`` (as in
+    """The homes here stand for the user's standard Turing root, so commands read ``hermes -p NAME`` (as in
     the engine's tests); the root pin for a temp root is tested on its own below."""
     monkeypatch.setattr(gateway_migrate_backends_plan, "_is_standard_root", lambda root: True)
 
@@ -689,7 +689,7 @@ def test_commands_carry_the_engines_root_pin_for_a_profile_outside_the_standard_
 
 
 class HealthMissingHost(FakeHost):
-    def http_status(self, host, port):  # a Hermes before v2026.7.30: no GET /api/health
+    def http_status(self, host, port):  # a Turing before v2026.7.30: no GET /api/health
         return {"health": "missing"}
 
 
@@ -1072,7 +1072,7 @@ def test_a_detach_refused_for_a_non_file_config_backend_answers_with_the_engines
     assert client.get("/api/gateway/migrate/backends/status").json()["state"] == "none"
 
 
-_CLOUD = "This agent is run by Hermes Cloud, whose Portal uses its dashboard, so it is not moved to the gateway here."
+_CLOUD = "This agent is run by Turing Cloud, whose Portal uses its dashboard, so it is not moved to the gateway here."
 
 
 @pytest.mark.parametrize("stamp", ["nous_cloud", " NOUS_CLOUD "])

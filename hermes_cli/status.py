@@ -128,7 +128,7 @@ def _banner(lines, *styles) -> None:
 
 def _render_header(ctx):
     _banner(("┌─────────────────────────────────────────────────────────┐",
-             "│                 ☤ Hermes Agent Status                  │",
+             "│                 ☤ Turing Agent Status                  │",
              "└─────────────────────────────────────────────────────────┘"), Colors.CYAN)
     paused = _estop_status_line()
     if paused:
@@ -173,7 +173,7 @@ def _render_terminal(ctx):
         _kv("Image:", os.getenv('TERMINAL_VERCEL_RUNTIME') or terminal_cfg.get('vercel_runtime')
             or os.getenv('TERMINAL_VERCEL_IMAGE') or terminal_cfg.get('vercel_image') or DEFAULT_VERCEL_IMAGE)
         _kv_flag("SDK:", importlib.util.find_spec("vercel") is not None, "installed",
-                 "missing (run hermes setup terminal and select Vercel Sandbox, then restart Hermes)")
+                 "missing (run hermes setup terminal and select Vercel Sandbox, then restart Turing)")
         _kv("Auth:", f"{check_mark(auth_status.ok)} {auth_status.label}")
         for line in auth_status.detail_lines:
             _kv("Auth detail:", line)
@@ -253,7 +253,7 @@ def _render_gateway(ctx):
 
 def _render_web_row(ctx) -> None:
     """``Web:`` row on who owns this home's sessions, only where there is something to say (a Webapp, a
-    standalone serve/dashboard, ``dashboard.sessions: legacy``); never on Hermes Cloud. Read-only."""
+    standalone serve/dashboard, ``dashboard.sessions: legacy``); never on Turing Cloud. Read-only."""
     from hermes_cli import serve_cutover
     if line := serve_cutover.status_line(serve_cutover.collect(thorough=False)):
         _kv("Web:", line)

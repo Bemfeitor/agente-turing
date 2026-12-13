@@ -13,13 +13,13 @@ _SYSTEMD_DISABLED_STATES = frozenset({
     "disabled", "masked", "masked-runtime", "static", "indirect", "not-found",
 })
 
-# Same words as the Desktop and Hermes-Setup switch (apps/desktop/src/i18n/en_gateway_autostart.ts).
+# Same words as the Desktop and Turing-Setup switch (apps/desktop/src/i18n/en_gateway_autostart.ts).
 SERVICE_INSTALL_QUESTION = (
-    "Run Hermes in the background at login? Routines and phone connections work without opening Hermes."
+    "Run Turing in the background at login? Routines and phone connections work without opening Turing."
 )
-SERVICE_LABEL = "Run Hermes in the background at login"
-SERVICE_DESCRIPTION = "Routines and phone connections work without opening Hermes."
-_NO_SERVICE_NOTE = ("Hermes won't run in the background: open Hermes after you log in to use routines and "
+SERVICE_LABEL = "Run Turing in the background at login"
+SERVICE_DESCRIPTION = "Routines and phone connections work without opening Turing."
+_NO_SERVICE_NOTE = ("Turing won't run in the background: open Turing after you log in to use routines and "
                     "phone connections. Turn it on anytime: hermes gateway install")
 
 
@@ -265,7 +265,7 @@ def ensure_gateway_service(context: str = "setup", *, interactive: bool = False,
             gw.launchd_start()
         else:
             gw._gw_windows().start()
-        gw.print_success("Hermes is running in the background (routines and phone connections).")
+        gw.print_success("Turing is running in the background (routines and phone connections).")
         return True
     except gw.UserSystemdUnavailableError as exc:
         gw.print_warning("Could not reach user systemd to start the gateway service:")

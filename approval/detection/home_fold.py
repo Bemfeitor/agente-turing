@@ -1,7 +1,7 @@
 """Fold the resolved user home and HERMES_HOME in a command to ``~/`` / ``~/.hermes/``.
 
 Detection-time normalization for :mod:`approval.detection.patterns`: the dangerous-command patterns
-name Hermes's own files through ``~/.hermes`` / ``$HERMES_HOME`` spellings, so every spelling a shell
+name Turing's own files through ``~/.hermes`` / ``$HERMES_HOME`` spellings, so every spelling a shell
 uses for the resolved homes (native, Git Bash ``/c/…``, ``~``, ``$HOME``, ``$LOCALAPPDATA``, …) is
 rewritten into those forms first.
 """
@@ -174,7 +174,7 @@ def _rewrite_resolved_hermes_home(command: str) -> str:
         return command
     command = _fold_home_prefixes(command, paths, "~/.hermes")
     # The prefix fold needs a child tail; fold the bare home word too (`mv /opt/data /tmp/x`) so the
-    # Hermes-home rules see it.
+    # Turing-home rules see it.
     for path in dict.fromkeys(sorted((p for p in paths if p), key=len, reverse=True)):
         pattern = _bare_home_fold_regex(path)
         if pattern is not None:

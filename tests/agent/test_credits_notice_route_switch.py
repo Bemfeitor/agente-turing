@@ -53,7 +53,7 @@ def test_the_off_route_clear_is_scoped_to_the_session_that_left_nous(depleted_no
 
 def test_switch_between_nous_models_keeps_the_credits_line(depleted_nous_agent):
     agent, _shown, cleared = depleted_nous_agent
-    _switch(agent, "Hermes-4-405B", "nous", NOUS_URL)
+    _switch(agent, "Turing-4-405B", "nous", NOUS_URL)
     assert cleared == [] and agent.get_credits_state().depleted
 
 

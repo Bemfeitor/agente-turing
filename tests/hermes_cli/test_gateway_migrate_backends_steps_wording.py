@@ -24,7 +24,7 @@ from hermes_cli import gateway_migrate_backends_windows as win
 
 @pytest.fixture(autouse=True)
 def _standard_root(monkeypatch):
-    """The homes here stand for the user's standard Hermes root, so steps say `hermes -p NAME`; the root
+    """The homes here stand for the user's standard Turing root, so steps say `hermes -p NAME`; the root
     pin for any other root is tested in test_gateway_migrate_backends_root_pin.py."""
     monkeypatch.setattr("hermes_cli.gateway_migrate_backends_plan._is_standard_root", lambda root: True)
 
@@ -53,7 +53,7 @@ def _system_unit_steps():
 
 
 def _windows_steps():
-    item = SimpleNamespace(supervisor="scheduled-task", unit="Hermes Dashboard", unit_path=None, pid=11)
+    item = SimpleNamespace(supervisor="scheduled-task", unit="Turing Dashboard", unit_path=None, pid=11)
     return win.manual_steps("127.0.0.1", 9119, item, home="/home/u/.hermes/profiles/work")
 
 
@@ -112,11 +112,11 @@ def _windows(monkeypatch, tmp_path, installed: str | None, pids: list[int]):
     state is set here (task, Startup entry, gateway pids); the host checks are the real ones."""
     from hermes_cli import gateway as gw
     from hermes_cli import gateway_windows as gwin
-    entry = tmp_path / "Hermes Gateway.lnk"
+    entry = tmp_path / "Turing Gateway.lnk"
     entry.write_text("", encoding="utf-8")
     for name in ("_print_start_attestation_warning", "_print_scheduled_task_drift"):
         monkeypatch.setattr(gwin, name, lambda *a, **k: None)
-    monkeypatch.setattr(gwin, "get_task_name", lambda: "Hermes Gateway")
+    monkeypatch.setattr(gwin, "get_task_name", lambda: "Turing Gateway")
     monkeypatch.setattr(gwin, "is_task_registered", lambda: installed == "task")
     monkeypatch.setattr(gwin, "is_startup_entry_installed", lambda: installed == "startup")
     monkeypatch.setattr(gwin, "get_startup_entry_path", lambda: entry)

@@ -90,7 +90,7 @@ def _self_cloned_next_step(path: Path) -> str:
     from pm.filesystem import is_junction
 
     if path.is_symlink() or is_junction(path):
-        # `adopt` refuses a link on purpose: Hermes never updates or deletes files outside its plugins dir.
+        # `adopt` refuses a link on purpose: Turing never updates or deletes files outside its plugins dir.
         return f"linked to {os.path.realpath(path)}; pull updates in that checkout"
     return "self-cloned; run `hermes plugins adopt` first"
 
@@ -141,15 +141,15 @@ def check_local_provenance(prov: Provenance) -> CheckResult:
 
 
 def held_for_newer_hermes(result: CheckResult) -> Optional[str]:
-    """``needs Hermes <spec>; this is <version>`` when the update's ``min_hermes`` (a feed floor or the
-    catalog entry's ``requires_hermes``) rejects the running Hermes, else ``None``. The update path refuses
-    such an update, so listings name it as waiting on a Hermes update instead of offering it."""
+    """``needs Turing <spec>; this is <version>`` when the update's ``min_hermes`` (a feed floor or the
+    catalog entry's ``requires_hermes``) rejects the running Turing, else ``None``. The update path refuses
+    such an update, so listings name it as waiting on a Turing update instead of offering it."""
     if not result.min_hermes:
         return None
     from hermes_cli.plugins_manifest import requires_hermes_error, running_hermes_version
     if not requires_hermes_error({"requires_hermes": result.min_hermes}):
         return None
-    return f"needs Hermes {result.min_hermes}; this is {running_hermes_version()}"
+    return f"needs Turing {result.min_hermes}; this is {running_hermes_version()}"
 
 
 def check_provenanced(

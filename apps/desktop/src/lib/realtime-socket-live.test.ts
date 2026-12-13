@@ -10,8 +10,8 @@ import { clearLiveGrants } from './voice-live-grant'
 
 // What the realtime-socket adapter (Grok Voice, ElevenLabs) puts on the wire: the
 // server-built session.update verbatim (that is where the delegation policy and
-// tools travel), the greeting, completed tool calls turned into Hermes
-// delegations, and Hermes' reply spoken one sentence per response.
+// tools travel), the greeting, completed tool calls turned into Turing
+// delegations, and Turing's reply spoken one sentence per response.
 
 class FakeSocket {
   static instances: FakeSocket[] = []
@@ -370,7 +370,7 @@ describe('RealtimeSocketLiveSession (Grok Voice)', () => {
     session.close()
   })
 
-  it("a 'Respond now' nudge waiting behind the voice still runs when Hermes' answer arrives", async () => {
+  it("a 'Respond now' nudge waiting behind the voice still runs when Turing's answer arrives", async () => {
     installApi('')
     const { session, socket } = await connect()
     const creates = () => socket.sent.filter(event => event.type === 'response.create').length
@@ -576,7 +576,7 @@ describe('RealtimeSocketLiveSession (Grok Voice)', () => {
     // A silent hand-off: its completed call asks for a restating turn as soon as the response ends.
     finishCall(socket, { args: { request: 'what time is it in Tokyo' }, callId: 'c1', name: 'ask_hermes' })
     expect(responses()).toEqual([{ type: 'response.create' }])
-    // Hermes answers before the server acknowledged that request.
+    // Turing answers before the server acknowledged that request.
     session.speak('c1', 'It is nine in the morning in Tokyo.')
     expect(responses()).toHaveLength(1)
     socket.receive({ response: { id: 'resp_ack' }, type: 'response.created' })
@@ -623,7 +623,7 @@ describe('RealtimeSocketLiveSession (Grok Voice)', () => {
     }
   })
 
-  it("marks what the voice reads for Hermes as relayed, never its own words", async () => {
+  it("marks what the voice reads for Turing as relayed, never its own words", async () => {
     installApi('')
     const h = { ...handlers(), onTranscript: vi.fn<NonNullable<VoiceLiveHandlers['onTranscript']>>() }
     const { session, socket } = await connect(h)
@@ -637,7 +637,7 @@ describe('RealtimeSocketLiveSession (Grok Voice)', () => {
     socket.receive({ delta: "I'll check the forecast.", item_id: 'item_ack', response_id: 'resp_ack', type: 'response.output_audio_transcript.delta' })
     socket.receive({ response: { id: 'resp_ack', status: 'completed' }, type: 'response.done' })
 
-    // Hermes' answer, read out as a forced message.
+    // Turing's answer, read out as a forced message.
     session.speak('call_1', 'Saturday is the better day.')
     socket.receive({ response: { id: 'resp_say' }, type: 'response.created' })
     socket.receive({ delta: 'Saturday is the better day.', item_id: 'item_say', response_id: 'resp_say', type: 'response.output_audio_transcript.delta' })

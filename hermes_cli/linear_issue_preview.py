@@ -160,7 +160,7 @@ def validate_issue_ref(workspace: Any, identifier: Any) -> tuple[str, str]:
 
 
 def _scope_id() -> tuple[str, str]:
-    """The requesting profile: its bound secret scope's home and the effective Hermes home."""
+    """The requesting profile: its bound secret scope's home and the effective Turing home."""
     from agent.secret_scope import current_secret_scope_home
     from hermes_constants import get_hermes_home
 
@@ -195,7 +195,7 @@ def _connector_ready() -> bool:
 # ── upstream budget + rate limits ─────────────────────────────────────────────────────────────────
 
 _budget_lock = threading.Lock()
-# Per budget key (path, scope home, Hermes home): [tokens left, clock of the last refill].
+# Per budget key (path, scope home, Turing home): [tokens left, clock of the last refill].
 _buckets: dict[tuple[str, ...], list[float]] = {}
 # Per budget key: clock time until which nothing goes upstream.
 _cooldowns: dict[tuple[str, ...], float] = {}
@@ -621,7 +621,7 @@ def _error_for(exc: _UpstreamError) -> tuple[LinearPreviewError, Optional[float]
 # ── cache + coalescing ────────────────────────────────────────────────────────────────────────────
 
 _cache_lock = threading.Lock()
-# Keys: (scope home, Hermes home, workspace, identifier) — see ``_scope_id``.
+# Keys: (scope home, Turing home, workspace, identifier) — see ``_scope_id``.
 _CacheKey = tuple[str, str, str, str]
 _cache: OrderedDict[_CacheKey, tuple[float, Any]] = OrderedDict()
 _inflight: dict[_CacheKey, Future] = {}

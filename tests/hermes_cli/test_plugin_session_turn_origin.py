@@ -1,4 +1,4 @@
-"""Plugins read the Hermes producer of the running turn (``turn_origin()``), which ``turn_client()``
+"""Plugins read the Turing producer of the running turn (``turn_origin()``), which ``turn_client()``
 cannot say: a connection that announced nothing reads ``None`` there too. Only a process
 notification and a delegation result name one; every other turn reads ``None``."""
 import asyncio

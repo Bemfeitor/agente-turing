@@ -546,9 +546,9 @@ class CLITuiRuntimeMixin:
         from cli import _DIM, _RST, _cprint, _invoke_interrupted_session_end, _run_cleanup, set_approval_callback, set_secret_capture_callback, set_sudo_password_callback
         user_exit, self._should_exit = self._should_exit, True
         # First, before anything that can hang or be cut short by the exit watchdog: a pane back at its
-        # shell must not keep listing Hermes as an agent (OSC 7501 idle/done outlive the process).
+        # shell must not keep listing Turing as an agent (OSC 7501 idle/done outlive the process).
         self._clear_program_status()
-        # OSC 7577: clear only when the user ended Hermes (/quit, Ctrl+D set _should_exit before app.run()
+        # OSC 7577: clear only when the user ended Turing (/quit, Ctrl+D set _should_exit before app.run()
         # returned). Keep the record on a signal, terminal loss, the /update relaunch, and an exception that
         # unwinds app.run() before any exit was asked for.
         import cli as _cli_mod_resume

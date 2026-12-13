@@ -29,7 +29,7 @@ def _reset_multiplex_flag():
 
 
 def _two_homes(tmp_path: Path) -> tuple[Path, Path]:
-    """Default root plus ``profiles/worker``, each a real Hermes home."""
+    """Default root plus ``profiles/worker``, each a real Turing home."""
     default_home = tmp_path / "default"
     worker_home = default_home / "profiles" / "worker"
     worker_home.mkdir(parents=True)
@@ -137,7 +137,7 @@ class TestHostGatewaySpawnEnv:
         assert env.get("TELEGRAM_BOT_TOKEN") == _WORKER_TOKEN
 
     def test_restart_watcher_restores_checkout_pythonpath(self, tmp_path, monkeypatch):
-        """The watcher env builders strip Hermes-owned PYTHONPATH entries; the
+        """The watcher env builders strip Turing-owned PYTHONPATH entries; the
         restart watcher must get the running checkout's root back, or the
         respawned `hermes gateway restart` fails with "No module named
         'hermes_cli'" (#152714)."""

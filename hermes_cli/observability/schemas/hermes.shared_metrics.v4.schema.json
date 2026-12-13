@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:hermes-agent:schema:shared-metrics:v4",
-  "title": "Hermes Shared Metrics Package v4",
+  "title": "Turing Shared Metrics Package v4",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -3568,7 +3568,7 @@
               ]
             }
           },
-          "description": "One per tool result: whether Hermes spilled or truncated it (per-result cap or per-turn budget), by raw size."
+          "description": "One per tool result: whether Turing spilled or truncated it (per-result cap or per-turn budget), by raw size."
         },
         "value": {
           "type": "integer",
@@ -3793,7 +3793,7 @@
               ]
             }
           },
-          "description": "A prompt-cache break mid-conversation: a cause Hermes knows (compression is expected), or a cold provider read after a warm one on the same route. prefix_diverged_at (optional: rows recorded before it omit it): on a cold read (provider_reported_miss, cache_expired), the kind of the first prompt piece that differed from the previous answered request (tools, system, a message role, truncated when the request got shorter, none when Hermes resent the whole previous prompt, unknown with nothing to compare); not_measured on causes Hermes announced. Never content."
+          "description": "A prompt-cache break mid-conversation: a cause Turing knows (compression is expected), or a cold provider read after a warm one on the same route. prefix_diverged_at (optional: rows recorded before it omit it): on a cold read (provider_reported_miss, cache_expired), the kind of the first prompt piece that differed from the previous answered request (tools, system, a message role, truncated when the request got shorter, none when Turing resent the whole previous prompt, unknown with nothing to compare); not_measured on causes Turing announced. Never content."
         },
         "value": {
           "type": "integer",
@@ -5687,7 +5687,7 @@
               ]
             }
           },
-          "description": "A model called a tool Hermes ships that this session did not enable (background reviews and delegated children excluded)."
+          "description": "A model called a tool Turing ships that this session did not enable (background reviews and delegated children excluded)."
         },
         "value": {
           "type": "integer",
@@ -5882,7 +5882,7 @@
               ]
             }
           },
-          "description": "A user turned off something Hermes ships on (or removed a shipped skill), or turned it back on. name is a shipped toolset / bundled or catalog skill or plugin / DEFAULT_CONFIG key path (never a value), else custom. At most once per (kind, name, event) per day."
+          "description": "A user turned off something Turing ships on (or removed a shipped skill), or turned it back on. name is a shipped toolset / bundled or catalog skill or plugin / DEFAULT_CONFIG key path (never a value), else custom. At most once per (kind, name, event) per day."
         },
         "value": {
           "const": 1
@@ -5926,7 +5926,7 @@
               "pattern": "^[a-z0-9][a-z0-9._:/@+\\-]*$"
             }
           },
-          "description": "A shipped DEFAULT_CONFIG key path the profile's config.yaml sets to a non-default value (never the value), from the daily install snapshot. origin: former_default when the value is one Hermes itself once wrote there (an older build's dumped default, the install template), else custom. At most once per (origin, setting) per day."
+          "description": "A shipped DEFAULT_CONFIG key path the profile's config.yaml sets to a non-default value (never the value), from the daily install snapshot. origin: former_default when the value is one Turing itself once wrote there (an older build's dumped default, the install template), else custom. At most once per (origin, setting) per day."
         },
         "value": {
           "const": 1

@@ -36,7 +36,7 @@ _ABI_VERSIONS = re.compile(r"using\s+NODE_MODULE_VERSION (\d+)\..*?requires\s+NO
 
 
 class NodeAbiMismatchError(RuntimeError):
-    """A stdio server's native addon does not load under Hermes's Node."""
+    """A stdio server's native addon does not load under Turing's Node."""
 
 
 def _managed_node_binary(name: str) -> tuple[Optional[Path], str]:
@@ -74,7 +74,7 @@ def _node_abi_remedy(root: Optional[Path], package: str, node: Path, npm: Path) 
     if root.parent.name != "_npx":
         return rebuild
     delete = f"Remove-Item -Recurse -Force {quote(root)}" if windows else f"rm -rf {quote(root)}"
-    return f"{delete} (Hermes reinstalls it on the next start), or {rebuild}"
+    return f"{delete} (Turing reinstalls it on the next start), or {rebuild}"
 
 
 def node_abi_error(server_name: str, stderr_text: str) -> Optional[NodeAbiMismatchError]:
@@ -86,7 +86,7 @@ def node_abi_error(server_name: str, stderr_text: str) -> Optional[NodeAbiMismat
     versions = _ABI_VERSIONS.search(stderr_text)
     node, node_version = _managed_node_binary("node")
     npm, _ = _managed_node_binary("npm")
-    ours = f"Hermes's Node {node_version}".strip() if node_version else "Hermes's Node"
+    ours = f"Turing's Node {node_version}".strip() if node_version else "Turing's Node"
     built = (
         f"NODE_MODULE_VERSION {versions.group(1)}; {ours} needs {versions.group(2)}"
         if versions
@@ -94,11 +94,11 @@ def node_abi_error(server_name: str, stderr_text: str) -> Optional[NodeAbiMismat
     )
     head = (
         f"native addon built for a different Node.js ({built}): {module or 'see logs/mcp-stderr.log'}. "
-        "Hermes runs MCP servers on its own Node; rebuild the server under it"
+        "Turing runs MCP servers on its own Node; rebuild the server under it"
     )
     if node is None or npm is None:
         return NodeAbiMismatchError(
-            f"{head}: install Hermes's Node with `hermes pm install npm`, then run `hermes mcp test {server_name}`"
+            f"{head}: install Turing's Node with `hermes pm install npm`, then run `hermes mcp test {server_name}`"
         )
     root, package = _addon_package_of(module) if module else (None, "")
     return NodeAbiMismatchError(f"{head}: {_node_abi_remedy(root, package, node, npm)}")
@@ -147,7 +147,7 @@ class NonMcpEndpointError(ConnectionError):
 
 
 class McpCredentialsRejectedError(ConnectionError):
-    """An HTTP MCP server answered 401/403 to a connect carrying the credentials Hermes sends as
+    """An HTTP MCP server answered 401/403 to a connect carrying the credentials Turing sends as
     configured headers (no ``auth: oauth``). Every attempt with the same headers gets the same
     answer, so the server parks until they change."""
 
@@ -625,7 +625,7 @@ _AUTH_ERROR_TYPES: Optional[tuple] = None
 def _get_auth_error_types() -> tuple:
     """Cached ``(auth_types, http_status_types)``: SDK ``OAuthFlowError``/``OAuthTokenError`` (+ legacy
     ``UnauthorizedError``), our ``OAuthNonInteractiveError``, and ``HTTPStatusError`` from both httpx
-    flavours — a 401 may come from the SDK's own stack (``httpx2`` on mcp >= 2.0) or Hermes' pinned
+    flavours — a 401 may come from the SDK's own stack (``httpx2`` on mcp >= 2.0) or Turing's pinned
     ``httpx``; the classes are unrelated and still need the 401 check in :func:`_is_auth_error`."""
     from tools.mcp import connection as _conn  # health: allow PLC0415 -- avoid connection<->errors cycle
     global _AUTH_ERROR_TYPES
@@ -801,7 +801,7 @@ def liveness_for(server_name: str) -> Liveness:
 def _action(state: LivenessState, app_name: str, gpu_label: str) -> tuple[str, Retry]:
     actions: dict[LivenessState, tuple[str, Retry]] = {
         "app_not_running": (f"Start {app_name}, then try again.", "after_user_action"),
-        "hermes_not_connected": (f"Reconnect {app_name} in Hermes, then try again.", "after_user_action"),
+        "hermes_not_connected": (f"Reconnect {app_name} in Turing, then try again.", "after_user_action"),
         "endpoint_unavailable": (f"Open {app_name} and enable its local connection, then try again.", "after_user_action"),
         "no_interactive_session": (f"Open an interactive desktop session and start {app_name}, then try again.", "never_here"),
         "version_too_old": (f"Update {app_name}, then try again.", "after_user_action"),

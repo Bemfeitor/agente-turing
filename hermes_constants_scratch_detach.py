@@ -26,7 +26,7 @@ _CHILD = ("import sys; sys.path[:] = sys.argv[3:]; "
 
 # Fork in a fresh interpreter; the launcher reaps only the intermediate, not the long prune.
 _TRAMPOLINE = "import os, sys\nif os.fork():\n    os._exit(0)\nos.execv(sys.argv[1], sys.argv[1:])"
-# The intermediate is gone in about 20 ms. This bounds what a start of Hermes can lose to it.
+# The intermediate is gone in about 20 ms. This bounds what a start of Turing can lose to it.
 _INTERMEDIATE_WAIT_SECONDS = 2.0
 
 

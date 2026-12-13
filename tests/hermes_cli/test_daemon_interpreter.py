@@ -18,7 +18,7 @@ def _recording_interpreter(path, witness):
 
 
 def _commit_an_environment(root):
-    """A dependency environment committed for this install under the Hermes root *root*, as PM
+    """A dependency environment committed for this install under the Turing root *root*, as PM
     records one after a sync."""
     from pathlib import Path
 
@@ -64,7 +64,7 @@ def test_unmanaged_daemon_boots_on_the_committed_python(tmp_path, monkeypatch):
 @pytest.mark.spawns_gateway_lookalike  # stub interpreters record their path then exit; reaped below
 def test_an_install_with_nothing_committed_keeps_the_clients_interpreter(tmp_path, monkeypatch):
     """A checkout that runs on its own environment, on a computer whose tool store records a Python
-    (an installed Hermes beside it, or ``HERMES_RUNTIME_DIR``): nothing is committed for this install,
+    (an installed Turing beside it, or ``HERMES_RUNTIME_DIR``): nothing is committed for this install,
     so the bare store Python would exit with nothing to import. The client's interpreter carries the
     packages."""
     from hermes_cli import gateway_runtime_start as start
@@ -124,7 +124,7 @@ def test_the_daemons_home_decides_not_the_clients(tmp_path, monkeypatch):
 @pytest.mark.platforms("linux")
 @pytest.mark.spawns_gateway_lookalike  # stub interpreters record their path then exit; reaped below
 def test_named_install_state_keeps_the_launchers_prepared_python(tmp_path, monkeypatch):
-    """A launcher that named an install state runs Hermes on an interpreter it prepared; under that
+    """A launcher that named an install state runs Turing on an interpreter it prepared; under that
     state bootstrap selects no recorded environment, so the bare store Python could not start."""
     from hermes_cli import gateway_runtime_start as start
     store = tmp_path / "store"

@@ -358,7 +358,7 @@ def _launchd_degrade_or_raise(exc: subprocess.CalledProcessError, what: str) -> 
 
 
 def service_path_prefix_entries() -> list[str]:
-    """The Hermes-owned PATH entries a generated definition puts BEFORE the invoking shell's PATH.
+    """The Turing-owned PATH entries a generated definition puts BEFORE the invoking shell's PATH.
 
     Both sources are deterministic — the venv/node bin dirs that exist on disk, and the pm-managed Node
     the target home's ``facts.json`` records — so the staleness check may compare them; only the shell
@@ -483,13 +483,13 @@ def generate_launchd_plist() -> str:
 """
 
 
-# The generated PATH is ``<Hermes-owned prefix> + $PATH``; only the tail is environment-derived.
+# The generated PATH is ``<Turing-owned prefix> + $PATH``; only the tail is environment-derived.
 _PLIST_PATH_PATTERN = r"(<key>PATH</key>\s*<string>)(.*?)(</string>)"
 _PLIST_PATH_TAIL = "__HERMES_SHELL_PATH__"
 
 
 def normalize_plist_path_for_comparison(text: str) -> str:
-    """Mask only the shell-derived PATH tail so the Hermes-owned prefix stays comparable.
+    """Mask only the shell-derived PATH tail so the Turing-owned prefix stays comparable.
 
     Blanking the whole payload (the previous rule) also hid the pm-managed Node dir, so a Node update
     left the installed plist "current" forever (#144735).
@@ -639,7 +639,7 @@ def refresh_unloaded_launchd_plist() -> bool:
         return False
     if not _rewrite_stale_launchd_plist():
         return False
-    print(f"  ↻ Updated {_gw().get_launchd_plist_path().name} to match the current Hermes install")
+    print(f"  ↻ Updated {_gw().get_launchd_plist_path().name} to match the current Turing install")
     return True
 
 
@@ -687,7 +687,7 @@ def refresh_launchd_plist_if_needed() -> bool:
             target, int(_reload_budget), _launchd_reload_log_path(),
         )
         return False
-    print("↻ Updated gateway launchd service definition to match the current Hermes install")
+    print("↻ Updated gateway launchd service definition to match the current Turing install")
     return True
 
 
@@ -710,7 +710,7 @@ def launchd_install(force: bool = False, *, start_now: bool = True, force_unit_p
     force_old_pid = _gw()._launchctl_supervised_pid(label) if force and load else None
     if enable_on_startup:
         # Only the explicit login-start opt-in (`install --start-on-login`) clears a `launchctl
-        # disable`; a plain reinstall or repair keeps a label disabled outside Hermes disabled.
+        # disable`; a plain reinstall or repair keeps a label disabled outside Turing disabled.
         # Runs after the ownership guard above; same domain as the `print-disabled` probe.
         enable = f"gui/{os.getuid()}/{label}"  # windows-footgun: ok — launchd only, never reached on Windows
         try:
@@ -1044,7 +1044,7 @@ def launchd_status(deep: bool = False):
     # `launchctl list` exits 0 for any registered definition (even `state = not running`); only a PID proves a process.
     launchd_pid = _gw()._parse_launchd_pid_from_list_output(list_output) if service_listed else None
 
-    # Hermes PID may be a detached fallback process; when launchd IS supervising both PIDs match — don't double-count.
+    # Turing PID may be a detached fallback process; when launchd IS supervising both PIDs match — don't double-count.
     from gateway.status import get_running_pid
     fallback_pid = get_running_pid(cleanup_stale=False)
     if launchd_pid is not None and fallback_pid == launchd_pid:
@@ -1055,9 +1055,9 @@ def launchd_status(deep: bool = False):
 
     print(f"Launchd plist: {plist_path}")
     if _gw().launchd_plist_is_current():
-        print("✓ Service definition matches the current Hermes install")
+        print("✓ Service definition matches the current Turing install")
     else:
-        print("⚠ Service definition is stale relative to the current Hermes install")
+        print("⚠ Service definition is stale relative to the current Turing install")
         print("  Run: hermes gateway start")
 
     if not service_listed:

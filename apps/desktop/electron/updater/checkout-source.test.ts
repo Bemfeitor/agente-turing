@@ -118,11 +118,11 @@ function channelRecord(channel: 'stable' | 'canary', sequence: number): FixtureR
     nextSequence: sequence + 1,
     identity: {
       token: 'b'.repeat(16),
-      displayName: channel === 'stable' ? 'Hermes Stable' : 'Hermes Canary',
-      appNamePascal: 'Hermes',
-      artifactNamePascal: 'Hermes',
+      displayName: channel === 'stable' ? 'Turing Stable' : 'Turing Canary',
+      appNamePascal: 'Turing',
+      artifactNamePascal: 'Turing',
       appId: 'chat.nous.hermes',
-      msixAppIdWithOrg: 'NousResearch.Hermes',
+      msixAppIdWithOrg: 'NousResearch.Turing',
       cliName: 'hermes',
       windowsExecutableName: 'hermes'
     },
@@ -144,11 +144,11 @@ function buildManifest(
 ): FixtureManifest {
   const identity: FixtureIdentity = {
     token: 'b'.repeat(16),
-    displayName: channel === 'stable' ? 'Hermes Stable' : 'Hermes Canary',
-    appNamePascal: 'Hermes',
-    artifactNamePascal: 'Hermes',
+    displayName: channel === 'stable' ? 'Turing Stable' : 'Turing Canary',
+    appNamePascal: 'Turing',
+    artifactNamePascal: 'Turing',
     appId: 'chat.nous.hermes',
-    msixAppIdWithOrg: 'NousResearch.Hermes',
+    msixAppIdWithOrg: 'NousResearch.Turing',
     cliName: 'hermes',
     windowsExecutableName: 'hermes'
   }

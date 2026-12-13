@@ -87,7 +87,7 @@ def test_hermes_serve_mounts_none_of_the_browser_handoff_routes(dashboard, monke
     web_server.start_server(host="127.0.0.1", port=0, open_browser=False, headless=True)
 
     client = TestClient(web_server.app, base_url=ORIGIN)
-    token = {"X-Hermes-Session-Token": web_server._SESSION_TOKEN}
+    token = {"X-Turing-Session-Token": web_server._SESSION_TOKEN}
     assert client.get("/webapp/launch").status_code == 404
     assert client.get("/webapp/window").status_code == 404
     assert client.post("/api/webapp/window-ticket", headers=token).status_code == 404
@@ -100,7 +100,7 @@ def _ticket(link: str) -> str:
 
 
 def _spend(client: TestClient, ticket: str):
-    return client.post("/webapp/window-session", headers={"Origin": ORIGIN, "X-Hermes-Window-Ticket": ticket})
+    return client.post("/webapp/window-session", headers={"Origin": ORIGIN, "X-Turing-Window-Ticket": ticket})
 
 
 class _Terminal(io.StringIO):
@@ -203,7 +203,7 @@ def test_the_printed_launch_link_signs_one_tab_in_once(dashboard, monkeypatch):
     spent = _spend(client, _ticket(link))
     assert spent.status_code == 200, spent.text
     token = spent.json()["token"]
-    assert client.get("/api/config", headers={"X-Hermes-Session-Token": token}).status_code == 200
+    assert client.get("/api/config", headers={"X-Turing-Session-Token": token}).status_code == 200
     assert _spend(client, _ticket(link)).status_code == 403  # one use
 
 
@@ -260,7 +260,7 @@ def test_a_provisioned_token_of_any_form_survives_the_launch_handoff(dashboard, 
     assert spent.status_code == 200, spent.text
     token = spent.json()["token"]
     assert token == "provisioned.token+of/another~length"
-    assert client.get("/api/config", headers={"X-Hermes-Session-Token": token}).status_code == 200
+    assert client.get("/api/config", headers={"X-Turing-Session-Token": token}).status_code == 200
 
     page = client.get("/webapp/launch").text
     ran = subprocess.run([node, "-e", _RUN_LAUNCH_SCRIPT, page, spent.text], capture_output=True, text=True,

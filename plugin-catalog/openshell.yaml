@@ -2,7 +2,7 @@ name: openshell
 repo: https://github.com/NousResearch/hermes-nvidia
 sha: 6048b28ec3a824eccb4a9110ce2fd109a31d45e4
 subdir: openshell
-description: "Run a Hermes profile in an NVIDIA OpenShell sandbox. You get OS-enforced control over the files and
+description: "Run a Turing profile in an NVIDIA OpenShell sandbox. You get OS-enforced control over the files and
   websites the agent can reach, and your API keys and sign-ins stay masked: the sandbox only holds placeholders.
   Turn it on per profile from the Desktop or with `hermes -p <profile> sandbox on`."
 title: NVIDIA OpenShell Sandbox

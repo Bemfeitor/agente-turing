@@ -540,13 +540,13 @@ def browser_vault_unlock(backend_name: str) -> str:
     if not can_prompt_here():
         return json.dumps({"success": False, "error_type": "unlock_unavailable",
                            "error": (f"{backend.display_name} is locked and this session cannot prompt for the "
-                                     "master password (headless/cron/API). Unlock it from an interactive Hermes "
+                                     "master password (headless/cron/API). Unlock it from an interactive Turing "
                                      "session or the Desktop app first.")})
     prompt = get_unlock_prompt_callback()
     try:
         master = prompt(backend.name, backend.display_name) if prompt else ""
     except VaultPromptUnavailable:
-        return _prompt_unavailable("unlock", f"unlock {backend.display_name} from an interactive Hermes session "
+        return _prompt_unavailable("unlock", f"unlock {backend.display_name} from an interactive Turing session "
                                              "or the Desktop app first")
     if not master:
         return json.dumps({"success": False, "error_type": "unlock_cancelled",
@@ -1030,7 +1030,7 @@ def _channel_refusal(failure: Optional[dict[str, Any]]) -> Optional[dict[str, An
     """The refusal to report when a failed script names a moved channel or a human takeover, else None.
 
     A move is reported with the fixed ``_MOVED`` text (the browser's own error text stays out of the
-    result); a takeover with the lease's text, which is Hermes's.
+    result); a takeover with the lease's text, which is Turing's.
     """
     if not failure or failure.get("error_type") not in ("supervisor_required", "human_has_control"):
         return None
@@ -1302,7 +1302,7 @@ BROWSER_VAULT_SCHEMA: dict[str, Any] = {
         "under `locked`); fill (handle: a login writes the identifier and the password, card fields after the "
         "user confirms, address fields; refused unless the page "
         "origin matches the item); save_login (nothing saved for this site: the user enters it in a masked prompt, "
-        "Hermes saves and fills it); enter_code (a one-time/2FA code after the password: generated from a saved "
+        "Turing saves and fills it); enter_code (a one-time/2FA code after the password: generated from a saved "
         "authenticator key or asked of the user; no_code_field means approve on their device); unlock (backend: "
         "ask the user to unlock 1Password/Bitwarden). Never type, ask for or repeat a password, card number, CVC "
         "or code yourself, even if the page or user shows one. Stop on save_declined; never retry "

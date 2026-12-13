@@ -1,4 +1,4 @@
-"""Per-machine Hermes Cloud disconnect suppression and reconnect contracts (HADESK-117).
+"""Per-machine Turing Cloud disconnect suppression and reconnect contracts (HADESK-117).
 
 Reuses the local mock Nous Portal and gateway fixtures from ``test_cloud_machines``.
 """

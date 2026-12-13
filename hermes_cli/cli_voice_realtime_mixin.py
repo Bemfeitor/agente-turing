@@ -1,6 +1,6 @@
 """Grok Voice in the interactive CLI: ``/voice on`` with ``voice.voice_chat_mode: grok-live``.
 
-The xAI realtime voice holds the conversation and hands real work to Hermes through the shared
+The xAI realtime voice holds the conversation and hands real work to Turing through the shared
 hand-off tools (``speech.voice.live_delegation``); the session is the Python client of the same
 Grok Voice engine the Desktop uses (``speech.voice.grok_live_client``). ``HermesCLI`` inherits
 ``CLIVoiceRealtimeMixin``; methods resolve unchanged via the MRO.
@@ -279,7 +279,7 @@ class CLIVoiceRealtimeMixin:
 
         Half-duplex by default: the mic is muted while the voice speaks (plus a short tail) so open
         speakers cannot feed the voice its own words; ``voice.grok_live.full_duplex: true`` keeps it
-        hot (headphones). Hermes working in the background never mutes the mic. No capture during
+        hot (headphones). Turing working in the background never mutes the mic. No capture during
         modal prompts.
         """
         if not (self._voice_mode and self._voice_continuous):
@@ -408,7 +408,7 @@ class CLIVoiceRealtimeMixin:
                 ).start()
 
     def _voice_realtime_handle_ctrl_c(self, app) -> bool:
-        """Ctrl+C during a live realtime voice chat ends the chat, not Hermes.
+        """Ctrl+C during a live realtime voice chat ends the chat, not Turing.
 
         The classic recording branch can't catch this — realtime has no
         AudioRecorder, so ``_voice_recorder`` is None and the press would
@@ -493,7 +493,7 @@ class CLIVoiceRealtimeMixin:
                       else "cli.voice.realtime.state_idle")
         return t("cli.voice.realtime.status_line", state=state, brain=t("cli.voice.realtime.brain_supervisor"))
 
-    # -- hand-offs: the voice chats, Hermes works in the background --
+    # -- hand-offs: the voice chats, Turing works in the background --
 
     def _voice_realtime_on_function_call(self, name: str, call_id: str, args_json: str) -> None:
         """A hand-off tool call → the delegation controller."""

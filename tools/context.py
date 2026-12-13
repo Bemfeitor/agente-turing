@@ -1,4 +1,4 @@
-"""What a running tool call can ask Hermes, read from the thread or context it runs on.
+"""What a running tool call can ask Turing, read from the thread or context it runs on.
 
 **Interruption.** Interrupt signaling is per thread, so interrupting one agent session does not
 kill tools in other sessions (the gateway runs many agents in one process). The agent passes its execution thread id to set_interrupt(); tools call

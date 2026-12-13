@@ -30,7 +30,7 @@ PLUGIN = "sandbox-plugin"
 
 @pytest.fixture
 def root(tmp_path, monkeypatch):
-    """A Hermes root (the default profile) with the named profiles ``ops`` and ``dev``; none marked."""
+    """A Turing root (the default profile) with the named profiles ``ops`` and ``dev``; none marked."""
     home = tmp_path / ".hermes"
     home.mkdir()
     (home / "config.yaml").write_text("{}\n", encoding="utf-8")

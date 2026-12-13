@@ -5,15 +5,15 @@ import { LiveUtteranceHold } from '@/lib/voice-live-utterance-hold'
 import { openTalkOverTap, TalkOverHold, type TalkOverTap } from '@/lib/voice-talk-over'
 
 /**
- * GPT-Live voice chat: the full-duplex voice frontend that DELEGATES to Hermes.
+ * GPT-Live voice chat: the full-duplex voice frontend that DELEGATES to Turing.
  *
  * `voice.voice_chat_mode: gpt-live` swaps the chained mic → STT → turn → TTS
  * loop for one OpenAI voice model (`gpt-live-1`) that listens and speaks at
  * the same time over WebRTC and has no tools of its own. Whenever the user
  * asks for real work it emits `session.delegation.created`; the desktop turns
- * that into an ordinary Hermes turn on the open session and streams the reply
+ * that into an ordinary Turing turn on the open session and streams the reply
  * back with `session.commentary.append`, which the voice says aloud.
- * Hermes keeps every capability — model choice, tools, memory, approvals.
+ * Turing keeps every capability — model choice, tools, memory, approvals.
  *
  * This module owns the transport only: session creation via the gateway
  * (the OpenAI key never reaches the renderer), the RTCPeerConnection, the
@@ -152,7 +152,7 @@ export interface LiveTranscriptFragment {
   /** The vendor's conversation item the words belong to (one spoken reply, one transcribed user
    *  turn), when it names one. GPT-Live's transcript has no item ids. */
   item?: string
-  /** The voice is reading out text Hermes handed it (`speak`, `wrapUp`): Hermes' answer, a card's
+  /** The voice is reading out text Turing handed it (`speak`, `wrapUp`): Turing's answer, a card's
    *  question, already shown in the chat. Absent on the voice's own words. */
   relayed?: true
 }
@@ -191,7 +191,7 @@ export interface VoiceLiveTransport {
 }
 
 export interface VoiceLiveHandlers {
-  /** Live voice model asked the backend (Hermes) for help. `context` is the recent
+  /** Live voice model asked the backend (Turing) for help. `context` is the recent
    *  transcript window, newest last — GPT-Live delegations carry no text, while
    *  Gemini Live passes the explicit request/action via `options`. */
   onDelegation: (delegationId: string, context: LiveTranscriptFragment[], options?: VoiceLiveDelegationOptions) => void
@@ -348,7 +348,7 @@ export function wrapUpLine(remainingItems: number): string {
 /** What a model-voiced engine is told to close a long answer whose start it already said. */
 export function wrapUpInstruction(fullAnswer: string, remainingItems: number): string {
   return (
-    "You have just said the start of Hermes' answer; the whole answer is shown in the chat. In at most " +
+    "You have just said the start of Turing's answer; the whole answer is shown in the chat. In at most " +
     'two short sentences, without repeating what was said, tell the user what else it covers' +
     (remainingItems > 0 ? ` (${remainingItems} more items)` : '') +
     ' and that the full answer is in the chat. Keep every number exact. Do not call a tool. ' +
@@ -518,7 +518,7 @@ export class VoiceLiveSession implements VoiceLiveTransport {
     this.appendCommentary(delegationId, content)
   })
   sessionId: null | string = null
-  /** The delegation currently being answered by Hermes; late results for an
+  /** The delegation currently being answered by Turing; late results for an
    *  older id are dropped by the conversation hook. */
   activeDelegationId: null | string = null
 
@@ -819,7 +819,7 @@ export class VoiceLiveSession implements VoiceLiveTransport {
     }
   }
 
-  /** Quiet task state for the live model ("Hermes is running the tests…"). Held, not sent: live,
+  /** Quiet task state for the live model ("Turing is running the tests…"). Held, not sent: live,
    *  GPT-Live answers every thinking append it gets while idle with an unprompted line, although
    *  the vendor documents it as "not spoken on append" and offers no flag to suppress a reply. The
    *  newest note goes out when the user starts talking, the one moment it may be asked for. */

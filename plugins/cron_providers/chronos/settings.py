@@ -1,4 +1,4 @@
-"""Where the ``cron.chronos.*`` keys live: the ROOT Hermes home's config, for every profile.
+"""Where the ``cron.chronos.*`` keys live: the ROOT Turing home's config, for every profile.
 
 The keys describe the machine, not a profile: this host's public dashboard URL (``callback_url``),
 its NAS instance (``expected_audience``), the portal and its JWKS. NAS seeds them into the root

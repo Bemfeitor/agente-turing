@@ -57,7 +57,7 @@ def _point_home(monkeypatch, home):
 
 @pytest.fixture
 def layout(tmp_path, monkeypatch):
-    """A fake user home holding the Hermes root, with the active profile under it."""
+    """A fake user home holding the Turing root, with the active profile under it."""
     home = tmp_path / "home"
     root = home / ".hermes"
     profile = root / "profiles" / "work"
@@ -161,7 +161,7 @@ def test_the_launch_root_is_refused_while_serving_a_routed_profile(docker_run_ar
 
 
 def test_a_sibling_of_a_pinned_launch_profile_is_refused(docker_run_argv, tmp_path, monkeypatch):
-    """An embedding host (Hermes WebUI) pins its launch profile and mirrors the served one into
+    """An embedding host (Turing WebUI) pins its launch profile and mirrors the served one into
     HERMES_HOME: the pinned profile's root, with its sibling profiles, stays protected."""
     home, launch_root, routed_root = tmp_path / "home", tmp_path / "opt" / "hermes", tmp_path / "srv" / "hermes"
     launch, sibling = launch_root / "profiles" / "main", launch_root / "profiles" / "other"

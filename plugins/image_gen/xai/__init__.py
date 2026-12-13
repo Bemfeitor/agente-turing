@@ -78,7 +78,7 @@ def _fetch_live_models(creds: Optional[dict[str, Any]] = None) -> dict[str, dict
         raise RuntimeError("no xAI credentials")
     response = requests.get(
         f"{_base_url(creds)}/image-generation-models",
-        headers={"Authorization": f"Bearer {api_key}", "User-Agent": hermes_user_agent("Hermes-Agent")},
+        headers={"Authorization": f"Bearer {api_key}", "User-Agent": hermes_user_agent("Turing-Agent")},
         timeout=_LIVE_TIMEOUT)
     response.raise_for_status()
     payload = response.json()
@@ -271,7 +271,7 @@ class XAIImageGenProvider(StaticImageGenProvider):
 
         headers = {
             "Authorization": f"Bearer {api_key}", "Content-Type": "application/json",
-            "User-Agent": hermes_user_agent("Hermes-Agent"),
+            "User-Agent": hermes_user_agent("Turing-Agent"),
         }
         base_url = _base_url(creds)
         storage_options = build_xai_storage_options(

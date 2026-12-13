@@ -154,7 +154,7 @@ class UploadScan:
 
 def validate_outbound_upload_path(path: str | os.PathLike[str]) -> Path:
     """Resolved form of a local path the caller wants to send, else ``OutboundFileError``. Refuses NT-namespace
-    spellings, credential names and VCS metadata (as given and as resolved), credential stores and Hermes
+    spellings, credential names and VCS metadata (as given and as resolved), credential stores and Turing
     read-denied paths. The caller's own root policy is not applied here."""
     raw = os.fspath(path)
     if not raw or "\0" in raw or is_nt_namespace_path(raw):

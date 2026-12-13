@@ -59,7 +59,7 @@ def test_sandbox_artifact_is_fetched_but_credentials_and_symlinks_to_them_are_no
 
 @pytest.mark.parametrize("remote_home", ["/home/agent", None])
 def test_named_profile_credential_files_in_the_sandbox_are_not_fetched(remote_env, monkeypatch, remote_home):
-    """A sandbox that is itself a Hermes install keeps named profiles under ``~/.hermes/profiles/``;
+    """A sandbox that is itself a Turing install keeps named profiles under ``~/.hermes/profiles/``;
     their credential stores (and links into them) are refused like the root home's, and their other
     files still deliver. Both with a known sandbox home and with the any-component fallback."""
     monkeypatch.setattr(remote_env, "_remote_home", remote_home, raising=False)

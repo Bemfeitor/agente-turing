@@ -14,7 +14,7 @@ from hermes_cli.gateway_command_errors import SystemctlUnavailableError
 from hermes_cli.gateway_migrate_backends_host import SystemHost
 
 _LEGACY_UNIT = (
-    "[Unit]\nDescription=Hermes Gateway\n[Service]\n"
+    "[Unit]\nDescription=Turing Gateway\n[Service]\n"
     "ExecStart=/usr/bin/python -m hermes_cli.main gateway run --replace\n"
 )
 

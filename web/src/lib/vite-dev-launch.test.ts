@@ -47,7 +47,7 @@ const printedTicket = (printed: string[]) =>
   printed.join("\n").match(/\/__hermes\/dev-launch#ticket=([\w-]+)/)?.[1];
 
 const redeem = (origin: string, ticket: string) =>
-  fetch(`${origin}/__hermes/dev-session`, { method: "POST", headers: { Origin: origin, "X-Hermes-Dev-Ticket": ticket } });
+  fetch(`${origin}/__hermes/dev-session`, { method: "POST", headers: { Origin: origin, "X-Turing-Dev-Ticket": ticket } });
 
 beforeAll(async () => {
   backend = createHttpServer((_req, res) => res.end("<head></head><body>backend</body>"));
@@ -79,8 +79,8 @@ it("signs a tab in once through the link printed to the terminal, and no page ca
     const post = (headers: Record<string, string>) =>
       fetch(`${origin}/__hermes/dev-session`, { method: "POST", headers });
     expect((await post({ Origin: origin })).status).toBe(403); // no ticket
-    expect((await post({ Origin: "http://evil.example", "X-Hermes-Dev-Ticket": ticket })).status).toBe(403);
-    expect((await fetch(`${origin}/__hermes/dev-session`, { headers: { "X-Hermes-Dev-Ticket": ticket } })).status)
+    expect((await post({ Origin: "http://evil.example", "X-Turing-Dev-Ticket": ticket })).status).toBe(403);
+    expect((await fetch(`${origin}/__hermes/dev-session`, { headers: { "X-Turing-Dev-Ticket": ticket } })).status)
       .toBe(403); // not a POST
 
     // The launch page's own script, as the browser runs it.
@@ -104,7 +104,7 @@ it("signs a tab in once through the link printed to the terminal, and no page ca
     expect(navigated).toBe("/");
     expect(saved).toEqual({ [`hermes.webapp.session.v1:${JSON.stringify([origin, ""])}`]: MARKER });
 
-    expect((await post({ Origin: origin, "X-Hermes-Dev-Ticket": ticket })).status).toBe(403); // one use
+    expect((await post({ Origin: origin, "X-Turing-Dev-Ticket": ticket })).status).toBe(403); // one use
   } finally {
     await vite.close();
   }

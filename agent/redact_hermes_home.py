@@ -4,7 +4,7 @@ import os
 
 
 def _is_under_hermes_home(path: str) -> bool:
-    """True when an absolute ``config.yaml`` path sits under the active Hermes home or root.
+    """True when an absolute ``config.yaml`` path sits under the active Turing home or root.
 
     The default home's basename is an installation detail — ``.hermes`` on POSIX, ``hermes``
     under ``AppData/Local`` on Windows — and a resolved path never spells ``$HERMES_HOME``,

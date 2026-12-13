@@ -2,14 +2,14 @@
 sidebar_position: 12
 sidebar_label: "内置插件"
 title: "内置插件"
-description: "随 Hermes Agent 附带并通过生命周期 hook 自动运行的插件——disk-cleanup 等"
+description: "随 Turing Agent 附带并通过生命周期 hook 自动运行的插件——disk-cleanup 等"
 ---
 
 # 内置插件
 
-Hermes 随仓库附带了一小组插件。它们位于 `<repo>/plugins/<name>/`，与用户安装在 `~/.hermes/plugins/` 中的插件一同自动加载。它们使用与第三方插件相同的插件接口——hook、工具、斜杠命令——只是在仓库内维护。
+Turing 随仓库附带了一小组插件。它们位于 `<repo>/plugins/<name>/`，与用户安装在 `~/.hermes/plugins/` 中的插件一同自动加载。它们使用与第三方插件相同的插件接口——hook、工具、斜杠命令——只是在仓库内维护。
 
-请参阅 [插件](./plugins.md) 页面了解通用插件系统，以及 [构建 Hermes 插件](../../developer-guide/plugins/index.md) 了解如何编写自己的插件。
+请参阅 [插件](./plugins.md) 页面了解通用插件系统，以及 [构建 Turing 插件](../../developer-guide/plugins/index.md) 了解如何编写自己的插件。
 
 ## 发现机制
 
@@ -40,7 +40,7 @@ plugins:
     - disk-cleanup
 ```
 
-这与用户安装的插件使用的机制相同。内置插件永远不会自动启用——无论是全新安装，还是现有用户升级到更新版本的 Hermes，都需要你明确选择启用。
+这与用户安装的插件使用的机制相同。内置插件永远不会自动启用——无论是全新安装，还是现有用户升级到更新版本的 Turing，都需要你明确选择启用。
 
 要再次关闭内置插件：
 
@@ -59,7 +59,7 @@ hermes plugins disable disk-cleanup
 | `image_gen/openai` | 图像后端 | OpenAI `gpt-image-2` 图像生成后端（FAL 的替代方案） |
 | `image_gen/openai-codex` | 图像后端 | 通过 Codex OAuth 使用 OpenAI 图像生成 |
 | `image_gen/xai` | 图像后端 | xAI `grok-2-image` 后端 |
-| `hermes-achievements` | 仪表盘标签页 | Steam 风格的可收集徽章，根据你真实的 Hermes 会话历史生成 |
+| `hermes-achievements` | 仪表盘标签页 | Steam 风格的可收集徽章，根据你真实的 Turing 会话历史生成 |
 | `kanban/dashboard` | 仪表盘标签页 | 多智能体调度器的看板（Kanban）UI——任务、评论、扇出、切换看板。参见 [Kanban 多智能体](./kanban.md)。 |
 
 内存提供者（`plugins/memory/*`）和上下文引擎（`plugins/context_engine/*`）在 [内存提供者](./memory-providers.md) 中单独列出——它们分别通过 `hermes memory` 和 `hermes plugins` 管理。以下是两个长期运行的基于 hook 的插件的详细说明。
@@ -114,7 +114,7 @@ hermes plugins disable disk-cleanup
 
 ### Langfuse（已移至插件目录）
 
-Langfuse 追踪不再随 Hermes 内置，而是作为官方目录插件 [`langfuse`](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse) 提供，
+Langfuse 追踪不再随 Turing 内置，而是作为官方目录插件 [`langfuse`](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse) 提供，
 hook、`HERMES_LANGFUSE_*` 环境变量和捕获模式保持不变：
 
 ```bash
@@ -126,7 +126,7 @@ hermes plugins install langfuse
 
 ### Google Meet 与 Teams 会议流水线（已移至插件目录）
 
-Google Meet 参与者和 Microsoft Teams 会议流水线不再随 Hermes 内置，而是作为官方目录插件
+Google Meet 参与者和 Microsoft Teams 会议流水线不再随 Turing 内置，而是作为官方目录插件
 [`google-meet`](https://github.com/NousResearch/hermes-official-plugins/tree/main/google-meet) 和
 [`teams-pipeline`](https://github.com/NousResearch/hermes-official-plugins/tree/main/teams-pipeline) 提供。
 两者仍需手动选择启用——只安装你需要的那个：
@@ -149,7 +149,7 @@ hermes plugins install teams-pipeline --enable   # 基于 Graph 的 Teams 会议
 
 ### hermes-achievements
 
-在仪表盘中添加一个 **Steam 风格的成就标签页**——60 多个可收集的分级徽章，根据你真实的 Hermes 会话历史生成。工具链成就、调试模式、vibe-coding 连击、技能/内存使用、模型/提供者多样性、生活方式特征（周末和夜间会话）。最初由 [@PCinkusz](https://github.com/PCinkusz) 作为外部插件编写；已并入仓库，以便与 Hermes 功能变更保持同步。
+在仪表盘中添加一个 **Steam 风格的成就标签页**——60 多个可收集的分级徽章，根据你真实的 Turing 会话历史生成。工具链成就、调试模式、vibe-coding 连击、技能/内存使用、模型/提供者多样性、生活方式特征（周末和夜间会话）。最初由 [@PCinkusz](https://github.com/PCinkusz) 作为外部插件编写；已并入仓库，以便与 Turing 功能变更保持同步。
 
 **工作原理：**
 
@@ -166,7 +166,7 @@ hermes plugins install teams-pipeline --enable   # 基于 Graph 的 Teams 会议
 |---|---|
 | 已解锁 | 至少达到一个等级 |
 | 已发现 | 已知成就，进度可见，尚未获得 |
-| 隐藏 | 在 Hermes 检测到你历史中的第一个相关信号之前保持隐藏 |
+| 隐藏 | 在 Turing 检测到你历史中的第一个相关信号之前保持隐藏 |
 
 **API** — 路由挂载在 `/api/plugins/hermes-achievements/` 下：
 
@@ -183,7 +183,7 @@ hermes plugins install teams-pipeline --enable   # 基于 Graph 的 Teams 会议
 
 | 文件 | 内容 |
 |---|---|
-| `state.json` | 解锁历史：你获得了哪些徽章以及获得时间。在 Hermes 更新间保持稳定。 |
+| `state.json` | 解锁历史：你获得了哪些徽章以及获得时间。在 Turing 更新间保持稳定。 |
 | `scan_snapshot.json` | 上次完成的扫描载荷（在仪表盘加载时立即提供） |
 | `scan_checkpoint.json` | 按指纹键控的每会话统计缓存（使热重扫描更快） |
 
@@ -200,7 +200,7 @@ hermes plugins install teams-pipeline --enable   # 基于 Graph 的 Teams 会议
 
 ## 添加内置插件
 
-内置插件的编写方式与其他 Hermes 插件完全相同——参见 [构建 Hermes 插件](../../developer-guide/plugins/index.md)。唯一的区别是：
+内置插件的编写方式与其他 Turing 插件完全相同——参见 [构建 Turing 插件](../../developer-guide/plugins/index.md)。唯一的区别是：
 
 - 目录位于 `<repo>/plugins/<name>/`，而非 `~/.hermes/plugins/<name>/`
 - 在 `hermes plugins list` 中，manifest 来源显示为 `bundled`

@@ -115,14 +115,14 @@ VOICE_LIVE_ASIDE_NOTE = (
 @dataclass(frozen=True)
 class VoiceAsideMode:
     """How words said aloud reach the turn. ``note`` frames them for the model; ``spoken_reply``: the
-    turn they become is a spoken (chained) voice turn, whose reply Hermes says itself."""
+    turn they become is a spoken (chained) voice turn, whose reply Turing says itself."""
     note: str
     spoken_reply: bool
 
 
-# ``chained``: standard Voice Chat (STT -> Hermes -> TTS). Nobody has answered the user yet, and Hermes
+# ``chained``: standard Voice Chat (STT -> Turing -> TTS). Nobody has answered the user yet, and Turing
 # may still owe them an answer they never heard. ``live``: GPT-Live / Grok / Gemini Live. The live voice
-# already replied aloud; Hermes only applies the change to the task.
+# already replied aloud; Turing only applies the change to the task.
 VOICE_ASIDE_MODES: dict[str, VoiceAsideMode] = {
     "chained": VoiceAsideMode(note=VOICE_ASIDE_NOTE, spoken_reply=True),
     "live": VoiceAsideMode(note=VOICE_LIVE_ASIDE_NOTE, spoken_reply=False),

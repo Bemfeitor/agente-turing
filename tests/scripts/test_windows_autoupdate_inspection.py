@@ -77,7 +77,7 @@ def _build_nested_arch_bundle(
             f'<?xml version="1.0" encoding="utf-8"?>\n'
             f'<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"{ns_decl}{ign_attr}>\n'
             f'  <Identity Name="{identity}" Publisher="{publisher}" Version="{version}" ProcessorArchitecture="{arch}" />\n'
-            f'  <Properties><DisplayName>Hermes</DisplayName>{auto_upd}\n  </Properties>\n'
+            f'  <Properties><DisplayName>Turing</DisplayName>{auto_upd}\n  </Properties>\n'
             f'</Package>\n',
         )
         if feed_uri:

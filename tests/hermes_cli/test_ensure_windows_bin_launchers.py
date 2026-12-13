@@ -422,7 +422,7 @@ def test_migration_noop_on_posix(managed_install):
 def test_normalize_windows_path_equivalences():
     assert (
         _normalize_windows_path(r"C:\Users\Me\AppData\Local\hermes\bin")
-        == _normalize_windows_path("c:/users/me/appdata/local/HERMES/BIN/")
+        == _normalize_windows_path("c:/users/me/appdata/local/TURING/BIN/")
     )
 
 

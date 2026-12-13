@@ -177,7 +177,7 @@ function buildBackendVersionItem({
   waitingCount,
   waitingForIdle
 }: BackendVersionItemInput): StatusbarItem | null {
-  // Hermes Cloud updates its agents itself: no backend pill, as outside remote mode.
+  // Turing Cloud updates its agents itself: no backend pill, as outside remote mode.
   if (connectionMode !== 'remote' || cloudOwnsBackend) {
     return null
   }
@@ -554,7 +554,7 @@ export function useStatusbarItems({
       version: desktopVersion?.appVersion
     })
 
-    // A Webapp served by Hermes Cloud: Cloud updates it, so there is no version/update pill to open.
+    // A Webapp served by Turing Cloud: Cloud updates it, so there is no version/update pill to open.
     return versionItem('client', status, applying, copy.toggleVersion, cloudOwnsUpdates.client)
   }, [
     cloudOwnsUpdates.client,

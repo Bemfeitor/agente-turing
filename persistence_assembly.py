@@ -260,7 +260,7 @@ def open_persistence_reader(target: str | Path, *, patience_s: Optional[float] =
                             check_drift: bool = False, record_init_error: bool = True) -> Iterator[Persistence]:
     """An owned, read-only handle over one target, closed on exit or by its ``close``.
 
-    ``target`` is a profile name, a Hermes home directory, or a database file (a ``state.db`` path or any existing
+    ``target`` is a profile name, a Turing home directory, or a database file (a ``state.db`` path or any existing
     file). The store must exist: a reader never creates, migrates or repairs it. The handle's first use reads the
     configured provider and assembles its backend; closing the handle closes that backend. ``patience_s`` is how
     long the handle's open and its reads wait for a store another connection holds before raising

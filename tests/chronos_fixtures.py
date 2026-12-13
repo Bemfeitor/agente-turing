@@ -1,4 +1,4 @@
-"""A hosted-shaped Hermes root whose named profile carries a stale copy of the Chronos keys.
+"""A hosted-shaped Turing root whose named profile carries a stale copy of the Chronos keys.
 
 NAS seeds ``cron.chronos.*`` into the root ``config.yaml`` (``/opt/data`` on hosted agents); a
 profile cloned or imported from another agent keeps that agent's values in its own config.yaml.

@@ -60,7 +60,7 @@ function makeDeps(overrides: Partial<LinuxAppImageGuardDeps> = {}) {
 
   const deps: LinuxAppImageGuardDeps = {
     dialog,
-    appName: 'Hermes Agent',
+    appName: 'Turing Agent',
     isPackaged: true,
     installStamp: makeStableStamp('v0.25.0'),
     execPath: `${appDir}/hermes-desktop`,
@@ -103,7 +103,7 @@ describe('guardLinuxAppImageLaunch', () => {
   it('upgrades an unversioned Stable AppImage in place, verifies payload first, updates CLI/service, and relaunches', async () => {
     const order: string[] = []
     const { deps, dialog, homeDir, appImagePath } = makeDeps()
-    const installedAppImage = path.join(homeDir, 'Apps', 'Hermes.AppImage')
+    const installedAppImage = path.join(homeDir, 'Apps', 'Turing.AppImage')
 
     fs.mkdirSync(path.dirname(appImagePath), { recursive: true })
     fs.mkdirSync(path.dirname(installedAppImage), { recursive: true })
@@ -162,7 +162,7 @@ describe('guardLinuxAppImageLaunch', () => {
 
     expect(dialog.showMessageBox).toHaveBeenCalledWith(
       expect.objectContaining({
-        message: 'Update installed Hermes Agent from 0.24.0 to 0.25.0?'
+        message: 'Update installed Turing Agent from 0.24.0 to 0.25.0?'
       })
     )
     expect(order).toEqual(['prepare', 'stop', 'replace', 'cli', 'service', 'prune', 'relaunch'])
@@ -224,7 +224,7 @@ describe('guardLinuxAppImageLaunch', () => {
       version: '0.25.0',
       buildKey: '0.25.0-newer',
       payloadDir: '/home/u/.local/share/hermes/bundles/0.25.0-newer/agent-payload',
-      appImagePath: '/home/u/Apps/Hermes.AppImage',
+      appImagePath: '/home/u/Apps/Turing.AppImage',
       source: 'cli-link'
     })
     deps.prepareNewPayload = prepare
@@ -265,7 +265,7 @@ describe('guardLinuxAppImageLaunch', () => {
       version: '0.24.0',
       buildKey: '0.24.0-old',
       payloadDir: null,
-      appImagePath: '/home/u/Apps/Hermes.AppImage',
+      appImagePath: '/home/u/Apps/Turing.AppImage',
       source: 'cli-link'
     })
     deps.prepareNewPayload = async () => ({
@@ -314,7 +314,7 @@ describe('guardLinuxAppImageLaunch', () => {
       JSON.stringify({
         key: '0.24.0-stable',
         version: '0.24.0',
-        appImagePath: '/home/u/Apps/Hermes.AppImage',
+        appImagePath: '/home/u/Apps/Turing.AppImage',
         channel: 'stable'
       })
     )
@@ -327,18 +327,18 @@ describe('guardLinuxAppImageLaunch', () => {
       homeDir,
       env: {},
       runningBuildKey: '0.25.0-new',
-      runningAppImage: '/home/u/Downloads/Hermes-0.25.0.AppImage'
+      runningAppImage: '/home/u/Downloads/Turing-0.25.0.AppImage'
     })
 
     expect(detected).toEqual({
       version: '0.24.0',
       buildKey: '0.24.0-stable',
       payloadDir: path.join(stableDir, 'agent-payload'),
-      appImagePath: '/home/u/Apps/Hermes.AppImage',
+      appImagePath: '/home/u/Apps/Turing.AppImage',
       source: 'cli-link'
     })
     expect(isVersionedAppImageFilename('/tmp/HermesBundled-0.24.0-linux-x86_64.AppImage')).toBe(true)
-    expect(isVersionedAppImageFilename('/tmp/Hermes.AppImage')).toBe(false)
+    expect(isVersionedAppImageFilename('/tmp/Turing.AppImage')).toBe(false)
   })
 
   it('aborts upgrade without stopping the installed app or touching files when prepareNewPayload fails', async () => {
@@ -354,20 +354,20 @@ describe('guardLinuxAppImageLaunch', () => {
 
     const result = await guardLinuxAppImageLaunch({
       dialog: { showMessageBox },
-      appName: 'Hermes',
+      appName: 'Turing',
       isPackaged: true,
       installStamp: makeStableStamp(),
       execPath: '/tmp/.mount_HermesNew/hermes-desktop',
       homeDir,
       platform: 'linux',
-      env: { APPDIR: '/tmp/.mount_HermesNew', APPIMAGE: '/home/u/Downloads/Hermes-0.25.0.AppImage' },
+      env: { APPDIR: '/tmp/.mount_HermesNew', APPIMAGE: '/home/u/Downloads/Turing-0.25.0.AppImage' },
       argv: ['hermes-desktop'],
       runningBuildKey: '0.25.0-new',
       detectInstalledBundle: async () => ({
         version: '0.24.0',
         buildKey: '0.24.0-old',
         payloadDir: '/home/u/.local/share/hermes/bundles/0.24.0-old/agent-payload',
-        appImagePath: '/home/u/Apps/Hermes.AppImage',
+        appImagePath: '/home/u/Apps/Turing.AppImage',
         source: 'cli-link'
       }),
       stopInstalledApp: stopSpy,
@@ -395,7 +395,7 @@ describe('guardLinuxAppImageLaunch', () => {
       JSON.stringify({
         key: '0.25.0-new',
         version: '0.25.0',
-        appImagePath: '/home/u/Downloads/Hermes-0.25.0.AppImage',
+        appImagePath: '/home/u/Downloads/Turing-0.25.0.AppImage',
         channel: 'stable'
       })
     )
@@ -403,34 +403,34 @@ describe('guardLinuxAppImageLaunch', () => {
     const gatewaySpy = vi.fn()
     const result = await guardLinuxAppImageLaunch({
       dialog: { showMessageBox: vi.fn().mockResolvedValue({ response: 0 }) },
-      appName: 'Hermes',
+      appName: 'Turing',
       isPackaged: true,
       installStamp: makeStableStamp(),
       execPath: '/tmp/.mount_HermesNew/hermes-desktop',
       homeDir,
       platform: 'linux',
-      env: { APPDIR: '/tmp/.mount_HermesNew', APPIMAGE: '/home/u/Downloads/Hermes-0.25.0.AppImage' },
+      env: { APPDIR: '/tmp/.mount_HermesNew', APPIMAGE: '/home/u/Downloads/Turing-0.25.0.AppImage' },
       argv: ['hermes-desktop'],
       runningBuildKey: '0.25.0-new',
       detectInstalledBundle: async () => ({
         version: '0.24.0',
         buildKey: '0.24.0-old',
         payloadDir: '/home/u/.local/share/hermes/bundles/0.24.0-old/agent-payload',
-        appImagePath: '/home/u/Apps/Hermes.AppImage',
+        appImagePath: '/home/u/Apps/Turing.AppImage',
         source: 'cli-link'
       }),
       prepareNewPayload: async () => ({ payloadRoot, buildDir }),
-      replaceAppImageFile: () => ({ activeAppImage: '/home/u/Apps/Hermes.AppImage', replaced: true }),
+      replaceAppImageFile: () => ({ activeAppImage: '/home/u/Apps/Turing.AppImage', replaced: true }),
       refreshGatewayService: gatewaySpy,
       relaunchTarget: () => undefined,
       log: () => undefined
     })
 
-    expect(result).toEqual({ action: 'relaunching', target: '/home/u/Apps/Hermes.AppImage', upgraded: true })
+    expect(result).toEqual({ action: 'relaunching', target: '/home/u/Apps/Turing.AppImage', upgraded: true })
     const marker = JSON.parse(fs.readFileSync(path.join(buildDir, 'complete.json'), 'utf8')) as {
       appImagePath: string
     }
-    expect(marker.appImagePath).toBe('/home/u/Apps/Hermes.AppImage')
+    expect(marker.appImagePath).toBe('/home/u/Apps/Turing.AppImage')
     expect(gatewaySpy).toHaveBeenCalledWith(
       payloadRoot,
       '/home/u/.local/share/hermes/bundles/0.24.0-old/agent-payload'
@@ -439,13 +439,13 @@ describe('guardLinuxAppImageLaunch', () => {
 
   it('warns on downgrade even when the older AppImage overwrote the same filename in place', async () => {
     const homeDir = makeTempDir()
-    const sharedPath = path.join(homeDir, 'Hermes.AppImage')
+    const sharedPath = path.join(homeDir, 'Turing.AppImage')
     fs.writeFileSync(sharedPath, 'older-0.23.0-binary')
 
     const showMessageBox = vi.fn().mockResolvedValue({ response: 0 }) // Close
     const result = await guardLinuxAppImageLaunch({
       dialog: { showMessageBox },
-      appName: 'Hermes',
+      appName: 'Turing',
       isPackaged: true,
       installStamp: makeStableStamp('v0.23.0'),
       execPath: '/tmp/.mount_HermesOld/hermes-desktop',
@@ -470,7 +470,7 @@ describe('guardLinuxAppImageLaunch', () => {
 
   it('detects a same-path installed build via the real bundle-store detector without a CLI symlink', async () => {
     const homeDir = makeTempDir()
-    const sharedPath = path.join(homeDir, 'Apps', 'Hermes.AppImage')
+    const sharedPath = path.join(homeDir, 'Apps', 'Turing.AppImage')
     fs.mkdirSync(path.dirname(sharedPath), { recursive: true })
     fs.writeFileSync(sharedPath, 'older-0.23.0-binary')
 
@@ -493,7 +493,7 @@ describe('guardLinuxAppImageLaunch', () => {
     const showMessageBox = vi.fn().mockResolvedValue({ response: 0 }) // Close
     const result = await guardLinuxAppImageLaunch({
       dialog: { showMessageBox },
-      appName: 'Hermes',
+      appName: 'Turing',
       isPackaged: true,
       installStamp: makeStableStamp('v0.23.0'),
       execPath: '/tmp/.mount_HermesOld/hermes-desktop',
@@ -511,7 +511,7 @@ describe('guardLinuxAppImageLaunch', () => {
 
   it('returns already-active when the current build is most recent at the AppImage path even if an older build is retained', async () => {
     const homeDir = makeTempDir()
-    const sharedPath = path.join(homeDir, 'Apps', 'Hermes.AppImage')
+    const sharedPath = path.join(homeDir, 'Apps', 'Turing.AppImage')
     fs.mkdirSync(path.dirname(sharedPath), { recursive: true })
     fs.writeFileSync(sharedPath, 'current-0.25.0-binary')
 
@@ -541,7 +541,7 @@ describe('guardLinuxAppImageLaunch', () => {
     const showMessageBox = vi.fn()
     const result = await guardLinuxAppImageLaunch({
       dialog: { showMessageBox },
-      appName: 'Hermes',
+      appName: 'Turing',
       isPackaged: true,
       installStamp: makeStableStamp('v0.25.0'),
       execPath: '/tmp/.mount_HermesCurrent/hermes-desktop',
@@ -559,7 +559,7 @@ describe('guardLinuxAppImageLaunch', () => {
 
   it('repairs the active build gateway unit on an already-active launch without changing the result', async () => {
     const homeDir = makeTempDir()
-    const sharedPath = path.join(homeDir, 'Apps', 'Hermes.AppImage')
+    const sharedPath = path.join(homeDir, 'Apps', 'Turing.AppImage')
     fs.mkdirSync(path.dirname(sharedPath), { recursive: true })
     fs.writeFileSync(sharedPath, 'current-0.25.0-binary')
     const currentDir = path.join(homeDir, '.local', 'share', 'hermes', 'bundles', '0.25.0-current')
@@ -573,7 +573,7 @@ describe('guardLinuxAppImageLaunch', () => {
 
     const result = await guardLinuxAppImageLaunch({
       dialog: { showMessageBox: vi.fn() },
-      appName: 'Hermes',
+      appName: 'Turing',
       isPackaged: true,
       installStamp: makeStableStamp('v0.25.0'),
       execPath: '/tmp/.mount_HermesCurrent/hermes-desktop',
@@ -592,7 +592,7 @@ describe('guardLinuxAppImageLaunch', () => {
 
   it('continues warning and suppressing CLI links across consecutive launches of an older AppImage without a CLI symlink', async () => {
     const homeDir = makeTempDir()
-    const olderAppImage = path.join(homeDir, 'Apps', 'Hermes.AppImage')
+    const olderAppImage = path.join(homeDir, 'Apps', 'Turing.AppImage')
     fs.mkdirSync(path.dirname(olderAppImage), { recursive: true })
     fs.writeFileSync(olderAppImage, 'older-0.23.0-binary')
 
@@ -628,7 +628,7 @@ describe('guardLinuxAppImageLaunch', () => {
     const runLaunch = () =>
       guardLinuxAppImageLaunch({
         dialog: { showMessageBox },
-        appName: 'Hermes',
+        appName: 'Turing',
         isPackaged: true,
         installStamp: makeStableStamp('v0.23.0'),
         execPath: '/tmp/.mount_HermesOlder/hermes-desktop',
@@ -651,7 +651,7 @@ describe('guardLinuxAppImageLaunch', () => {
 
   it('ignores a newer cached payload marker whose downloaded AppImage was deleted (aborted upgrade)', async () => {
     const homeDir = makeTempDir()
-    const installedAppImage = path.join(homeDir, 'Apps', 'Hermes.AppImage')
+    const installedAppImage = path.join(homeDir, 'Apps', 'Turing.AppImage')
     fs.mkdirSync(path.dirname(installedAppImage), { recursive: true })
     fs.writeFileSync(installedAppImage, 'installed-0.24.0-binary')
 
@@ -695,7 +695,7 @@ describe('guardLinuxAppImageLaunch', () => {
     const showMessageBox = vi.fn()
     const result = await guardLinuxAppImageLaunch({
       dialog: { showMessageBox },
-      appName: 'Hermes',
+      appName: 'Turing',
       isPackaged: true,
       installStamp: makeStableStamp('v0.24.0'),
       execPath: '/tmp/.mount_Hermes24/hermes-desktop',
@@ -714,7 +714,7 @@ describe('guardLinuxAppImageLaunch', () => {
     fs.utimesSync(orphanedMarker, new Date('2026-12-10T00:00:00Z'), new Date('2026-12-10T00:00:00Z'))
     const resultNewerOrphan = await guardLinuxAppImageLaunch({
       dialog: { showMessageBox },
-      appName: 'Hermes',
+      appName: 'Turing',
       isPackaged: true,
       installStamp: makeStableStamp('v0.24.0'),
       execPath: '/tmp/.mount_Hermes24/hermes-desktop',

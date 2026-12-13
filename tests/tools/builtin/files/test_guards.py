@@ -475,7 +475,7 @@ def test_op_layer_mutators_reject_device_symlink_before_backend_io(tmp_path, mon
 
 def test_project_local_hermes_dir_is_gated_and_only_a_real_hermes_root_is_exempt(tmp_path, monkeypatch):
     """A checkout's ``.hermes/config.yaml`` steers the agent like AGENTS.md does; under a named profile the
-    Hermes ROOT's own direct files are exempt, but a coincidental ``.../profiles/<name>`` tree is not a root."""
+    Turing ROOT's own direct files are exempt, but a coincidental ``.../profiles/<name>`` tree is not a root."""
     monkeypatch.setenv("TERMINAL_ENV", "local")
     monkeypatch.setenv("TERMINAL_CWD", str(tmp_path))
     monkeypatch.delenv("HERMES_HOME", raising=False)

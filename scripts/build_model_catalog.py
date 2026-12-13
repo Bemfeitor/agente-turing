@@ -1,10 +1,10 @@
 #!/usr/bin/env -S bash -c 'exec "$BASH" "$(dirname "$0")/run-in-hermes-env" python3 "$0" "$@"'
-"""Build the Hermes Model Catalog — a centralized JSON manifest of curated models.
+"""Build the Turing Model Catalog — a centralized JSON manifest of curated models.
 
 This script reads the in-repo hardcoded curated lists (``OPENROUTER_MODELS``,
 ``_PROVIDER_MODELS["nous"]``) and writes them to a JSON manifest that the
-Hermes CLI fetches at runtime. Publishing the catalog through the docs site
-lets maintainers update model lists without shipping a Hermes release.
+Turing CLI fetches at runtime. Publishing the catalog through the docs site
+lets maintainers update model lists without shipping a Turing release.
 
 The runtime fetcher falls back to the same in-repo hardcoded lists if the
 manifest is unreachable, so this script is a convenience for keeping the
@@ -17,7 +17,7 @@ Usage::
 Output: ``apps/docs/public/api/model-catalog.json`` (served at
 ``/docs/api/model-catalog.json``) plus a byte-identical legacy copy at
 ``website/static/api/model-catalog.json`` — the raw fallback URL released
-Hermes clients fetch, which a web redirect cannot repair.
+Turing clients fetch, which a web redirect cannot repair.
 
 Live URL (after ``deploy-site.yml`` runs on merge to main):
 ``https://hermes-agent.nousresearch.com/docs/api/model-catalog.json``
@@ -84,7 +84,7 @@ def build_catalog() -> dict:
                     "note": (
                         "Descriptions drive picker badges. Live /api/v1/models "
                         "filters curated ids by tool-calling support and free pricing. "
-                        'The entry labeled "default": true is the model Hermes '
+                        'The entry labeled "default": true is the model Turing '
                         "silently lands on when the user never picked one."
                     ),
                 },
@@ -97,7 +97,7 @@ def build_catalog() -> dict:
                 "metadata": {
                     "display_name": "Nous Portal",
                     "note": (
-                        'The entry labeled "default": true is the model Hermes '
+                        'The entry labeled "default": true is the model Turing '
                         "silently lands on when the user never picked one."
                     ),
                 },

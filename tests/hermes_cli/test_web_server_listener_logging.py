@@ -1,4 +1,4 @@
-"""Building a listener's ``uvicorn.Config`` must leave Hermes's own file logging alone.
+"""Building a listener's ``uvicorn.Config`` must leave Turing's own file logging alone.
 
 uvicorn's default ``log_config`` runs ``logging.config.dictConfig``, which calls
 ``logging.shutdown()`` on every live handler. A multiplexed gateway installs its profile log
@@ -127,7 +127,7 @@ def test_a_listener_builds_with_no_console_at_all(monkeypatch, build):
     for name in ("uvicorn", "uvicorn.access"):
         logger = logging.getLogger(name)
         assert logger.handlers == [], f"{name} kept a handler on a stream that does not exist"
-        assert logger.propagate is False, f"{name} must not fall through into the Hermes log files"
+        assert logger.propagate is False, f"{name} must not fall through into the Turing log files"
     logging.getLogger("uvicorn.error").warning("no-console-warning")  # the emit-time trap
 
 

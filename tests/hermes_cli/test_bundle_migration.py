@@ -76,7 +76,7 @@ def test_clean_official_source_full_migration_preserves_data_and_local_bin_path(
     )
 
     # Electron userData must survive untouched.
-    userdata = fake_home / ".config" / "Hermes"
+    userdata = fake_home / ".config" / "Turing"
     userdata.mkdir(parents=True)
     (userdata / "connections.json").write_text('{"keep": true}\n', encoding="utf-8")
 
@@ -306,7 +306,7 @@ def test_macos_gui_leftover_removes_source_app_but_never_bundled_or_running_app(
     user_apps = fake_home / "Applications"
     user_apps.mkdir()
 
-    source_app = user_apps / "Hermes.app"
+    source_app = user_apps / "Turing.app"
     (source_app / "Contents" / "Resources").mkdir(parents=True)
     (source_app / "Contents" / "Resources" / "install-stamp.json").write_text(
         json.dumps({"payload": "bootstrap", "updateMechanism": "self"}),
@@ -324,8 +324,8 @@ def test_macos_gui_leftover_removes_source_app_but_never_bundled_or_running_app(
     assert not source_app.exists()
     assert bundle_root.exists()
 
-    # If ~/Applications/Hermes.app is actually a bundled app, it MUST NOT be removed.
-    bundled_copy = user_apps / "Hermes.app"
+    # If ~/Applications/Turing.app is actually a bundled app, it MUST NOT be removed.
+    bundled_copy = user_apps / "Turing.app"
     (bundled_copy / "Contents" / "Resources" / "agent-payload").mkdir(parents=True)
     res2 = migrate_from_source(
         hermes_home=hermes_home,
@@ -746,9 +746,9 @@ def test_macos_unidentified_hermes_app_is_never_deleted(
     fake_sys_apps.mkdir(exist_ok=True)
     user_apps = fake_home / "Applications"
     user_apps.mkdir()
-    unrelated_app = user_apps / "Hermes.app"
+    unrelated_app = user_apps / "Turing.app"
     (unrelated_app / "Contents" / "MacOS").mkdir(parents=True)
-    (unrelated_app / "Contents" / "MacOS" / "Hermes").write_text("#!/bin/sh\n", encoding="utf-8")
+    (unrelated_app / "Contents" / "MacOS" / "Turing").write_text("#!/bin/sh\n", encoding="utf-8")
 
     leftovers = launchers_mod.find_source_gui_leftovers(
         source_root,

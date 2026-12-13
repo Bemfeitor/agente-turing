@@ -1,5 +1,5 @@
 """A plugin provider profile keeps its own credential and endpoint env vars when models.dev lists the
-same id under different names: the catalog entry adds names, it never retires Hermes's.
+same id under different names: the catalog entry adds names, it never retires Turing's.
 """
 
 import pytest

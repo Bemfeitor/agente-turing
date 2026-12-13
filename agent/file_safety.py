@@ -45,7 +45,7 @@ def _hermes_home_path() -> Path:
 
 
 def _hermes_root_path() -> Path:
-    """Hermes root dir (parent of any profile, never per-profile)."""
+    """Turing root dir (parent of any profile, never per-profile)."""
     return _constants_path("get_default_hermes_root")
 
 
@@ -340,8 +340,8 @@ def is_credential_name(name: str) -> bool:
 
 
 def credential_locations() -> tuple[frozenset[str], tuple[str, ...]]:
-    """``(files, dirs)`` as ``deny_key`` text: every resolved home credential store plus the Hermes credential
-    files and directories of every Hermes home, for callers that vet many paths against one snapshot."""
+    """``(files, dirs)`` as ``deny_key`` text: every resolved home credential store plus the Turing credential
+    files and directories of every Turing home, for callers that vet many paths against one snapshot."""
     files, dirs = resolved_home_credential_stores()
     for home in _credential_store_dirs():
         files.update(os.path.realpath(home / name) for name in _CREDENTIAL_FILE_NAMES)
@@ -355,8 +355,8 @@ def is_broad_root(resolved: str) -> bool:
 
 
 def hermes_credential_homes() -> list[Path]:
-    """Every resolved Hermes home the credential guards cover (the active home, the root, each profile home),
-    for a caller that anchors a Hermes-only store name to them instead of matching it anywhere."""
+    """Every resolved Turing home the credential guards cover (the active home, the root, each profile home),
+    for a caller that anchors a Turing-only store name to them instead of matching it anywhere."""
     return _credential_store_dirs()
 
 
@@ -536,25 +536,25 @@ _CREDENTIAL_FILE_NAMES = (
 # of the user's Cookies / Login Data — the same credential class as auth.json.
 _READ_DENIED_DIRS = (
     ("mcp-tokens",
-     "is the Hermes MCP token directory and cannot be read directly.",
-     "is a Hermes MCP token file and cannot be read directly."),
+     "is the Turing MCP token directory and cannot be read directly.",
+     "is a Turing MCP token file and cannot be read directly."),
     ("browser-profile",
-     "is the Hermes real-profile browser snapshot directory (copied cookies/logins) and cannot be read directly.",
-     "is inside the Hermes real-profile browser snapshot (copied cookies/logins) and cannot be read directly."),
+     "is the Turing real-profile browser snapshot directory (copied cookies/logins) and cannot be read directly.",
+     "is inside the Turing real-profile browser snapshot (copied cookies/logins) and cannot be read directly."),
     # vault.key + vault.json.enc sit side by side; key + ciphertext = plaintext, so the whole dir is one credential.
     ("vault",
-     "is the Hermes credential vault directory and cannot be read directly (secrets are filled server-side by browser_vault).",
-     "is inside the Hermes credential vault (encrypted secrets + local key) and cannot be read directly (browser_vault resolves them server-side)."),
+     "is the Turing credential vault directory and cannot be read directly (secrets are filled server-side by browser_vault).",
+     "is inside the Turing credential vault (encrypted secrets + local key) and cannot be read directly (browser_vault resolves them server-side)."),
     # session-token is the Webapp's browser credential (a bare token no redaction pattern masks); the
     # rest are its grants to native apps and its Web Access registration.
     ("webapp",
-     "is the Hermes Webapp sign-in directory and cannot be read directly.",
-     "is a Hermes Webapp sign-in file (the browser credential or its sign-in records) and cannot be read directly."),
+     "is the Turing Webapp sign-in directory and cannot be read directly.",
+     "is a Turing Webapp sign-in file (the browser credential or its sign-in records) and cannot be read directly."),
 )
 # The other credential trees (pairing, messaging-platform sessions) get a generic message.
 _READ_DENIED_DIRS += tuple(
-    (store, "is a Hermes credential store directory and cannot be read directly.",
-     "is inside a Hermes credential store and cannot be read directly.")
+    (store, "is a Turing credential store directory and cannot be read directly.",
+     "is inside a Turing credential store and cannot be read directly.")
     for store in CREDENTIAL_STORE_DIRS if store not in {entry[0] for entry in _READ_DENIED_DIRS})
 
 
@@ -597,7 +597,7 @@ def is_project_env_basename(name: str) -> bool:
 
 
 def get_read_block_error(path: str) -> Optional[str]:
-    """Return an error message when a read targets a denied Hermes path.
+    """Return an error message when a read targets a denied Turing path.
 
     Blocked: device/fd/proc files that hang reads or leak process state (``/dev/zero``,
     ``/proc/<pid>/environ``; the literal path and the one it resolves to), internal skill-hub
@@ -630,13 +630,13 @@ def get_read_block_error(path: str) -> Optional[str]:
         )
     elif any(deny_path_under(resolved, hd / "skills" / ".hub") for hd in hermes_dirs):
         reason = (
-            "is an internal Hermes cache file and cannot be read directly to prevent "
+            "is an internal Turing cache file and cannot be read directly to prevent "
             "prompt injection. Use the skills_list or skill_view tools instead."
         )
     elif any(deny_key(resolved) in map(deny_key, _resolve_each(hd / name for hd in hermes_dirs))
              for name in _CREDENTIAL_FILE_NAMES):
         reason = (
-            "is a Hermes credential store and cannot be read directly. Provider tools "
+            "is a Turing credential store and cannot be read directly. Provider tools "
             "consume these credentials through internal channels." + _DID_SUFFIX
         )
     else:
@@ -656,7 +656,7 @@ def get_read_block_error(path: str) -> Optional[str]:
 
 
 def raise_if_read_blocked(path: str) -> None:
-    """Raise ``ValueError`` if ``path`` is a denied Hermes read (see ``get_read_block_error``).
+    """Raise ``ValueError`` if ``path`` is a denied Turing read (see ``get_read_block_error``).
 
     Shared chokepoint for provider input-loading sites (e.g. image-gen local
     paths). Best-effort: unexpected internal errors no-op rather than break
@@ -702,7 +702,7 @@ def _mirror_info(target: Path, mirror_root: Path, inner_path: str) -> dict:
 
 
 def classify_sandbox_mirror_target(path: str) -> Optional[dict]:
-    """Classify a write target as a sandbox-mirror of authoritative Hermes state: ``None``
+    """Classify a write target as a sandbox-mirror of authoritative Turing state: ``None``
     for non-mirror paths, else ``target_path`` (resolved), ``mirror_root`` (the
     ``…/home/.hermes`` prefix) and ``inner_path`` (what the agent meant on the host)."""
     target = _resolve_target(path)
@@ -732,7 +732,7 @@ def get_sandbox_mirror_warning(path: str) -> Optional[str]:
     return _mirror_warning(
         classify_sandbox_mirror_target(path),
         "a per-task mirror created by a non-local terminal backend (docker/daytona/etc.). "
-        "Writes here land on a copy that the host Hermes process never reads — the "
+        "Writes here land on a copy that the host Turing process never reads — the "
         "authoritative file is likely {inner_path!r} under the real HERMES_HOME.",
         "this guard after explicit user direction, retry the call",
     )
@@ -753,7 +753,7 @@ def get_container_mirror_warning(path: str, mirror_prefix: str | None = None) ->
     """Model-facing soft-guard warning when ``path`` lands in the container's mirror, else ``None``."""
     return _mirror_warning(
         classify_container_mirror_target(path, mirror_prefix),
-        "the container's bind-mounted home — a per-task mirror that the host Hermes "
+        "the container's bind-mounted home — a per-task mirror that the host Turing "
         "process never reads. The authoritative file is {inner_path!r} under "
         "the real HERMES_HOME.",
         "after explicit user direction, retry",

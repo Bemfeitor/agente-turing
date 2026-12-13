@@ -1623,7 +1623,7 @@ def test_run_doctor_warns_when_lightpanda_binary_missing(monkeypatch, tmp_path):
 
     monkeypatch.setattr("browser.lightpanda.using_lightpanda_engine", lambda: True, raising=False)
     monkeypatch.setattr("browser.lightpanda.lightpanda_engine_status",
-                        lambda: (True, "Hermes spawns `lightpanda serve`"), raising=False)
+                        lambda: (True, "Turing spawns `lightpanda serve`"), raising=False)
     monkeypatch.setattr("browser.lightpanda.find_lightpanda_binary", lambda: None)
     out = helper._run_doctor_and_capture(monkeypatch, tmp_path)
     assert "Lightpanda selected but binary not found" in out
@@ -1670,7 +1670,7 @@ class TestMacOSTCCGrants:
 
     @staticmethod
     def _darwin_bundle(monkeypatch, tmp_path, dr):
-        monkeypatch.setattr(doctor_platform, "_desktop_app_bundle", lambda: tmp_path / "Hermes.app")
+        monkeypatch.setattr(doctor_platform, "_desktop_app_bundle", lambda: tmp_path / "Turing.app")
         if dr is not ...:
             monkeypatch.setattr(doctor_platform, "_macos_desktop_dr", lambda app: dr)
 
@@ -1773,7 +1773,7 @@ def test_profile_alias_status_follows_the_wrapper_the_profile_really_has(monkeyp
     profiles.create_wrapper_script("dev")
     profiles.create_wrapper_script("w", target="work")
     (tmp_path / ".local" / "bin" / "old").write_text('#!/bin/sh\nexec hermes -p old "$@"\n', encoding="utf-8")
-    for foreign in ("ops.bat", "old.bat"):  # same-named non-Hermes commands
+    for foreign in ("ops.bat", "old.bat"):  # same-named non-Turing commands
         (tmp_path / ".local" / "bin" / foreign).write_text("@echo off\r\nnotepad %*\r\n", encoding="utf-8")
 
     out = io.StringIO()

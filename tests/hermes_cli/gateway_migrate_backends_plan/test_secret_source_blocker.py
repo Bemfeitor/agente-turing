@@ -30,7 +30,7 @@ def _host_on(home: Path, *, bind: str = "0.0.0.0", port: int = 9119, supervisor:
 
 def test_secret_source_blocker_explains_why_and_local_lan_options(home):
     """Issue #159818 repro: LAN/Desktop-only user with an enabled external secret source gets a clear
-    explanation of what webapp.public_url is, why Hermes asks, and a valid loopback example."""
+    explanation of what webapp.public_url is, why Turing asks, and a valid loopback example."""
     _write_config(home, "secrets:\n  bitwarden:\n    enabled: true\n")
     plan = plan_mod.build_plan(_host_on(home, bind="0.0.0.0", port=9119))
 

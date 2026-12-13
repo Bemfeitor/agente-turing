@@ -1,14 +1,14 @@
-"""The Nous account this gateway lists Hermes Cloud machines for: this install's own Nous login.
+"""The Nous account this gateway lists Turing Cloud machines for: this install's own Nous login.
 
 The install account is the DEFAULT profile's model-provider sign-in (``resolve_nous_access_token()``
 under :func:`default_scope`): the Nous sign-in is global by design (one shared grant every profile
-mirrors through ``auth_nous``'s shared store), so Cloud machines are read once for the whole Hermes,
+mirrors through ``auth_nous``'s shared store), so Cloud machines are read once for the whole Turing,
 never per request profile; every caller binds :func:`default_scope` (the ``/api/cloud/*`` routes and
 the relay's machine passes). It is never removed here (that is ``hermes auth logout nous``).
 An account is one person in one team: key ``{sub}:{org id}``.
 
 ``<root>/cloud_install_accounts.json`` (beside the shared gateway-connections store, the ROOT home,
-mode 0600, replaced whole by temp + rename under the store's directory lock) records, per Hermes
+mode 0600, replaced whole by temp + rename under the store's directory lock) records, per Turing
 home (profile), which account that profile's install login was at its last read: an install
 account that disappears (signed out, or now a different person or team) lets go of its rows unless
 another profile's install login still holds it.
@@ -40,7 +40,7 @@ STORE_NAME = "cloud_install_accounts.json"
 #: The org part of an install account id until a token claim or a listing names its team.
 _UNKNOWN_ORG = "install"
 _logins_lock = threading.Lock()
-#: Per Hermes home: the install login :func:`install_session` saw last (None = signed out).
+#: Per Turing home: the install login :func:`install_session` saw last (None = signed out).
 _install_logins: dict[str, Optional[str]] = {}
 #: Install sign-ins whose token carries no org claim: the org their latest listing named, by ``sub``.
 _install_orgs: dict[str, dict] = {}

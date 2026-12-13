@@ -49,7 +49,7 @@ def note_sudo_password_sent(env: object, sudo_stdin: str | None) -> None:
     logger.warning(
         "The sudo password is sent to the %s terminal backend, where programs running in it can "
         "read it. Use a password that is only valid there, or passwordless sudo in that "
-        "environment's image, rather than the password of the machine running Hermes.",
+        "environment's image, rather than the password of the machine running Turing.",
         backend_label(env),
     )
 

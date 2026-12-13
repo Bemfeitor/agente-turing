@@ -850,7 +850,7 @@ def test_ssh_workspace_rename_executes_real_policy_and_atomic_script(tmp_path):
     assert innocent.exists()
     assert not (remote_home / ".zshrc").exists()
 
-    # 3. Protected Hermes state under ~/.hermes and ~/.hermes/profiles/<name> is refused.
+    # 3. Protected Turing state under ~/.hermes and ~/.hermes/profiles/<name> is refused.
     hermes_db = remote_home / ".hermes" / "state.db"
     hermes_db.parent.mkdir(parents=True)
     hermes_db.write_text("sqlite")

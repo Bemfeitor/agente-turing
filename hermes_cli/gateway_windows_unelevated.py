@@ -1,6 +1,6 @@
 """Hand a detached Windows gateway that started elevated to the desktop's normal token (#159572).
 
-An elevated gateway refuses every normal Hermes window (``gateway_elevated``), so the Desktop
+An elevated gateway refuses every normal Turing window (``gateway_elevated``), so the Desktop
 sits on "connecting". Two starts hand a detached gateway an elevated token while the user's
 desktop runs filtered: the logon Scheduled Task on the built-in Administrator with Admin Approval
 Mode on (``FilterAdministratorToken=1``), where the task engine hands out the full token despite

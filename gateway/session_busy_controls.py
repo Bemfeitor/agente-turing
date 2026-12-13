@@ -180,7 +180,7 @@ def adopts_owner_agent(authority, ref):
 
 def person_input_joined(authority, ref):
     """An accepted ``session.steer``/``session.redirect`` joined the running turn: its event no
-    longer answers only a Hermes producer, so ``turn_origin()`` reads ``None`` for the rest of it."""
+    longer answers only a Turing producer, so ``turn_origin()`` reads ``None`` for the rest of it."""
     from gateway.session_detached import running_key
     runner = authority.runner
     peek = getattr(runner, '_peek_session_state', None)

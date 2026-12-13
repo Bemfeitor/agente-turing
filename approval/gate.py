@@ -325,7 +325,7 @@ def approve_session(session_key: str, pattern_key: str):
 
 
 def _release_permission_mode_dependents(session_key: str) -> None:
-    """Drop resources whose immutable mode derives from Hermes YOLO. Lazy import so approval-only
+    """Drop resources whose immutable mode derives from Turing YOLO. Lazy import so approval-only
     sessions never load computer-use; releasing on BOTH edges makes enabling YOLO replace a
     standard backend and disabling it revoke a private unrestricted daemon immediately."""
     try:
@@ -680,7 +680,7 @@ def _scan_incomplete_block(why: str) -> dict:
 
 _NO_REVIEWER_BYPASS = "approvals are bypassed (--yolo, /yolo or approvals.mode: off)"
 _NO_REVIEWER_PRESENT = "no human is present to review it"
-_NO_REVIEWER_PRECONFIRMED = "Hermes pre-confirmed it without a human reviewing it"
+_NO_REVIEWER_PRECONFIRMED = "Turing pre-confirmed it without a human reviewing it"
 
 
 def _user_approved(session_key: str, description: str) -> dict:
@@ -747,7 +747,7 @@ class _Unattended:
     clause: str     # "why nobody can approve" (lower-case sentence fragment)
     scope: str      # "in cron jobs" — completes "To allow ... {scope}"
     trust: str      # execute_code: "approve only if {trust}"
-    # A person typed this turn's request and only cannot answer a prompt (-q). Hermes itself started
+    # A person typed this turn's request and only cannot answer a prompt (-q). Turing itself started
     # every other context's turn (cron, an unattended platform, a wake), so only those refuse a remote
     # repository write the person never asked for.
     person_asked: bool = False
@@ -771,11 +771,11 @@ _SINGLE_QUERY_CTX = _Unattended(
     "single-query mode (-q) runs without a user present to approve it",
     "in single-query mode", "this single-query run is intentionally trusted", person_asked=True,
 )
-# A person asked only when no Hermes turn launched the request: a `chat -q` a Kanban wake,
+# A person asked only when no Turing turn launched the request: a `chat -q` a Kanban wake,
 # background process or delegate ran, or a Kanban worker, is that turn's request, not theirs.
 _HERMES_LAUNCHED_SINGLE_QUERY_CTX = _Unattended(
     "single_query", "single_query_mode",
-    "this single-query run (-q) was started by a Hermes turn, not by a user present to approve it",
+    "this single-query run (-q) was started by a Turing turn, not by a user present to approve it",
     "in single-query mode", "this single-query run is intentionally trusted",
 )
 _CRON_CTX = _Unattended(
@@ -803,7 +803,7 @@ def _unattended_contexts() -> list[_Unattended]:
     elif _is_unattended_turn_approval_context():
         contexts.append(_Unattended(
             "unattended", "unattended_mode", _unattended_clause(),
-            "in unattended turns", "turns Hermes starts on this profile are intentionally trusted",
+            "in unattended turns", "turns Turing starts on this profile are intentionally trusted",
         ))
     return contexts
 
@@ -891,7 +891,7 @@ def _unattended_deny(command: str, ctx: _Unattended) -> dict | None:
         if ctx.name == "single_query":
             result.update(pattern_key=keys[0], description=description)
         return result
-    # A person's own turn (attended, or -q) runs these unprompted; a turn Hermes started may not.
+    # A person's own turn (attended, or -q) runs these unprompted; a turn Turing started may not.
     if ctx.person_asked:
         return None
     writes = [key for key in detect_remote_writes(command) if not _is_permanently_approved(key)]

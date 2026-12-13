@@ -55,7 +55,7 @@ async def test_request_client_returns_the_desktop_halfs_answer_and_raises_on_non
 
 
 def test_a_hosted_plugin_gets_the_same_error_and_the_same_json():
-    """Under ``plugins.isolation: host`` the call runs in Hermes: the error crosses the wire with its
+    """Under ``plugins.isolation: host`` the call runs in Turing: the error crosses the wire with its
     reason, and a payload whose keys look like the wire's own tags arrives as the same dict."""
     from hermes_cli.plugin_host_wire import decode, encode, error_payload, raise_remote
     from hermes_cli.plugin_rpc import PluginClientRequestError

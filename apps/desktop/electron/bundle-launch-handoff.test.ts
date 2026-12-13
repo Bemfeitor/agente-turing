@@ -62,15 +62,15 @@ describe('shouldAttemptSecondaryBundleHandoff', () => {
       isPackaged: true,
       installStamp: makeStableStamp(),
       platform: 'darwin' as const,
-      execPath: '/Volumes/Hermes Agent/Hermes Agent.app/Contents/MacOS/Hermes Agent',
-      userDataDir: '/Users/u/Library/Application Support/Hermes Agent',
+      execPath: '/Volumes/Turing Agent/Turing Agent.app/Contents/MacOS/Turing Agent',
+      userDataDir: '/Users/u/Library/Application Support/Turing Agent',
       appVersion: '0.25.0',
       env: {},
-      argv: ['Hermes Agent'],
+      argv: ['Turing Agent'],
       access: () => {
         throw Object.assign(new Error('read-only file system'), { code: 'EROFS' })
       },
-      exists: (target: string) => target === '/Applications/Hermes Agent.app'
+      exists: (target: string) => target === '/Applications/Turing Agent.app'
     }
 
     // Newer DMG (0.25.0 > 0.24.0) -> handoff!
@@ -115,7 +115,7 @@ describe('shouldAttemptSecondaryBundleHandoff', () => {
       execPath: '/tmp/.mount_HermesNew/hermes-desktop',
       userDataDir: '/home/u/.config/hermes-desktop',
       appVersion: '0.25.0',
-      env: { APPDIR: '/tmp/.mount_HermesNew', APPIMAGE: '/home/u/Downloads/Hermes-0.25.0.AppImage' },
+      env: { APPDIR: '/tmp/.mount_HermesNew', APPIMAGE: '/home/u/Downloads/Turing-0.25.0.AppImage' },
       argv: ['hermes-desktop'],
       readLockPid: () => 4242
     }
@@ -123,14 +123,14 @@ describe('shouldAttemptSecondaryBundleHandoff', () => {
     expect(
       shouldAttemptSecondaryBundleHandoff({
         ...base,
-        readProcessAppImage: () => '/home/u/Apps/Hermes.AppImage'
+        readProcessAppImage: () => '/home/u/Apps/Turing.AppImage'
       })
     ).toBe(true)
 
     expect(
       shouldAttemptSecondaryBundleHandoff({
         ...base,
-        readProcessAppImage: () => '/home/u/Downloads/Hermes-0.25.0.AppImage'
+        readProcessAppImage: () => '/home/u/Downloads/Turing-0.25.0.AppImage'
       })
     ).toBe(false)
   })
@@ -222,35 +222,35 @@ describe('refreshLinuxBundledGatewayService', () => {
 describe('filterMacBundlePidsFromPsComm', () => {
   it('matches only processes executing inside the target .app bundle and ignores argv mentions', () => {
     const psOutput = [
-      '  101 /Applications/Hermes Agent.app/Contents/MacOS/Hermes Agent',
-      '  102 /Applications/Hermes Agent.app/Contents/Frameworks/Hermes Agent Helper.app/Contents/MacOS/Hermes Agent Helper',
+      '  101 /Applications/Turing Agent.app/Contents/MacOS/Turing Agent',
+      '  102 /Applications/Turing Agent.app/Contents/Frameworks/Turing Agent Helper.app/Contents/MacOS/Turing Agent Helper',
       '  202 /usr/bin/vim',
       '  303 /bin/zsh',
-      '  404 /Applications/Hermes Agent.app/Contents/MacOS/Hermes Agent'
+      '  404 /Applications/Turing Agent.app/Contents/MacOS/Turing Agent'
     ].join('\n')
 
-    expect(filterMacBundlePidsFromPsComm(psOutput, '/Applications/Hermes Agent.app', 404)).toEqual([101, 102])
+    expect(filterMacBundlePidsFromPsComm(psOutput, '/Applications/Turing Agent.app', 404)).toEqual([101, 102])
   })
 
   it('ignores detached runtimes executing from the bundle payload, such as the gateway Python', () => {
     const psOutput = [
-      '  101 /Applications/Hermes Agent.app/Contents/MacOS/Hermes Agent',
-      '  102 /Applications/Hermes Agent.app/Contents/Frameworks/Hermes Agent Helper (Renderer).app/Contents/MacOS/Hermes Agent Helper (Renderer)',
-      '  103 /Applications/Hermes Agent.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler',
-      ' 1357 /Applications/Hermes Agent.app/Contents/Resources/agent-payload/tools/python-3.14.9+20261021-darwin-arm64/bin/python3',
-      ' 1358 /Applications/Hermes Agent.app/Contents/Resources/agent-payload/tools/uv-0.13.5-darwin-arm64/uv',
-      ' 7125 /Volumes/Hermes Agent Installer/Hermes Agent.app/Contents/MacOS/Hermes Agent',
-      ' 7200 /Applications/Hermes Agent.app.old/Contents/MacOS/Hermes Agent'
+      '  101 /Applications/Turing Agent.app/Contents/MacOS/Turing Agent',
+      '  102 /Applications/Turing Agent.app/Contents/Frameworks/Turing Agent Helper (Renderer).app/Contents/MacOS/Turing Agent Helper (Renderer)',
+      '  103 /Applications/Turing Agent.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler',
+      ' 1357 /Applications/Turing Agent.app/Contents/Resources/agent-payload/tools/python-3.14.9+20261021-darwin-arm64/bin/python3',
+      ' 1358 /Applications/Turing Agent.app/Contents/Resources/agent-payload/tools/uv-0.13.5-darwin-arm64/uv',
+      ' 7125 /Volumes/Turing Agent Installer/Turing Agent.app/Contents/MacOS/Turing Agent',
+      ' 7200 /Applications/Turing Agent.app.old/Contents/MacOS/Turing Agent'
     ].join('\n')
 
-    expect(filterMacBundlePidsFromPsComm(psOutput, '/Applications/Hermes Agent.app', 7125)).toEqual([101, 102, 103])
+    expect(filterMacBundlePidsFromPsComm(psOutput, '/Applications/Turing Agent.app', 7125)).toEqual([101, 102, 103])
   })
 })
 
 describe('isDurablePayloadForPlan and buildBundleMigrationCliArgs', () => {
   it('rejects a FUSE-mount fallback path when an AppImage payload copy plan applies', () => {
     const plan = {
-      appimage: '/home/u/Apps/Hermes.AppImage',
+      appimage: '/home/u/Apps/Turing.AppImage',
       source: '/tmp/.mount_Hermes/resources/agent-payload',
       root: '/home/u/.local/share/hermes/bundles',
       key: '0.25.0-abc'
@@ -260,7 +260,7 @@ describe('isDurablePayloadForPlan and buildBundleMigrationCliArgs', () => {
     expect(
       isDurablePayloadForPlan('/home/u/.local/share/hermes/bundles/0.25.0-abc/agent-payload', plan, 'linux')
     ).toBe(true)
-    expect(isDurablePayloadForPlan('/Applications/Hermes.app/Contents/Resources/agent-payload', null, 'darwin')).toBe(
+    expect(isDurablePayloadForPlan('/Applications/Turing.app/Contents/Resources/agent-payload', null, 'darwin')).toBe(
       true
     )
 
@@ -288,7 +288,7 @@ describe('isDurablePayloadForPlan and buildBundleMigrationCliArgs', () => {
     fs.writeFileSync(unitFile, `[Service]\nExecStart=${oldStableDir}/agent-payload/bin/hermes\n`, 'utf8')
 
     const plan = {
-      appimage: '/home/u/Apps/Hermes.AppImage',
+      appimage: '/home/u/Apps/Turing.AppImage',
       source: '/tmp/.mount_Hermes/resources/agent-payload',
       root: bundlesRoot,
       key: '0.25.0-stable'
@@ -330,7 +330,7 @@ describe('isDurablePayloadForPlan and buildBundleMigrationCliArgs', () => {
   it('builds consistent inspect and migrate CLI flag lists', () => {
     expect(
       buildBundleMigrationCliArgs('inspect', {
-        runningAppPath: '/Apps/Hermes.AppImage',
+        runningAppPath: '/Apps/Turing.AppImage',
         bundleVersion: '0.25.0',
         bundleCommit: 'deadbeef',
         bundleCommitDate: 1700000000
@@ -339,7 +339,7 @@ describe('isDurablePayloadForPlan and buildBundleMigrationCliArgs', () => {
       'inspect',
       '--json',
       '--running-app-path',
-      '/Apps/Hermes.AppImage',
+      '/Apps/Turing.AppImage',
       '--bundle-version',
       '0.25.0',
       '--bundle-commit',
@@ -369,7 +369,7 @@ describe('isDurablePayloadForPlan and buildBundleMigrationCliArgs', () => {
     expect(
       buildBundleMigrationCliArgs('migrate', {
         sourceRoot: '/home/u/.hermes/hermes-agent',
-        runningAppPath: 'C:\\Program Files\\Hermes\\Hermes.exe',
+        runningAppPath: 'C:\\Program Files\\Turing\\Turing.exe',
         keepCheckout: false,
         forceStop: true,
         repairDanglingShims: true
@@ -379,7 +379,7 @@ describe('isDurablePayloadForPlan and buildBundleMigrationCliArgs', () => {
       '--yes',
       '--json',
       '--running-app-path',
-      'C:\\Program Files\\Hermes\\Hermes.exe',
+      'C:\\Program Files\\Turing\\Turing.exe',
       '--keep-checkout',
       '--repair-dangling-shims'
     ])

@@ -166,10 +166,10 @@ def _store_executor() -> ThreadPoolExecutor:
 
 @contextmanager
 def _home_bound(home: Path) -> Generator[None, None, None]:
-    """``home`` as the current Hermes home while a store opens, so the opening reads that profile's configuration
+    """``home`` as the current Turing home while a store opens, so the opening reads that profile's configuration
     (``database.*`` connection settings among it), as main's open under the served profile's scope does. A folder
     without a ``config.yaml`` has no settings of its own and is left unbound: reading the configuration under a
-    bound home sets that folder up as a Hermes home (``sessions/``, ``logs/``, ``SOUL.md`` and the rest). Only the
+    bound home sets that folder up as a Turing home (``sessions/``, ``logs/``, ``SOUL.md`` and the rest). Only the
     home moves: a bound scope, its secrets and its terminal policy stay the caller's."""
     from hermes_constants import get_hermes_home, hermes_home_key
     from hermes_scope import push_state

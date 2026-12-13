@@ -1,4 +1,4 @@
-# Sourced, never executed: how a POSIX shell gets the Hermes dev environment.
+# Sourced, never executed: how a POSIX shell gets the Turing dev environment.
 # `activate` (interactive, reversible) and `scripts/run-in-hermes-env` (a child
 # process, one-way) both build on it; neither owns any of it.
 #
@@ -120,7 +120,7 @@ hermes_ensure_env() {
     # An ordinary git command must not bootstrap into the implicit user home.
     if [[ ${__HERMES_GIT_HOOK:-} == 1 ]] &&
        [[ ${HERMES_HOME:-} != *[![:space:]]* || ${HERMES_RUNTIME_DIR:-} != *[![:space:]]* ]]; then
-        echo "git hook needs the Hermes dev environment: run 'source ./activate' at the checkout root, then retry" >&2
+        echo "git hook needs the Turing dev environment: run 'source ./activate' at the checkout root, then retry" >&2
         return 1
     fi
     hermes_sync "$repo" || {

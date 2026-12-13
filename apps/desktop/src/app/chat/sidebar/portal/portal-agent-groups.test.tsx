@@ -1272,8 +1272,8 @@ it('HADESK-439: merges null and local into one device heading and keeps DOM node
     label,
     profile
   })
-  const nullDefault = localRow(null, 'default', 'Hermes')
-  const localDefault = localRow('local', 'default', 'Hermes')
+  const nullDefault = localRow(null, 'default', 'Turing')
+  const localDefault = localRow('local', 'default', 'Turing')
   const localOps = localRow('local', 'ops', 'Ops')
 
   const onToggle = vi.fn()

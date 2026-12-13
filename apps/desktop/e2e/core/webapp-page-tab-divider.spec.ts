@@ -11,7 +11,7 @@ const GUIDANCE = {
   usageStatsOffer: 'cleared'
 } as const
 
-const PAGES = ['Connections', 'Hermes Market', 'Library'] as const
+const PAGES = ['Connections', 'Turing Market', 'Library'] as const
 const VIEWPORT = { height: 1000, width: 1600 }
 
 type Scrollbars = 'classic' | 'overlay'

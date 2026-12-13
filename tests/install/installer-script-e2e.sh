@@ -216,10 +216,10 @@ assert_desktop_artifact() {
   local found=""
   local cand
   for cand in \
-    "$release_dir/linux-unpacked/Hermes" \
+    "$release_dir/linux-unpacked/Turing" \
     "$release_dir/linux-unpacked/hermes" \
-    "$release_dir/mac-arm64/Hermes.app" \
-    "$release_dir/mac/Hermes.app"; do
+    "$release_dir/mac-arm64/Turing.app" \
+    "$release_dir/mac/Turing.app"; do
     if [ -x "$cand" ] || [ -d "$cand" ]; then
       found="$cand"
       break
@@ -366,9 +366,9 @@ desktop_checkpoint old "$OLD_SHA" "$INSTALL_METHOD"
 # Produce the user's own state through the ordinary CLI, then snapshot what
 # must survive. Done as late as possible before the update so the window
 # verify() covers contains only the upgrade.
-HERMES="$(source_hermes "$INSTALL_DIR")" || fail "no installed command to drive"
-source_build_env pin_source_main_channel "$HERMES" || fail "could not record the main update channel"
-source_build_env user_state_produce "$HERMES"
+TURING="$(source_hermes "$INSTALL_DIR")" || fail "no installed command to drive"
+source_build_env pin_source_main_channel "$TURING" || fail "could not record the main update channel"
+source_build_env user_state_produce "$TURING"
 user_state_before_upgrade
 assert_redirect_is_transport_only
 # Configure the provider LAST, immediately before the snapshot. The steps above
@@ -435,9 +435,9 @@ case "$UPDATE_METHOD" in
     # `--yes` reaches the update subcommand only in later releases, and
     # argparse rejects the whole invocation when it does not exist. Ask the
     # installed hermes; older ones read the prompt from stdin, so close it.
-    HERMES="$(source_hermes "$INSTALL_DIR")" || fail "no installed update command"
-    help="$(source_build_env "$HERMES" update --help 2>&1)" || fail "installed update --help failed: $help"
-    build_source_update_command "$HERMES" "$help"
+    TURING="$(source_hermes "$INSTALL_DIR")" || fail "no installed update command"
+    help="$(source_build_env "$TURING" update --help 2>&1)" || fail "installed update --help failed: $help"
+    build_source_update_command "$TURING" "$help"
     rc=0
     (cd "$INSTALL_DIR" && source_build_env "${update_cmd[@]}" < /dev/null 2>&1 | ts_prefix > "$LOG_DIR/update.log") || rc=$?
     log_group "hermes update transcript" "$LOG_DIR/update.log"
@@ -461,7 +461,7 @@ case "$UPDATE_METHOD" in
     # _electron.launch. Everything before the spawn (build, stamps, sandbox
     # fixup) runs for real in the installed code.
     EXPECT_DESKTOP=present
-    HERMES="$(source_hermes "$INSTALL_DIR")" || fail "no installed desktop command"
+    TURING="$(source_hermes "$INSTALL_DIR")" || fail "no installed desktop command"
     accept_installer_marker "$INSTALL_DIR" \
       || fail "installed source has changes other than the generated install marker"
     ASSETS="$REPO_ROOT/tests/install/e2e-assets"
@@ -483,18 +483,18 @@ case "$UPDATE_METHOD" in
 
     step "capturing the hermes desktop launch spec (build runs for real)"
     rc=0
-    if [ "$HERMES" = "$INSTALL_DIR/.hermes/bin/hermes" ]; then
+    if [ "$TURING" = "$INSTALL_DIR/.hermes/bin/hermes" ]; then
       # The PM launcher uses -I: PYTHONPATH/sitecustomize cannot reach it.
       # Ask the installed launcher for its own isolated command, then inject
       # the driver hook into that command without changing product code.
       (cd "$INSTALL_DIR" && source_build_env python3 -I "$ASSETS/launch-capture/pm-launch.py" \
-        "$HERMES" "$SPEC" < /dev/null 2>&1 | ts_prefix > "$LOG_DIR/desktop-launch-capture.log") || rc=$?
+        "$TURING" "$SPEC" < /dev/null 2>&1 | ts_prefix > "$LOG_DIR/desktop-launch-capture.log") || rc=$?
     else
       # Pre-PM console scripts load sitecustomize from PYTHONPATH.
       (cd "$INSTALL_DIR" && \
         PYTHONPATH="$ASSETS/launch-capture${PYTHONPATH:+:$PYTHONPATH}" \
         HERMES_E2E_CAPTURE_LAUNCH="$SPEC" \
-        source_build_env "$HERMES" desktop < /dev/null 2>&1 | ts_prefix > "$LOG_DIR/desktop-launch-capture.log") || rc=$?
+        source_build_env "$TURING" desktop < /dev/null 2>&1 | ts_prefix > "$LOG_DIR/desktop-launch-capture.log") || rc=$?
     fi
     log_group "hermes desktop (launch capture) transcript" "$LOG_DIR/desktop-launch-capture.log"
     [ "$rc" -eq 0 ] || fail "hermes desktop exited $rc during launch capture; transcript above"

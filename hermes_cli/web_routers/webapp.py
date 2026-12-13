@@ -172,7 +172,7 @@ def mint_socket_ticket(identity: dict, socket: str, *, session_token: str | None
     *profile_home* the socket it opens answers for that profile (``chat_ws.gateway_ws`` /
     ``PluginApiWebSocketGate``). With *plugin* it opens only that plugin's namespace; with
     *connection_id* and *remote_profile* a plugin-scoped relay ticket binds both the saved gateway
-    and its remote profile selector. *portal_token* (a relay ticket on a Hermes Cloud machine: the
+    and its remote profile selector. *portal_token* (a relay ticket on a Turing Cloud machine: the
     viewer's Portal sign-in, ``passes.actor_of``) stays server-side with the ticket, so the relayed
     socket mints its machine pass for that viewer."""
     from hermes_cli.browser_credential import generation_of
@@ -199,7 +199,7 @@ def mint_socket_ticket(identity: dict, socket: str, *, session_token: str | None
 
 def _relay_portal_token(request: Request, socket: str) -> str | None:
     """The viewer's Portal sign-in a relay ticket keeps (``passes.actor_of``); None for any other
-    socket, or off a Hermes Cloud machine."""
+    socket, or off a Turing Cloud machine."""
     from hermes_cli.cloud_agents.passes import actor_of
 
     return (actor_of(getattr(request.state, "session", None)) or None) if socket == RELAY_SOCKET else None
@@ -397,7 +397,7 @@ async def redeem_window_ticket(request: Request):
         raise HTTPException(403, "Webapp window handoff requires a same-origin request")
     # Keep the unauthenticated exchange body-free; never parse an arbitrary
     # JSON/multipart payload just to extract a fixed-size capability.
-    ticket = request.headers.get("X-Hermes-Window-Ticket", "")
+    ticket = request.headers.get("X-Turing-Window-Ticket", "")
     with _ticket_lock:
         tickets = getattr(request.app.state, "webapp_window_tickets", {})
         entry = tickets.get(ticket)
@@ -426,14 +426,14 @@ if (!/^[A-Za-z0-9_-]{43}$/.test(ticket)) {
   fail();
 } else {
   fetch(`${basePath}/webapp/window-session`, {
-    method: 'POST', credentials: 'same-origin', headers: {'X-Hermes-Window-Ticket': ticket}
+    method: 'POST', credentials: 'same-origin', headers: {'X-Turing-Window-Ticket': ticket}
   }).then(response => response.ok ? response.json() : Promise.reject()).then(({token}) => {
     // Any value the backend accepts: a provisioned token (HERMES_DASHBOARD_SESSION_TOKEN) has no fixed form.
     if (typeof token !== 'string' || !token) throw new Error();
     try {
       sessionStorage.setItem(`hermes.webapp.session.v1:${JSON.stringify([location.origin, basePath])}`, token);
     } catch {
-      show('This browser does not let Hermes keep its sign-in in this tab. Allow site data for this '
+      show('This browser does not let Turing keep its sign-in in this tab. Allow site data for this '
         + 'address, then run __COMMAND__ again.');
       return;
     }
@@ -473,7 +473,7 @@ async def launch_page(request: Request):
 
     _require_private_webapp(request)
     command = "hermes webapp" if surface(request.app.state) == "webapp" else "hermes dashboard"
-    return _handoff_page(request, "Opening Hermes", "Opening Hermes…", _LAUNCH_SCRIPT.replace("__COMMAND__", command))
+    return _handoff_page(request, "Opening Turing", "Opening Turing…", _LAUNCH_SCRIPT.replace("__COMMAND__", command))
 
 
 # No credential appears in this public page or in its URL. The fragment
@@ -485,7 +485,7 @@ history.replaceState(null, '', location.pathname);
 const id = params.get('channel') || '';
 const status = document.getElementById('status');
 if (!/^[a-f0-9-]{36}$/.test(id)) {
-  status.textContent = 'Open this window from an authorized Hermes Webapp tab.';
+  status.textContent = 'Open this window from an authorized Turing Webapp tab.';
 } else {
   const channel = new BroadcastChannel(`hermes.webapp.window:${id}`);
   let receiving = false;
@@ -510,7 +510,7 @@ if (!/^[a-f0-9-]{36}$/.test(id)) {
     try {
       const response = await fetch(`${basePath}/webapp/window-session`, {
         method: 'POST', credentials: 'same-origin',
-        headers: {'X-Hermes-Window-Ticket': ticket}, signal: controller.signal
+        headers: {'X-Turing-Window-Ticket': ticket}, signal: controller.signal
       });
       if (!response.ok) throw new Error('Window authorization expired. Open a new window from the original tab.');
       const {token} = await response.json();
@@ -535,4 +535,4 @@ if (!/^[a-f0-9-]{36}$/.test(id)) {
 @router.get("/webapp/window")
 async def child_window_page(request: Request):
     _require_private_webapp(request)
-    return _handoff_page(request, "Opening Hermes", "Authorizing this Hermes window…", _WINDOW_SCRIPT)
+    return _handoff_page(request, "Opening Turing", "Authorizing this Turing window…", _WINDOW_SCRIPT)

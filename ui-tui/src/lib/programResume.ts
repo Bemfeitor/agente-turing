@@ -202,7 +202,7 @@ export const markProgramResumeReported = (): void => {
 
 export const isProgramResumeReported = (): boolean => reported
 
-// die() (/quit, Ctrl+C or Ctrl+D at an idle prompt) and a SIGINT: the user ended Hermes.
+// die() (/quit, Ctrl+C or Ctrl+D at an idle prompt) and a SIGINT: the user ended Turing.
 export const markProgramResumeUserQuit = (): void => {
   userQuit = true
 }

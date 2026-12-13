@@ -425,7 +425,7 @@ def set_multiplex_flag(cfg_path: Path, value: bool, write: Callable[[Path, dict]
     """Set ``gateway.multiplex_profiles`` in *cfg_path* through the config API (same read-guard +
     nested-set ``hermes config set`` uses; no raw YAML edits), published by *write*. The only writer of
     the key's bytes: the gateway's write and the backend move's replay of it (on a private copy, with a
-    writer that touches no Hermes home) must stay byte-identical."""
+    writer that touches no Turing home) must stay byte-identical."""
     user_config = require_readable_config_before_write(cfg_path)
     # A stale top-level alias would shadow the nested key the docs describe.
     user_config.pop("multiplex_profiles", None)
@@ -435,7 +435,7 @@ def set_multiplex_flag(cfg_path: Path, value: bool, write: Callable[[Path, dict]
 
 def _write_multiplex_flag(default_home: Path, value: bool) -> None:
     """Set ``gateway.multiplex_profiles`` in the DEFAULT profile's config.yaml with the user-config writer
-    (Hermes home skeleton and write metrics included)."""
+    (Turing home skeleton and write metrics included)."""
     set_multiplex_flag(default_home / "config.yaml", value, _write_user_config)
 
 

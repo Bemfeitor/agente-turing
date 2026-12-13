@@ -343,7 +343,7 @@ def test_a_gateway_start_waits_one_bounded_budget_for_another_installer(standin,
     assert len(waits) == 2 and sum(waits) <= 4.0, f"each row waited its own budget: {waits}"
     assert result == [False] and calls == []
     notices = lcm.claim_kept_notices()
-    assert any("another Hermes process is still installing plugins" in n for n in notices), notices
+    assert any("another Turing process is still installing plugins" in n for n in notices), notices
 
 
 @pytest.mark.parametrize("gate", ["env", "config"])

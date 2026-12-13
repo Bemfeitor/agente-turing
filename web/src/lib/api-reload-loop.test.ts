@@ -24,7 +24,7 @@ function stubBackend(validToken: () => string | null) {
     "fetch",
     vi.fn<typeof fetch>(async (input, init) => {
       const open = String(input).includes("/api/status");
-      const sent = new Headers(init?.headers).get("X-Hermes-Session-Token");
+      const sent = new Headers(init?.headers).get("X-Turing-Session-Token");
       const ok = open || (sent !== null && sent === validToken());
       return new Response(JSON.stringify(ok ? { ok: true } : { detail: "Unauthorized" }), {
         headers: { "Content-Type": "application/json" },

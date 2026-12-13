@@ -72,7 +72,7 @@ def test_the_fleet_check_prints_main_s_text_and_starts_nothing(plan, monkeypatch
 
     assert _events == []
     out = capsys.readouterr().out
-    assert "old Hermes backend" not in out
+    assert "old Turing backend" not in out
     assert out == _MAIN_OUTPUT
 
 

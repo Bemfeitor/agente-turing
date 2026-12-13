@@ -146,9 +146,9 @@ def test_prefetch_warms_the_staged_archive_objects_and_never_fails_the_release(m
         calls.append(request)
         return {"id": "job"}
 
-    assert cdn77.prefetch("rc.2-v1.0.2", ["apps/desktop/release/Hermes 1.0.msixbundle"], send=send) == 1
+    assert cdn77.prefetch("rc.2-v1.0.2", ["apps/desktop/release/Turing 1.0.msixbundle"], send=send) == 1
     assert calls[0].full_url == "https://api.cdn77.com/v3/cdn/42/job/prefetch"
-    assert json.loads(calls[0].data) == {"paths": ["/releases/tag/rc.2-v1.0.2/Hermes%201.0.msixbundle"]}
+    assert json.loads(calls[0].data) == {"paths": ["/releases/tag/rc.2-v1.0.2/Turing%201.0.msixbundle"]}
 
     def rejected(request):
         raise http_error(403)

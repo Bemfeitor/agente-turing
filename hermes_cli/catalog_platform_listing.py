@@ -4,7 +4,7 @@
 Messaging page list the same rows and install a pick through the same path: the catalog install
 ``hermes plugins install <name>`` uses (pinned commit, kill list, security scan), then enable, so
 the platform is configurable the moment the install returns. Only supported entries are offered
-here (``official`` / ``verified`` tiers); community platforms, Hermes Labs ones among them (built by
+here (``official`` / ``verified`` tiers); community platforms, Turing Labs ones among them (built by
 Nous Research, unsupported, possibly out of date), stay in the plugin browser, where their status
 is the first thing shown.
 
@@ -28,7 +28,7 @@ _TIER_BADGES: dict[str, Badge] = {"official": "official", "verified": "verified"
 # Why a row cannot install, keyed by the reason code the surfaces translate.
 LAZY_OFF = "lazy_installs_off"
 BLOCKED_SENTENCES = {
-    LAZY_OFF: "security.allow_lazy_installs is off, so Hermes does not install plugins from setup.",
+    LAZY_OFF: "security.allow_lazy_installs is off, so Turing does not install plugins from setup.",
 }
 
 
@@ -127,7 +127,7 @@ def _runs_here(entry: Any) -> bool:
 
 def available_catalog_platforms(provided: Optional[Collection[str]] = None) -> list[CatalogPlatform]:
     """Catalog ``category: platform`` entries this list offers that nothing loaded provides, sorted by
-    title. A removed (kill-listed) entry, one for another OS or one this Hermes is too old for is left
+    title. A removed (kill-listed) entry, one for another OS or one this Turing is too old for is left
     out: its install would be refused, and so is an entry installed and enabled here that this process
     has not loaded (:func:`installed_catalog_names`). Never raises; an unreadable catalog lists nothing."""
     from hermes_cli.default_plugins import fetch_allowed
@@ -165,7 +165,7 @@ def platforms_of(plugin_name: str) -> list[str]:
 def install_catalog_platform(name: str) -> dict[str, Any]:
     """Install and enable catalog platform *name* into the bound home. ``{"ok": True, "plugin_name",
     "platforms": [ids], "warnings"}`` on success; else ``{"ok": False, "error", "install_command"}``.
-    Only a row :func:`available_catalog_platforms` offers installs: a community (Hermes Labs included)
+    Only a row :func:`available_catalog_platforms` offers installs: a community (Turing Labs included)
     or unknown name is refused here, never installed past the list's tier rule."""
     from hermes_cli.left_core_migration.migrate import _first_cause
     from hermes_cli.plugins_cmd_install import dashboard_install_plugin
@@ -199,6 +199,6 @@ def _already_installed(name: str) -> Optional[dict[str, Any]]:
     target = _catalog_installed_dir(name)
     plugin_name = str((_read_manifest(target).get("name") if target else None) or name)
     platforms = platforms_of(plugin_name)
-    warnings = [] if platforms else [f"{plugin_name} is installed; restart Hermes to load it in this window."]
+    warnings = [] if platforms else [f"{plugin_name} is installed; restart Turing to load it in this window."]
     return {"ok": True, "plugin_name": plugin_name, "platforms": platforms, "warnings": warnings,
             "already_installed": True}

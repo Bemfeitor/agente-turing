@@ -1,4 +1,4 @@
-"""A sed -i of Hermes's own config.yaml is gated whichever way the shell spells HERMES_HOME (#144033).
+"""A sed -i of Turing's own config.yaml is gated whichever way the shell spells HERMES_HOME (#144033).
 
 The home fold knew only the absolute native path. On Windows the default home is
 ``%LOCALAPPDATA%\\hermes``, and the agent's Git Bash terminal writes that file as
@@ -81,7 +81,7 @@ class TestPathBelowCaseFold:
 
 
 class TestUnrelatedPathsStaySafe:
-    """Folding a spelling must not turn a sibling config.yaml into Hermes's own policy file."""
+    """Folding a spelling must not turn a sibling config.yaml into Turing's own policy file."""
 
     @pytest.mark.parametrize("target", [
         "/c/Users/tester/projects/app/config.yaml",

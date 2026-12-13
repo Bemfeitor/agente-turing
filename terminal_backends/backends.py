@@ -122,7 +122,7 @@ def _modal_unavailable_reason(modal_state: dict[str, Any]) -> tuple[str, str]:
         missing = "no direct Modal credentials/config were found"
         if serves_routed_profile():
             missing = ("this profile does not set both MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (the ~/.modal.toml "
-                       "login serves only a single-profile Hermes)")
+                       "login serves only a single-profile Turing)")
         return (f"Modal backend selected with TERMINAL_MODAL_MODE=direct, but {missing}. "
                 f"Configure Modal or choose TERMINAL_MODAL_MODE={'managed/auto' if managed else 'auto'}.",
                 f"Modal backend is configured for direct mode, but {missing}.")
@@ -142,7 +142,7 @@ def _build_local_env(*, cwd, timeout, local_config=None, **_):
 def _build_docker_env(*, image, cwd, timeout, cc, task_id, host_cwd, **_):
     from tools.terminal_tool import (_docker_session_isolation_enabled, _has_isolation_overrides,
                                      _maybe_reap_docker_orphans)
-    # One-shot reaper for labeled containers orphaned by prior Hermes processes that died before
+    # One-shot reaper for labeled containers orphaned by prior Turing processes that died before
     # atexit (SIGKILL / OOM / closed terminal); ``terminal.docker_orphan_reaper: false`` disables it.
     _maybe_reap_docker_orphans(cc)
     # A session-keyed container must not outlive its session, so cross-process reuse/persist is
@@ -246,7 +246,7 @@ def _refuse_plugin_host_provider(provider, env_type) -> None:
         # sandbox nothing here could use or clean up.
         raise ValueError(
             f"terminal.backend is {env_type}, a plugin that runs in the plugin host (plugins.isolation: host), "
-            f"and the host cannot hand its environment to Hermes, so commands cannot run in it. Set "
+            f"and the host cannot hand its environment to Turing, so commands cannot run in it. Set "
             f"plugins.isolation: in_process to use this backend.")
 
 
@@ -351,7 +351,7 @@ def _create_environment(env_type: str, image: str, cwd: str, timeout: int,
 #   module=(find_spec name, log message when absent);  post(config) -> bool.
 def _check_vercel(config: dict[str, Any]) -> bool:
     """Runtime -> disk -> SDK -> auth. A routed profile needs its own full TOKEN/PROJECT_ID/TEAM_ID
-    triple, checked by the backend constructor's own rule; a single-profile Hermes accepts an OIDC
+    triple, checked by the backend constructor's own rule; a single-profile Turing accepts an OIDC
     token, else the full triple."""
     runtime = (config.get("vercel_runtime") or "").strip()
     disk = config.get("container_disk", 51200)

@@ -173,7 +173,7 @@ def test_oauth_start_returns_while_another_session_runs_a_long_tool(real_relay, 
     client = TestClient(app)
     try:
         response = _returns_promptly(lambda: client.post(
-            "/api/providers/oauth/openai-codex/start", headers={"X-Hermes-Session-Token": _SESSION_TOKEN},
+            "/api/providers/oauth/openai-codex/start", headers={"X-Turing-Session-Token": _SESSION_TOKEN},
         ))
     finally:
         with routes._oauth_sessions_lock:

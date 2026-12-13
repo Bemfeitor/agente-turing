@@ -1,4 +1,4 @@
-"""Slash command registry for the Hermes CLI and gateway.
+"""Slash command registry for the Turing CLI and gateway.
 
 Every consumer -- CLI help, gateway dispatch, Telegram BotCommands, Slack
 subcommand mapping, autocomplete -- derives from ``COMMAND_REGISTRY``. To add a
@@ -127,7 +127,7 @@ COMMAND_REGISTRY: list[CommandDef] = [
     CommandDef("stop", "Interrupt the running turn and stop this session's background subagents and processes",
                "Session",
                busy_policy="interrupt_then_dispatch", busy_handler="stop"),
-    CommandDef("discard", "Drop a turn lost when Hermes restarted so this chat's queue runs again", "Session",
+    CommandDef("discard", "Drop a turn lost when Turing restarted so this chat's queue runs again", "Session",
                busy_policy="dispatch", desktop="terminal"),
     CommandDef("pause", "Pause new work globally (emergency stop); '/pause off' resumes", "Session",
                args_hint="[reason | off]", busy_policy="dispatch"),
@@ -150,7 +150,7 @@ COMMAND_REGISTRY: list[CommandDef] = [
                busy_policy="dispatch", busy_handler="queue"),
     CommandDef("steer", "Inject a message after the next tool call without interrupting", "Session",
                aliases=("s",), args_hint="<prompt>", busy_policy="dispatch", busy_handler="steer"),
-    CommandDef("goal", "Set a standing goal Hermes works on across turns until achieved", "Session",
+    CommandDef("goal", "Set a standing goal Turing works on across turns until achieved", "Session",
                args_hint="[text | -- <text> | draft <text> | show | add <criterion> | remove <N|all> | subgoals | gate add <cmd> | pause | resume | clear | status | wait <pid> | unwait]",
                folded_hints=(("goal-add", "add <criterion>"), ("goal-add", "remove <N|all>"), ("goal-add", "subgoals")),
                argument_mode="mixed", busy_policy="dispatch", busy_handler="goal"),
@@ -225,9 +225,9 @@ COMMAND_REGISTRY: list[CommandDef] = [
     CommandDef("voice", "Toggle voice mode", "Configuration",
                args_hint="[on|off|tts|status]", subcommands=("on", "off", "tts", "status"),
                desktop="composer-voice"),
-    CommandDef("wake", "Toggle the 'Hey Hermes' wake word listener", "Configuration",
+    CommandDef("wake", "Toggle the 'Hey Turing's wake word listener", "Configuration",
                cli_only=True, args_hint="[on|off|status]", subcommands=("on", "off", "status")),
-    CommandDef("busy", "Control how messages behave while Hermes is working", "Configuration",
+    CommandDef("busy", "Control how messages behave while Turing is working", "Configuration",
                args_hint="[queue|steer|interrupt|status]",
                subcommands=("queue", "steer", "interrupt", "status"),
                busy_policy="dispatch", desktop="terminal"),
@@ -323,9 +323,9 @@ COMMAND_REGISTRY: list[CommandDef] = [
                cli_only=True, desktop="terminal"),
     CommandDef("image", "Attach a local image file for your next prompt", "Info",
                cli_only=True, args_hint="<path>", desktop="terminal"),
-    CommandDef("update", "Update Hermes Agent to the latest version", "Info",
+    CommandDef("update", "Update Turing Agent to the latest version", "Info",
                busy_policy="dispatch", desktop="terminal"),
-    CommandDef("version", "Show Hermes Agent version", "Info", aliases=("v",),
+    CommandDef("version", "Show Turing Agent version", "Info", aliases=("v",),
                busy_policy="dispatch", execute="version"),
     CommandDef("debug", "Debug report (versions, config keys, error counts; no log text): shows the privacy notice; /debug upload shares links",
                "Info",

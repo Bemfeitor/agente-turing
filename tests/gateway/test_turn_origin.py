@@ -1,4 +1,4 @@
-"""``turn_origin()`` names a Hermes producer only where that producer said so.
+"""``turn_origin()`` names a Turing producer only where that producer said so.
 
 Execution trust (``internal``) is not an origin: a Bot Chat delivery, a restart's resume of a
 person's interrupted turn and a late /steer drained after a wake all run ``internal`` or under a

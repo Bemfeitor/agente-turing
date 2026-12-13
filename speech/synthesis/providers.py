@@ -340,7 +340,7 @@ def _generate_xai_tts(text: str, output_path: str, tts_config: dict[str, Any]) -
         payload["text_normalization"] = True
     response = _post_json(f"{base_url}/tts", payload, {
         "Authorization": f"Bearer {api_key}", "Content-Type": "application/json",
-        "User-Agent": hermes_user_agent("Hermes-Agent")})
+        "User-Agent": hermes_user_agent("Turing-Agent")})
     response.raise_for_status()
     return _write_bytes(output_path, _read_tts_response_bytes(response, label="xAI TTS"))
 

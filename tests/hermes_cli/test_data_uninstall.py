@@ -72,7 +72,7 @@ def test_data_only_reports_a_failed_removal(layout, monkeypatch, capsys):
         uninstall.run_data_uninstall(SimpleNamespace(yes=True, dry_run=False))
     assert failure.value.code != 0
     output = capsys.readouterr().out
-    assert "Hermes data removed" not in output
+    assert "Turing data removed" not in output
     assert str(home / "sessions") in output
     assert all(path.exists() for path in witnesses)
 
@@ -102,7 +102,7 @@ def test_directory_replaced_with_a_link_does_not_expand_removal(layout, tmp_path
     foreign = tmp_path / "foreign"
     foreign.mkdir()
     witness = foreign / "notes.txt"
-    witness.write_text("not Hermes data", encoding="utf-8")
+    witness.write_text("not Turing data", encoding="utf-8")
     probe = tmp_path / "symlink-probe"
     try:
         probe.symlink_to(foreign, target_is_directory=True)
@@ -114,7 +114,7 @@ def test_directory_replaced_with_a_link_does_not_expand_removal(layout, tmp_path
     original.symlink_to(foreign, target_is_directory=True)
     _, failures = remove_data(plan)
     assert failures
-    assert witness.read_text(encoding="utf-8") == "not Hermes data"
+    assert witness.read_text(encoding="utf-8") == "not Turing data"
 
 
 def test_data_only_preserves_the_containing_bundled_application(layout, monkeypatch):
@@ -127,7 +127,7 @@ def test_data_only_preserves_the_containing_bundled_application(layout, monkeypa
     project = payload / "repo"
     project.mkdir(parents=True)
     (project / "install-stamp.json").write_text(json.dumps({"payload": "bundled"}), encoding="utf-8")
-    shell = app / "Hermes.exe"
+    shell = app / "Turing.exe"
     shell.write_bytes(b"retained app bytes")
     (payload / "venv").mkdir()
     manifest = payload / "manifest.json"
@@ -149,7 +149,7 @@ def test_data_only_keeps_sibling_appimage_bundle_copies(layout, monkeypatch):
 
     home, _, data = layout
     store = home / "bundles"
-    image = home.parent / "Applications" / "Hermes.AppImage"
+    image = home.parent / "Applications" / "Turing.AppImage"
     image.parent.mkdir(parents=True)
     image.write_bytes(b"\x7fELF\x02\x01\x01\x00AI\x02" + bytes(64))
     image.chmod(0o755)

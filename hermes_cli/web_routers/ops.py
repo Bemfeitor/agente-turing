@@ -656,7 +656,7 @@ async def download_dashboard_backup(archive: str, profile: Optional[str] = None)
 
 def _spawn_import(archive: str, force: bool, profile: Optional[str] = None, *, keep_host: bool = False,
                   messaging_off: bool = False, routines_paused: bool = False) -> dict:
-    """``hermes import``; ``keep_host`` (the Hermes Cloud transfer and its undo) also forces it,
+    """``hermes import``; ``keep_host`` (the Turing Cloud transfer and its undo) also forces it,
     ``messaging_off`` (the transfer only) brings the bots over switched off, and ``routines_paused``
     (the transfer only) brings the scheduled jobs over paused. The undo point the import
     takes is reported by ``/api/actions/import/status`` once it exists."""

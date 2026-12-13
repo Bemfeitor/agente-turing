@@ -134,7 +134,7 @@ class CLIChatTurnMixin:
         self._program_resume.sync(lambda: resume_argv(self._resumable_session_id(), "cli"), force=force)
 
     def _clear_program_resume(self) -> None:
-        """The user ended Hermes: remove this pane's OSC 7577 record."""
+        """The user ended Turing: remove this pane's OSC 7577 record."""
         self._program_resume.clear()
 
     # (state, msg) of the last finished turn; None = no outcome to show (fresh, early return, lost result).
@@ -145,7 +145,7 @@ class CLIChatTurnMixin:
 
     def _clear_program_status(self) -> None:
         """Quit: clear the record this CLI reported. idle/done/error outlive the process under the spec,
-        so without this a pane back at its shell keeps listing Hermes as an agent."""
+        so without this a pane back at its shell keeps listing Turing as an agent."""
         if self._program_status_closed:
             return
         self._program_status_closed = True
@@ -438,7 +438,7 @@ class CLIChatTurnMixin:
                     _cprint(answer_label())
                 if not turn.box_opened:
                     turn.box_opened = True
-                    label = " ☤ Hermes "
+                    label = " ☤ Turing "
                     if self.show_timestamps:
                         label = f"{label}{datetime.now().strftime(self.timestamp_format)} "
                     w = self._scrollback_box_width(getattr(self.console, "width", 80))
@@ -897,7 +897,7 @@ class CLIChatTurnMixin:
                 (self._stream_started and self._stream_box_opened) or _interrupted_streamed
             ) and not is_error_response
             modern = getattr(self, "_modern_layout", False)
-            # A gateway refusal is Hermes's own copy (quoted user text, a /discard line to copy):
+            # A gateway refusal is Turing's own copy (quoted user text, a /discard line to copy):
             # markdown stripping or rendering would rewrite the quote and merge the lines.
             mode = ("raw" if turn.result and turn.result.get("failure_reason") == "gateway_connection"
                     else self.final_response_markdown)
@@ -921,7 +921,7 @@ class CLIChatTurnMixin:
             # stays visible instead of scrolling away inside the response prose.
             _limit = (turn.result or {}).get("usage_limit") if turn.result else None
             if isinstance(_limit, dict):
-                # Usage-window plan: what to do next, in commands that always work here. Hermes never
+                # Usage-window plan: what to do next, in commands that always work here. Turing never
                 # switches on its own; the user picks.
                 try:
                     from agent.plan_limits import limit_next_steps_from_payload
@@ -956,19 +956,19 @@ class CLIChatTurnMixin:
 
 
 def print_reply_box(cli, response, *, mode=None):
-    """The settled reply in the active layout's answer box (``☤ Hermes``): a reply this terminal did
+    """The settled reply in the active layout's answer box (``☤ Turing``): a reply this terminal did
     not stream, its own or one another surface's turn produced (``gateway_tools_notify``)."""
     from cli import ChatConsole, _cprint, _maybe_remap_for_light_mode, _render_final_assistant_content
     mode = cli.final_response_markdown if mode is None else mode
     try:
         from hermes_cli.skin_engine import get_active_skin
         _skin = get_active_skin()
-        label = _skin.get_branding("response_label", "☤ Hermes")
+        label = _skin.get_branding("response_label", "☤ Turing")
         _resp_color = _maybe_remap_for_light_mode(_skin.get_color("response_border", "#CD7F32"))
         _resp_text = _maybe_remap_for_light_mode(_skin.get_color("banner_text", "#FFF8DC"))
     except Exception:
         logging.getLogger(__name__).debug("reply box skin unreadable; default colours", exc_info=True)
-        label = "☤ Hermes"
+        label = "☤ Turing"
         _resp_color = _maybe_remap_for_light_mode("#CD7F32")
         _resp_text = _maybe_remap_for_light_mode("#FFF8DC")
     if getattr(cli, "_modern_layout", False):

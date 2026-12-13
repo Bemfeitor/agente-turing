@@ -57,7 +57,7 @@ def _home_scope(home: _Optional[str | _Path]):
 
 
 def _expanded(home: _Optional[str | _Path]) -> _Optional[_Path]:
-    """*home* read the way Hermes reads a home path (``~`` and environment variables expanded), so
+    """*home* read the way Turing reads a home path (``~`` and environment variables expanded), so
     the existence check, the profile bind and the cron store all name one directory."""
     if home is None:
         return None
@@ -103,7 +103,7 @@ def ensure_named_job(
             f"job name must be non-empty with no leading or trailing whitespace, got {name!r}")
     home = _expanded(home)
     if home is not None and not home.is_dir():
-        raise FileNotFoundError(f"Hermes home does not exist: {home}")
+        raise FileNotFoundError(f"Turing home does not exist: {home}")
     with _home_scope(home):
         matches = [job for job in map(_normalize_job_record, load_jobs()) if job.get("name") == name]
         if len(matches) > 1:

@@ -621,7 +621,7 @@ def test_outside_the_module_home_the_root_copy_does_not_apply(entry, tmp_path, m
 @pytest.mark.parametrize("home", ["the other home", "a profile of the other home"])
 def test_a_link_left_at_the_module_home_does_not_pull_another_home_into_scope(entry, tmp_path, monkeypatch, capsys,
                                                                               home):
-    """The container can replace ``<stateDir>/.hermes`` with a link. A link naming another Hermes home (root's,
+    """The container can replace ``<stateDir>/.hermes`` with a link. A link naming another Turing home (root's,
     another user's) does not put that home in the root copy's scope: with no ``.container-mode`` of its own,
     its commands still run here, as before the root copy existed."""
     module_home = tmp_path / "var" / "lib" / "hermes" / ".hermes"
@@ -717,7 +717,7 @@ def test_outside_the_module_home_its_own_copy_and_markers_decide_as_before(entry
 
 @pytest.mark.platforms("posix")
 def test_in_the_module_home_a_run_elsewhere_marker_does_not_keep_the_command_here(entry, tmp_path, monkeypatch, capsys):
-    """Run-elsewhere markers live in the shared Hermes root, which the container can write. In the module's
+    """Run-elsewhere markers live in the shared Turing root, which the container can write. In the module's
     home a marker (here: the answer the marker lookup gives) does not make ``hermes`` a host command; it is
     still handed to the module's container."""
     from hermes_cli import profiles_run_elsewhere

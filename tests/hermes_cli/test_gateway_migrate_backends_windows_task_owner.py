@@ -91,7 +91,7 @@ def test_a_home_named_in_the_task_definition_itself_is_no_proof(tmp_path, task, 
     """Only a launcher the task starts says whose home it runs: text in the task's XML (a description, an
     argument) is not read as the home."""
     xml = (f'<Task><RegistrationInfo><Description>HERMES_HOME={tmp_path / "mine"}\r\n</Description></RegistrationInfo>'
-           '<Actions><Exec><Command>C:\\Hermes\\hermes.exe</Command></Exec></Actions></Task>')
+           '<Actions><Exec><Command>C:\\Turing\\hermes.exe</Command></Exec></Actions></Task>')
     monkeypatch.setattr(w, "_query_scheduled_task_xml", lambda name: xml)
     assert gw.foreign_task(tmp_path / "mine") is not None
 
@@ -188,7 +188,7 @@ def test_another_homes_task_is_never_ended(tmp_path, task, monkeypatch, verb):
     task["home"] = tmp_path / "other"
     monkeypatch.setattr(w, "_hermes_home", lambda: tmp_path / "mine")
     monkeypatch.setattr(w, "stop", lambda: pytest.fail("another home's task was ended"))
-    with pytest.raises(RuntimeError, match="another Hermes home"):
+    with pytest.raises(RuntimeError, match="another Turing home"):
         gw.gateway_verb(verb)
 
 

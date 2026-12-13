@@ -80,7 +80,7 @@ def warn_stale_system_unit_left_running(svc_name: str, unit_home: str) -> None:
     # sudo normally drops HERMES_HOME, and the home names the unit (hashed service names): pin it.
     home_arg = f"env HERMES_HOME={shlex.quote(unit_home)} " if unit_home else ""
     print(
-        f"  ⚠ {svc_name} launches a different command than this Hermes install generates, and this\n"
+        f"  ⚠ {svc_name} launches a different command than this Turing install generates, and this\n"
         f"    non-root update cannot rewrite /etc/systemd/system. Restarting it could boot the previous\n"
         f"    interpreter against the new dependencies, so this update did not restart it.\n"
         f"    Refresh and restart it as root:\n"

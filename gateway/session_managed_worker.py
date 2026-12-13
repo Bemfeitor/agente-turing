@@ -74,7 +74,7 @@ def _bootstrap(authority, ref, row, policy, scope, text=None):
     # the admission's one-shot flags, the route's YOLO as of now (never the frozen launch flag) and
     # the committed surface (HUD / live voice / voice turn) when admission recorded one.
     # A Kanban card's turn is the dispatcher's: finite (a card admitted before cards were finite keeps
-    # its committed payload) and never a person's; a `chat -q` a Hermes turn ran says so itself.
+    # its committed payload) and never a person's; a `chat -q` a Turing turn ran says so itself.
     card = policy.kanban_json is not None
     request = dict(json.loads(policy.request_json), turn_v1={
         'finite': row['payload'].get('finite', False) or card, 'unattended': row['payload'].get('unattended') is True,
@@ -467,7 +467,7 @@ def _launch_env_only_credentials(home, env):
     (``launch_secret_scope``: systemd ``Environment=`` / ``op run`` keys with no ``.env`` line) that
     the scrub removed from *env* — the same mapping the owner's own ``get_secret`` reads for this
     profile. Credential names only: non-credential names the constructor removed on purpose
-    (unbound session context, venv markers) stay removed, and Hermes-internal secrets
+    (unbound session context, venv markers) stay removed, and Turing-internal secrets
     (``AUXILIARY_*_API_KEY``, relay auth) never reach a child. Only the launch home's worker calls
     this; a routed home's worker sees its own files only."""
     from terminal_backends.local import _scrub_credentials

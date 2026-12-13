@@ -1,15 +1,15 @@
 ---
 title: "QQ Bot"
-description: "QQ Bot 已移出 Hermes 核心，改为默认安装的官方 qqbot 插件"
+description: "QQ Bot 已移出 Turing 核心，改为默认安装的官方 qqbot 插件"
 ---
 
 # QQ Bot
 
-[QQ Bot](https://q.qq.com) 网关平台（官方 QQ Bot API v2：私聊（C2C）、群组 @-提及、频道及直接消息、语音转写）已不再属于 Hermes 核心，而是作为 [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/qqbot) 中的官方 `qqbot` 插件发布，由 Nous Research 维护，完整的配置指南见插件仓库。
+[QQ Bot](https://q.qq.com) 网关平台（官方 QQ Bot API v2：私聊（C2C）、群组 @-提及、频道及直接消息、语音转写）已不再属于 Turing 核心，而是作为 [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/qqbot) 中的官方 `qqbot` 插件发布，由 Nous Research 维护，完整的配置指南见插件仓库。
 
 ## 安装
 
-无需任何操作：每个 Hermes home 都会自动安装 `qqbot` 插件，在设置 `QQ_APP_ID` 和 `QQ_CLIENT_SECRET` 之前它不会做任何事。如需重新安装（例如执行过 `hermes plugins remove qqbot` 之后）：
+无需任何操作：每个 Turing home 都会自动安装 `qqbot` 插件，在设置 `QQ_APP_ID` 和 `QQ_CLIENT_SECRET` 之前它不会做任何事。如需重新安装（例如执行过 `hermes plugins remove qqbot` 之后）：
 
 ```bash
 hermes plugins install qqbot

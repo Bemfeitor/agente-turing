@@ -94,7 +94,7 @@ def _skill_lock_path(name: str) -> Path:
 
 
 def _skill_target_lock_path(name: str) -> Optional[Path]:
-    """Lock keyed on an existing skill dir's real path under the shared Hermes root, so profiles
+    """Lock keyed on an existing skill dir's real path under the shared Turing root, so profiles
     whose skills roots symlink one shared skill serialize on it. None for a not-yet-created skill."""
     try:
         found = _find_skill(name)
@@ -488,7 +488,7 @@ def _attach_lint_findings(result: dict[str, Any], skill_md: Path, before: Option
         {"severity": f.severity, "rule": f.rule, "message": f.message} for f in findings]
     result["lint_hint"] = (
         "The write succeeded. These are advisory authoring-convention findings (not blockers) "
-        "— fix them with skill_manage(action='patch') to match Hermes skill standards.")
+        "— fix them with skill_manage(action='patch') to match Turing skill standards.")
 
 
 def _clip(text: str, n: int, ellipsis: str) -> str:

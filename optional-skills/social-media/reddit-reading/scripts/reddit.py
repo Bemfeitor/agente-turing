@@ -37,7 +37,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-try:  # hardened parser wherever defusedxml is installed (every Hermes environment)
+try:  # hardened parser wherever defusedxml is installed (every Turing environment)
     from defusedxml.ElementTree import fromstring as _xml_fromstring
 except ImportError:  # a bare Python: stdlib, which never fetches external entities
     from xml.etree.ElementTree import fromstring as _xml_fromstring
@@ -252,7 +252,7 @@ def cmd_doctor(a, token):
         "anonymous .rss needs no account, login, cookie or key; ~1 request/minute per IP",
         "www.reddit.com .json, api.reddit.com and old.reddit are 403 / an empty shell for server IPs",
         "for more than a few calls per task register a free 'script' app at reddit.com/prefs/apps and set "
-        "REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET in .env (app-only credentials; Hermes never logs in as the user)",
+        "REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET in .env (app-only credentials; Turing never logs in as the user)",
     ]
     return report
 

@@ -88,10 +88,10 @@ def test_a_second_dashboard_in_a_terminal_prints_a_link_that_signs_a_tab_in(dash
     page = dash.http.get("/webapp/launch")
     assert page.status_code == 200 and dash.token not in page.text
     ticket = parse_qs(urlsplit(link).fragment)["ticket"][0]
-    spent = dash.http.post("/webapp/window-session", headers={"Origin": dash.base, "X-Hermes-Window-Ticket": ticket})
+    spent = dash.http.post("/webapp/window-session", headers={"Origin": dash.base, "X-Turing-Window-Ticket": ticket})
     assert spent.status_code == 200, spent.text
     assert spent.json()["token"] == dash.token
     assert dash.http.get("/api/config", headers={H.TOKEN_HEADER: spent.json()["token"]}).status_code == 200
-    again = dash.http.post("/webapp/window-session", headers={"Origin": dash.base, "X-Hermes-Window-Ticket": ticket})
+    again = dash.http.post("/webapp/window-session", headers={"Origin": dash.base, "X-Turing-Window-Ticket": ticket})
     assert again.status_code == 403
     assert re.search(r"Managing profile 'default'", printed)

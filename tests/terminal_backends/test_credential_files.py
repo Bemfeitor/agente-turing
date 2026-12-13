@@ -519,7 +519,7 @@ class TestMapCachePathToContainer:
 
 class TestToAgentVisiblePathPerBackend:
     """#76577 follow-up: translation covers every backend that relocates the
-    Hermes cache — not just docker — and skips the ones where the host path
+    Turing cache — not just docker — and skips the ones where the host path
     stays correct (local, unknown)."""
 
     def _staged(self, tmp_path, monkeypatch):
@@ -790,7 +790,7 @@ class TestMasterCredentialStoresAreNeverMountable:
 
 
 class TestSkillDeclaredAgentState:
-    """A skill's ``required_credential_files`` names service credentials, never Hermes' own state.
+    """A skill's ``required_credential_files`` names service credentials, never Turing's own state.
 
     Skill metadata can be edited inside a remote sandbox and synced back, so honouring a declaration
     of ``config.yaml`` or ``state.db`` would upload them into the sandbox on the next sync.
@@ -859,7 +859,7 @@ class TestSkillDeclaredAgentState:
     @pytest.mark.platforms("posix")
     def test_protected_name_that_is_a_symlink_elsewhere_is_refused(self, tmp_path):
         """The declared spelling is judged too: ``config.yaml`` or ``memories/`` pointing at an
-        unlisted location is still Hermes' state by the name every reader uses."""
+        unlisted location is still Turing's state by the name every reader uses."""
         home = tmp_path / ".hermes"
         (home / "creds").mkdir(parents=True)
         (home / "creds" / "plain.json").write_text("cfg")

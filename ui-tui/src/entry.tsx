@@ -51,7 +51,7 @@ consumeProgramResumeEnv()
 // graceful-exit cleanups is safe.
 process.on('exit', () => {
   const fd = typeof process.stdout.fd === 'number' ? process.stdout.fd : 1
-  // Same rule as the classic CLI: a pane back at its shell must not keep listing Hermes as an agent.
+  // Same rule as the classic CLI: a pane back at its shell must not keep listing Turing as an agent.
   clearProgramStatus(seq => writeSync(fd, seq))
   clearProgramResumeOnExit(seq => writeSync(fd, seq))
   resetTerminalModes()

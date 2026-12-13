@@ -126,7 +126,7 @@ describe('agent-only context from a composer middleware', () => {
 
         if ('api_text' in params) {
           throw new JsonRpcGatewayError(
-            'invalid params for prompt.submit: api_text: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both',
+            'invalid params for prompt.submit: api_text: Extra inputs are not permitted — the client and the Turing backend are out of sync (different versions); run `hermes update` and restart both',
             { code: 4000 }
           )
         }

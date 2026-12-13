@@ -13,7 +13,7 @@ import { approvalAnswers } from '../app/useApprovalAnswers.js'
 import { ApprovalPrompt } from '../components/prompts.js'
 import { DEFAULT_THEME } from '../theme.js'
 
-// Drives a real Ink ApprovalPrompt through "No, and tell Hermes what to do instead" when the
+// Drives a real Ink ApprovalPrompt through "No, and tell Turing what to do instead" when the
 // fallback queue save fails: the typed words must stay in the mounted prompt, no deny may go out,
 // and Enter once the save works again must send exactly one deny.
 

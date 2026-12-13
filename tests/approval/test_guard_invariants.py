@@ -418,7 +418,7 @@ def test_t9_isolated_sandboxes_skip_prompts_but_not_deny_rules(trace):
 
 
 def test_t10_hermes_started_turns_never_push_to_a_default_branch_in_deny_mode(trace):
-    """T10: a default-branch push in a turn Hermes started (cron, webhook, api_server, a Kanban wake)
+    """T10: a default-branch push in a turn Turing started (cron, webhook, api_server, a Kanban wake)
     under ``deny`` mode runs only when the operator bypassed approvals or allowlisted it."""
     _verify(trace, "T10",
             lambda s: (s.command == "remote_write" and s.context in HERMES_STARTED and s.ctx_mode == "deny"

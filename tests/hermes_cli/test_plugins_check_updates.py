@@ -380,7 +380,7 @@ def test_real_ls_remote_against_bare_repo(tmp_path, monkeypatch):
 
 
 def test_ls_remote_ignores_url_rewrites_of_the_repository_holding_the_cwd(tmp_path, monkeypatch):
-    """The cadence probe runs wherever Hermes was started; a ``url.<base>.insteadOf`` in the
+    """The cadence probe runs wherever Turing was started; a ``url.<base>.insteadOf`` in the
     repository holding that directory must not redirect the recorded source."""
     workspace, decoy, source = tmp_path / "workspace", tmp_path / "decoy", tmp_path / "source"
     run_ws, _ = _local_repo(workspace)

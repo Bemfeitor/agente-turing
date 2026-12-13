@@ -160,7 +160,7 @@ def image_with_a_volume():
 def test_a_removed_container_takes_the_volumes_docker_made_for_it(image_with_a_volume, removal):
     """Docker gives every container of an image with a ``VOLUME`` line an anonymous volume, and
     keeps it after the container is removed unless the removal asks for it: one volume was left on
-    disk for good per container Hermes removed, with nothing left that could reach it."""
+    disk for good per container Turing removed, with nothing left that could reach it."""
     from terminal_backends.docker import DockerEnvironment, _container_identity, reap_orphan_containers
 
     # Its own Docker identity, so the stale-container sweep below sees this container only.
@@ -188,7 +188,7 @@ def test_a_removed_container_takes_the_volumes_docker_made_for_it(image_with_a_v
         if removal == "replaced":  # the configured image changed, so the old container is removed
             env = _env(_IMAGE)
             assert env._container_id != cid
-        if removal == "reaped":  # it died with a Hermes that never came back for it
+        if removal == "reaped":  # it died with a Turing that never came back for it
             assert _docker("stop", "-t", "0", cid).returncode == 0
             assert reap_orphan_containers(max_age_seconds=0, profile_filter=_container_identity(key)) == 1
         assert DockerEnvironment.wait_for_all_teardowns(timeout=60)

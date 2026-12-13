@@ -1,4 +1,4 @@
-"""On a Hermes Cloud machine every machine pass names the viewer it is for (RFC 8693 ``actor_token``):
+"""On a Turing Cloud machine every machine pass names the viewer it is for (RFC 8693 ``actor_token``):
 each path that mints one hands the signed-in viewer on, and passes are cached per viewer."""
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ VIEWER = "viewer-token"
 
 
 def _signed_in_on_cloud(monkeypatch, app, token: str = VIEWER) -> None:
-    """*app* serves a Hermes Cloud machine whose browser is signed in to the Portal."""
+    """*app* serves a Turing Cloud machine whose browser is signed in to the Portal."""
     from hermes_cli import hosting
 
     monkeypatch.setattr(hosting, "on_hermes_cloud_machine", lambda: True)

@@ -1,13 +1,13 @@
 ---
 title: Execution on This Computer
 sidebar_position: 17
-description: "Let a remote or Hermes Cloud agent run commands and read and edit files on the computer where the Hermes Desktop app is open."
+description: "Let a remote or Turing Cloud agent run commands and read and edit files on the computer where the Turing Desktop app is open."
 ---
 
 # Execution on This Computer
 
-When the Hermes Desktop app is connected to an agent on **another machine** (a remote gateway, an
-SSH connection or Hermes Cloud; see [Desktop connections](../multi-connection-desktop.md)), that agent's tools normally act on the machine it runs on. With
+When the Turing Desktop app is connected to an agent on **another machine** (a remote gateway, an
+SSH connection or Turing Cloud; see [Desktop connections](../multi-connection-desktop.md)), that agent's tools normally act on the machine it runs on. With
 **Execution on this computer** turned on, the agent can also act on the computer you are chatting
 from: run commands, read, write, edit and search files, all in the same chat.
 
@@ -23,10 +23,10 @@ Each agent has its own setting. In the Desktop app open the agent (**Agents**, t
 |---|---|
 | **Off** | This agent cannot touch this computer. |
 | **Ask every time** (default) | Each action shows a card in the chat (*Run on your computer?*) with the full command or file change: **Allow once**, **Allow for this chat** or **Deny**. |
-| **Always allow** | Actions run without a card. Hermes's own [command approvals](../security.md) still apply to dangerous commands. |
+| **Always allow** | Actions run without a card. Turing's own [command approvals](../security.md) still apply to dangerous commands. |
 
 An agent you have not set is on, with **Ask every time**: nothing runs on your computer until you allow
-it on a card. To keep an agent off your computer entirely (a shared code-review agent on Hermes Cloud,
+it on a card. To keep an agent off your computer entirely (a shared code-review agent on Turing Cloud,
 say), set that agent to **Off**; your other agents keep their own setting.
 
 The setting is stored by the Desktop app on this computer, never on the agent's machine, so an agent
@@ -98,16 +98,16 @@ process tree on a timeout or when the agent's turn is interrupted.
   (the web dashboard, a second window) never receives them and cannot answer them.
 - If the Desktop app is closed or disconnected, the agent's calls with `device="user"` fail with a
   clear "not connected" error; nothing falls back to running on the agent's machine.
-- Hermes's dangerous-command approvals are judged on the command text before it is sent, exactly as
+- Turing's dangerous-command approvals are judged on the command text before it is sent, exactly as
   for the agent's own machine.
 
 ## Connector files on your computer
 
-Ask the agent to "save the attachment to `./invoices` on my computer" or "attach `./report.pdf` from my computer". For supported tools, the agent sets `device="user"`. A relative path starts in the chat's working directory on your computer. The Hermes CLI on that computer must support `hermes connector-transfer`.
+Ask the agent to "save the attachment to `./invoices` on my computer" or "attach `./report.pdf` from my computer". For supported tools, the agent sets `device="user"`. A relative path starts in the chat's working directory on your computer. The Turing CLI on that computer must support `hermes connector-transfer`.
 
-For downloads, `pull_to` names a folder. An attachment can go into an existing folder without replacing a file. A whole directory needs a missing or empty folder. To download a second copy, choose another folder. Hermes does not keep a sync record.
+For downloads, `pull_to` names a folder. An attachment can go into an existing folder without replacing a file. A whole directory needs a missing or empty folder. To download a second copy, choose another folder. Turing does not keep a sync record.
 
-If you decline, disconnect, or lack a compatible CLI, the transfer stops. Hermes does not retry on the agent's machine. Without `device="user"`, connectors use the agent's local files or a mounted Docker path. Automatic downloads on a local agent go to `downloads/connectors` under its profile and expire after seven days.
+If you decline, disconnect, or lack a compatible CLI, the transfer stops. Turing does not retry on the agent's machine. Without `device="user"`, connectors use the agent's local files or a mounted Docker path. Automatic downloads on a local agent go to `downloads/connectors` under its profile and expire after seven days.
 
 ## Computer use on your computer
 
@@ -116,7 +116,7 @@ same `device` parameter: `computer_use(action="capture", device="user")` takes a
 screen, and clicks, typing and scrolling land there. Each `computer_use` call is one action under
 your setting (one card with **Ask every time**).
 
-- The driver runs on your computer as you: Hermes starts a private `cua-driver serve` daemon there on
+- The driver runs on your computer as you: Turing starts a private `cua-driver serve` daemon there on
   the first call (a socket in your temp folder) and stops it when the chat's computer-use session ends.
   It always runs in cua-driver's standard permission mode, even when the agent's approvals are
   bypassed (`/yolo`), and the `bounded` mode (a capability manifest on the agent's machine) is refused.

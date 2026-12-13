@@ -1,1 +1,1 @@
-# Hermes plugins package
+# Turing plugins package

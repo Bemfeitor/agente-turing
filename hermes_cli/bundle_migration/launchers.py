@@ -136,7 +136,7 @@ def is_valid_source_checkout(
     hermes_home: Path,
     running_bundle_root: Path | None = None,
 ) -> bool:
-    """True only when *candidate* is a real Hermes git checkout distinct from the running bundle."""
+    """True only when *candidate* is a real Turing git checkout distinct from the running bundle."""
     try:
         resolved = candidate.resolve()
     except OSError:
@@ -477,7 +477,7 @@ def _is_bundled_mac_app(app_bundle: Path) -> bool:
 
 
 def _is_source_owned_mac_app(app_bundle: Path) -> bool:
-    """Require positive on-disk Hermes source-build ownership before deleting a macOS `.app`."""
+    """Require positive on-disk Turing source-build ownership before deleting a macOS `.app`."""
     if _is_bundled_mac_app(app_bundle):
         return False
     stamp_path = app_bundle / "Contents" / "Resources" / "install-stamp.json"
@@ -542,7 +542,7 @@ def find_source_gui_leftovers(
     if plat == "darwin":
         app_dirs = mac_applications_dirs or (Path("/Applications"), Path.home() / "Applications")
         for app_dir in app_dirs:
-            app_path = app_dir / "Hermes.app"
+            app_path = app_dir / "Turing.app"
             if not app_path.exists():
                 continue
             if running_key and _norm_path_key(app_path) == running_key:
@@ -552,7 +552,7 @@ def find_source_gui_leftovers(
             leftovers.append(app_path)
     elif plat == "win32":
         local_app = Path(os.environ.get("LOCALAPPDATA", "") or (Path.home() / "AppData" / "Local"))
-        for legacy in (local_app / "Programs" / "Hermes", local_app / "hermes-desktop"):
+        for legacy in (local_app / "Programs" / "Turing", local_app / "hermes-desktop"):
             if (
                 legacy.exists()
                 and (not running_key or _norm_path_key(legacy) != running_key)
@@ -562,7 +562,7 @@ def find_source_gui_leftovers(
     elif plat == "linux":
         xdg_data = os.environ.get("XDG_DATA_HOME", "").strip()
         apps_dir = (Path(xdg_data) if xdg_data else Path.home() / ".local" / "share") / "applications"
-        for name in ("com.nousresearch.hermes.desktop", "hermes.desktop", "Hermes.desktop"):
+        for name in ("com.nousresearch.hermes.desktop", "hermes.desktop", "Turing.desktop"):
             entry = apps_dir / name
             if not entry.is_file():
                 continue

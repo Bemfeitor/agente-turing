@@ -50,7 +50,7 @@ declare global {
         connectionId?: null | string
         profile?: null | string
         /** True only for the user's own open (the store's foreground dial): the one dial that may
-         *  wake a sleeping Hermes Cloud machine. Every other caller (reconnects, probes, boot,
+         *  wake a sleeping Turing Cloud machine. Every other caller (reconnects, probes, boot,
          *  plugins, voice) leaves it unset and never wakes one. */
         wake?: boolean
       }) => Promise<HermesConnection>
@@ -60,7 +60,7 @@ declare global {
           connectionId?: null | string
           profile?: null | string
           /** The store's dial says whether it is the user's own open (true) or automatic (false):
-           *  an automatic one never wakes a sleeping Hermes Cloud machine, and only the user's own
+           *  an automatic one never wakes a sleeping Turing Cloud machine, and only the user's own
            *  reconnect may re-ask a refused Cloud sign-in. */
           wake?: boolean
         },
@@ -131,7 +131,7 @@ declare global {
       // `onBrowserPopoutClosed` so the caller can dock the tab again.
       openBrowserWindow?: (tabId: string) => Promise<{ ok: boolean; error?: string }>
       // Cross-window renderer relay (pop-out Browser ↔ chat windows). Electron
-      // main relays opaque payloads to the other Hermes renderer windows;
+      // main relays opaque payloads to the other Turing renderer windows;
       // renderer code keeps the destination exact and rejects anything not
       // addressed to its window.
       windowRelay?: {
@@ -302,7 +302,7 @@ declare global {
         options?: DesktopOauthLoginOptions
       ) => Promise<DesktopOauthLoginResult>
       oauthLogoutConnectionConfig: (remoteUrl: string) => Promise<DesktopOauthLogoutResult>
-      // Hermes Cloud: one system-browser sign-in powers discovery + silent
+      // Turing Cloud: one system-browser sign-in powers discovery + silent
       // per-agent sign-in (portal token exchange). `agentId` is an optional
       // hint; main honours it only when it matches portal discovery.
       cloud: {
@@ -944,7 +944,7 @@ export interface HermesTerminalSession {
   id: string
   shell: string
   /** No shell was started: the tab's gateway was removed (`missing`), has no
-   *  shell transport (`no-shell`), or runs a Hermes that predates remote host
+   *  shell transport (`no-shell`), or runs a Turing that predates remote host
    *  terminals (`too-old`). */
   unavailable?: 'missing' | 'no-shell' | 'too-old' | 'unresolved'
   /** Server-owned process and replay; do not restore renderer scrollback. */
@@ -1310,7 +1310,7 @@ export interface DesktopActiveProfile {
 
 export interface DesktopConnectionConfig {
   envOverride: boolean
-  // The saved connection mode. 'cloud' is a Hermes Cloud connection: it carries
+  // The saved connection mode. 'cloud' is a Turing Cloud connection: it carries
   // a remote-shaped block (remoteUrl = the selected agent's dashboardUrl,
   // remoteAuthMode 'oauth') but is remembered as cloud so settings reopens into
   // the cloud picker. Resolution treats cloud exactly as remote
@@ -1333,7 +1333,7 @@ export interface DesktopConnectionConfig {
   // encryption is opted out — plain text is the chosen mode there.
   remoteTokenPlainText: boolean
   remoteUrl: string
-  // For a 'cloud' connection: the persisted Hermes Cloud org (slug or id) the
+  // For a 'cloud' connection: the persisted Turing Cloud org (slug or id) the
   // connected instance was discovered under, so Settings → Gateway can reopen
   // into that org. Empty string for remote/local.
   cloudOrg: string
@@ -1380,7 +1380,7 @@ export interface DesktopConnectionConfigInput {
   // user opt-in from the renderer.
   allowPlainTextToken?: boolean
   remoteUrl?: string
-  // For a 'cloud' connection: the selected Hermes Cloud org (slug or id) to
+  // For a 'cloud' connection: the selected Turing Cloud org (slug or id) to
   // persist so Settings can reopen into it. Ignored for remote/local modes.
   cloudOrg?: string
   cloudName?: string
@@ -1449,7 +1449,7 @@ export interface DesktopRegistryConnection {
   // connections sharing it are one physical backend registered under two
   // addresses (display-only "Same backend as …" hint in Settings).
   installId?: string
-  // Hermes Cloud machine sync: the account (`${userId}:${orgId}`, CloudAccount.id) and the
+  // Turing Cloud machine sync: the account (`${userId}:${orgId}`, CloudAccount.id) and the
   // portal machine this row stands for, and whether the sync saved it (vs adopted a row the
   // user saved by hand). See electron/cloud-machines-types.ts.
   cloudAccountId?: string
@@ -1663,7 +1663,7 @@ export interface DesktopOauthLogoutResult {
   connected: boolean
 }
 
-// --- Hermes Cloud ---
+// --- Turing Cloud ---
 
 export interface DesktopCloudStatus {
   // The portal base URL the desktop talks to (default or env-overridden).
@@ -1673,7 +1673,7 @@ export interface DesktopCloudStatus {
   signedIn: boolean
 }
 
-// A discovered Hermes Cloud agent — the trimmed DTO from NAS GET /api/agents.
+// A discovered Turing Cloud agent — the trimmed DTO from NAS GET /api/agents.
 export interface DesktopCloudAgent {
   id: string
   name: string

@@ -17,7 +17,7 @@ it. New commands land often; `/help` in-session is always authoritative.
 /stop                    Kill background processes
 /rollback [N]            List/restore filesystem checkpoints
 /diff [mode] [--stat]    Git changes in cwd (staged|all|session modes)
-/backup snapshot [sub]   Create/restore Hermes config+state snapshots (CLI)
+/backup snapshot [sub]   Create/restore Turing config+state snapshots (CLI)
 /bg <prompt>              Run a prompt in a separate background session
 /btw <question>           Ask a side question about the current conversation without interrupting it
 /queue (/q) <prompt>     Queue prompt for next turn
@@ -98,7 +98,7 @@ it. New commands land often; `/help` in-session is always authoritative.
 /copy [N]                Copy last response to clipboard (CLI)
 /paste                   Attach clipboard image (CLI)
 /image <path>            Attach a local image file (CLI)
-/update                  Update Hermes to latest
+/update                  Update Turing to latest
 /version (/v)            Show version
 /debug [upload|nous upload|local]  Privacy notice; `upload` uploads debug report
 ```

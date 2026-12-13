@@ -206,8 +206,8 @@ def test_download_page_keys_and_public_urls():
     commit = "a" * 40
     assert commit_page_key_for(commit) == f"releases/commit/{commit}/index.html"
     assert commit_prefix_for(commit) == f"releases/commit/{commit}/"
-    assert public_url_for("https://cdn.example.com/", "releases/tag/v1/Hermes-1-x64.msix") == (
-        "https://cdn.example.com/releases/tag/v1/Hermes-1-x64.msix"
+    assert public_url_for("https://cdn.example.com/", "releases/tag/v1/Turing-1-x64.msix") == (
+        "https://cdn.example.com/releases/tag/v1/Turing-1-x64.msix"
     )
     # Segment-wise encoding: spaces and non-ASCII survive a link.
     assert public_url_for("https://cdn.example.com", "a b/\u00fc.msix") == (
@@ -635,14 +635,14 @@ def test_multipart_outage_resumes_the_same_upload_without_resending_parts(r2_ser
     from scripts.releases import r2_multipart
 
     monkeypatch.setattr(r2.time, "sleep", lambda _seconds: None)
-    path = tmp_path / "Hermes.dmg"
+    path = tmp_path / "Turing.dmg"
     part = 5 * 1024 * 1024
     payload = b"a" * part + b"b" * part + b"c" * part + b"tail"
     path.write_bytes(payload)
     state = r2_server.multipart
     # Part 3 stays unreachable for longer than one round of per-part retries.
     state.outage = {3: r2_multipart.UPLOAD_PART_ATTEMPTS + 1}
-    key = "releases/tag/v1.0.0/Hermes.dmg"
+    key = "releases/tag/v1.0.0/Turing.dmg"
     creds, base, bucket = r2.credentials()
 
     r2.put_object(creds, base, bucket, key, path, r2.amz_timestamp(), None,
@@ -659,7 +659,7 @@ def test_multipart_outage_longer_than_every_round_fails_and_aborts(r2_server, tm
     from scripts.releases import r2_multipart
 
     monkeypatch.setattr(r2.time, "sleep", lambda _seconds: None)
-    path = tmp_path / "Hermes.dmg"
+    path = tmp_path / "Turing.dmg"
     part = 5 * 1024 * 1024
     path.write_bytes(b"a" * part + b"b")
     state = r2_server.multipart
@@ -667,7 +667,7 @@ def test_multipart_outage_longer_than_every_round_fails_and_aborts(r2_server, tm
     creds, base, bucket = r2.credentials()
 
     with pytest.raises((OSError, http.client.HTTPException)):
-        r2.put_object(creds, base, bucket, "releases/tag/v1.0.0/Hermes.dmg", path, r2.amz_timestamp(), None,
+        r2.put_object(creds, base, bucket, "releases/tag/v1.0.0/Turing.dmg", path, r2.amz_timestamp(), None,
                       {"If-None-Match": "*"}, multipart_part_size=part)
 
     rounds = len(r2_multipart.UPLOAD_ROUND_PAUSES) + 1
@@ -731,7 +731,7 @@ def test_put_page_object_carries_html_type_and_no_store(r2_server):
     octet-stream download."""
     import tempfile
 
-    page = "<!DOCTYPE html>\n<html lang=\"en\"><body><h1>Hermes stable builds</h1></body></html>\n"
+    page = "<!DOCTYPE html>\n<html lang=\"en\"><body><h1>Turing stable builds</h1></body></html>\n"
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="\n", delete=False) as handle:
         handle.write(page)
         path = handle.name

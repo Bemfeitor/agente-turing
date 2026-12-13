@@ -53,7 +53,7 @@ export interface ChatIdentity {
   commit: string | null
   hermesRoot: string
   platform: string
-  /** The resolved Hermes home (newer desktops report it; absent on older ones). */
+  /** The resolved Turing home (newer desktops report it; absent on older ones). */
   hermesHome?: string
 }
 
@@ -525,7 +525,7 @@ const COMPOSER_ROOT_SELECTOR = '[data-slot="composer-root"]'
 const COMPOSER_STOP_SELECTOR = 'button[aria-label="Stop"]:visible, button.portal-composer-stop:visible'
 const COMPOSER_IDLE_PRIMARY_SELECTOR = [
   'button.portal-composer-talk:visible',
-  'button[aria-label="Talk to Hermes"]:visible',
+  'button[aria-label="Talk to Turing"]:visible',
   'button[aria-label="Start voice conversation"]:visible',
   'button[type="submit"][aria-label="Send"]:visible',
 ].join(', ')

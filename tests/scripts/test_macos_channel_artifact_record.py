@@ -382,14 +382,14 @@ def test_macos_canary_record_requires_underscore_filename_and_keeps_semver_versi
 
     def make_root(label: str, filename_version: str):
         root = tmp_path / label
-        (root / "mac" / "Hermes.app").mkdir(parents=True)
+        (root / "mac" / "Turing.app").mkdir(parents=True)
         package = root / f"HermesBundled-{filename_version}-mac-arm64.zip"
         with zipfile.ZipFile(package, "w") as archive:
-            archive.writestr("Hermes.app/Contents/Info.plist", plistlib.dumps({
+            archive.writestr("Turing.app/Contents/Info.plist", plistlib.dumps({
                 "CFBundleIdentifier": "ai.hermes.canary",
                 "CFBundleShortVersionString": version,
             }))
-            archive.writestr("Hermes.app/Contents/Resources/install-stamp.json", json.dumps(stamp))
+            archive.writestr("Turing.app/Contents/Resources/install-stamp.json", json.dumps(stamp))
         _add_outer_dmg(root, package, feed=True)
         return root, package
 
@@ -409,14 +409,14 @@ def test_macos_canary_record_requires_underscore_filename_and_keeps_semver_versi
     claim_tag = "commit.20261208T031250Z-v0.23.6"
     claim_version = "0.23.6+commit.20261208T031250Z"
     claim_root = tmp_path / "underscore-commit"
-    (claim_root / "mac" / "Hermes.app").mkdir(parents=True)
+    (claim_root / "mac" / "Turing.app").mkdir(parents=True)
     claim_pkg = claim_root / "HermesBundled-0.23.6_commit.20261208T031250Z-mac-arm64.zip"
     with zipfile.ZipFile(claim_pkg, "w") as archive:
-        archive.writestr("Hermes.app/Contents/Info.plist", plistlib.dumps({
+        archive.writestr("Turing.app/Contents/Info.plist", plistlib.dumps({
             "CFBundleIdentifier": "ai.hermes.commit",
             "CFBundleShortVersionString": claim_version,
         }))
-        archive.writestr("Hermes.app/Contents/Resources/install-stamp.json", json.dumps({
+        archive.writestr("Turing.app/Contents/Resources/install-stamp.json", json.dumps({
             "source": "commit-build", "commit": commit, "tag": claim_tag, "baseVersion": claim_version,
         }))
     release_artifacts.record("macos", "arm64", claim_root, claim_tag, commit, claim_root / "metadata.json")

@@ -124,7 +124,7 @@ def cmd_proxy_start(args: Any) -> int:
         # A journal or redirected log can be readable by other accounts; only a terminal shows the key.
         shown_key = proxy_token if _stderr_is_terminal() else f"(not printed: stderr is not a terminal; read {shown_path})"
         _err(
-            f"Hermes proxy for {adapter.display_name}\n"
+            f"Turing proxy for {adapter.display_name}\n"
             f"  Listening on:  http://{format_url_host(host)}:{port}/v1\n"
             f"  Forwarding to: (resolved per-request from your subscription)\n"
             f"  API key:       {shown_key}\n"
@@ -149,7 +149,7 @@ def cmd_proxy_start(args: Any) -> int:
 
 def cmd_proxy_status(args: Any) -> int:
     """Print the status of each configured upstream adapter."""
-    print("Hermes proxy upstream adapters\n")
+    print("Turing proxy upstream adapters\n")
     for name in sorted(ADAPTERS):
         adapter = get_adapter(name)
         if not adapter.is_authenticated():

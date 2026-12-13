@@ -11,7 +11,7 @@ from speech.wake_word.phrases import NoHearablePhrase, UnheardPhrase, WakeRoutes
 
 # What the gigaspeech model's text2token does: a text with a piece missing from tokens.txt is
 # skipped silently, so a batch result is SHORTER than its input.
-_SPELLED = {"HEY HERMES": ["▁HE", "Y", "▁HER", "ME", "S"], "HEY WORKER": ["▁HE", "Y", "▁WORK", "ER"]}
+_SPELLED = {"HEY TURING": ["▁HE", "Y", "▁HER", "ME", "S"], "HEY WORKER": ["▁HE", "Y", "▁WORK", "ER"]}
 
 
 def _fake_sherpa(written: dict) -> types.SimpleNamespace:
@@ -38,7 +38,7 @@ def _model(tmp_path: Path) -> Path:
 
 def test_a_phrase_the_model_cannot_spell_is_dropped_not_shifted_onto_the_next(monkeypatch, tmp_path):
     # Paired by position, "${wp}" got "hey hermes"'s tokens and "hey hermes" got "hey worker"'s:
-    # saying "hey hermes" opened work, "hey worker" opened Hermes.
+    # saying "hey hermes" opened work, "hey worker" opened Turing.
     written: dict = {}
     routes = {"${wp}": "work", "hey hermes": "default", "hey worker": "work"}
     monkeypatch.setitem(sys.modules, "sherpa_onnx", _fake_sherpa(written))
@@ -68,7 +68,7 @@ def test_no_phrase_it_can_spell_names_every_one_instead_of_a_bare_error(monkeypa
 
 
 def test_a_second_phrase_spelling_the_same_tokens_is_reported_as_taken(monkeypatch, tmp_path):
-    monkeypatch.setitem(_SPELLED, "HEY  HERMES", _SPELLED["HEY HERMES"])
+    monkeypatch.setitem(_SPELLED, "HEY  TURING", _SPELLED["HEY TURING"])
     routes = WakeRoutes({"hey hermes": "default", "hey  hermes": "work"})
     monkeypatch.setitem(sys.modules, "sherpa_onnx", _fake_sherpa({}))
     monkeypatch.setattr(phrases, "wake_phrase_routes", lambda cfg: routes)

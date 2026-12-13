@@ -212,7 +212,7 @@ def test_stable_promotion_publishes_unversioned_dmg_and_downloads_page(
     assert f"{https_origin.base}/releases/tag/{manifest['archive']}/HermesBundled-1.2.3-win-arm64.msix" in page
     assert "Attempt builds are not upgrade-safe" not in page
     assert orphan not in page
-    assert "Hermes Light" not in page
+    assert "Turing Light" not in page
     assert page.count("Passed") == len(SMOKE_RESULTS)
 
     r2_server.requests.clear()

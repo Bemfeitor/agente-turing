@@ -4,9 +4,9 @@ import { acquirePrimaryOrSecondaryLock } from './bundle-launch-handoff'
 import type { InstallStamp } from './install-stamp'
 import { readMacLiveLockOwnerBundle } from './mac-lock-owner'
 
-const DMG_EXEC = '/Volumes/Hermes Agent/Hermes Agent.app/Contents/MacOS/Hermes Agent'
-const INSTALLED = '/Applications/Hermes Agent.app'
-const USER_DATA = '/Users/u/Library/Application Support/Hermes'
+const DMG_EXEC = '/Volumes/Turing Agent/Turing Agent.app/Contents/MacOS/Turing Agent'
+const INSTALLED = '/Applications/Turing Agent.app'
+const USER_DATA = '/Users/u/Library/Application Support/Turing'
 
 const stamp = (tag = 'v1.0.3'): InstallStamp => ({
   schemaVersion: 1,
@@ -89,7 +89,7 @@ async function launch(opts: {
     platform: 'darwin',
     execPath: DMG_EXEC,
     env: {},
-    argv: opts.argv ?? ['Hermes Agent'],
+    argv: opts.argv ?? ['Turing Agent'],
     handoffCheck: {
       homeDir: '/Users/u',
       access: () => {
@@ -156,7 +156,7 @@ describe('macOS handoff-only launch facing a live older GUI', () => {
       const { lock, state, handoff } = await launch({
         otherHoldsLock: true,
         ownerBundle: INSTALLED,
-        argv: ['Hermes Agent', extra]
+        argv: ['Turing Agent', extra]
       })
 
       expect(lock).toEqual({ isPrimaryInstance: false, secondaryBundleHandoff: false })
@@ -185,7 +185,7 @@ describe('macOS handoff-only launch facing a live older GUI', () => {
     expect(canary.lock.secondaryBundleHandoff).toBe(false)
     expect(canary.state.exits).toBe(1)
 
-    const self = await launch({ otherHoldsLock: true, ownerBundle: '/Volumes/Hermes Agent/Hermes Agent.app' })
+    const self = await launch({ otherHoldsLock: true, ownerBundle: '/Volumes/Turing Agent/Turing Agent.app' })
     expect(self.state.lockCalls).toEqual([false])
 
     const { app, state } = fakeElectronApp(true)
@@ -193,7 +193,7 @@ describe('macOS handoff-only launch facing a live older GUI', () => {
       app: app as never,
       installStamp: stamp(),
       platform: 'linux',
-      execPath: '/opt/Hermes/hermes',
+      execPath: '/opt/Turing/hermes',
       env: {},
       argv: ['hermes'],
       readMacLockOwnerBundle: () => INSTALLED
@@ -211,7 +211,7 @@ describe('readMacLiveLockOwnerBundle', () => {
     selfPid: 4242,
     readLink: () => `${host}-9578`,
     isAlive: () => true,
-    readExecutable: () => `${INSTALLED}/Contents/MacOS/Hermes Agent`
+    readExecutable: () => `${INSTALLED}/Contents/MacOS/Turing Agent`
   }
 
   it('resolves the live owner .app from the <hostname>-<pid> SingletonLock symlink', () => {

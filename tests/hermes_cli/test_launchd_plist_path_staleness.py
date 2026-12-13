@@ -1,15 +1,15 @@
-"""The launchd staleness check must see the Hermes-owned PATH prefix.
+"""The launchd staleness check must see the Turing-owned PATH prefix.
 
 A pm-managed Node bump rewrites the store dir the generated plist pins, but
 ``_normalize_launchd_plist_for_comparison`` blanked the whole PATH payload before comparing, so an
 installed plist that still pointed at the OLD Node tree kept passing the check: ``gateway status``
-reported "Service definition matches the current Hermes install", ``gateway install`` refused without
+reported "Service definition matches the current Turing install", ``gateway install`` refused without
 ``--force``, and ``refresh_launchd_plist_if_needed()`` never rewrote the plist — leaving the
 long-running gateway (the process that fetches arbitrary URLs) on the previous Node binary (#144735).
 
 The masking still has a reason to exist: the PATH tail is whatever shell ran ``hermes gateway
 install``, and that must not flag a plist as stale. So these tests pin BOTH halves: the deterministic
-Hermes-owned prefix is compared, the shell tail is not.
+Turing-owned prefix is compared, the shell tail is not.
 """
 
 from __future__ import annotations

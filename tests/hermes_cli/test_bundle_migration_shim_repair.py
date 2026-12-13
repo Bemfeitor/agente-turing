@@ -124,7 +124,7 @@ def _inspect(tmp_path: Path, home: Path, monkeypatch, platform="linux"):
     monkeypatch.setattr(
         inspect_mod, "_candidate_shim_paths", lambda h, p: [c for c in original(h, p) if str(c).startswith(str(tmp_path))]
     )
-    bundle = tmp_path / "Applications" / "Hermes Agent.app" / "Contents" / "Resources" / "agent-payload" / "hermes-agent"
+    bundle = tmp_path / "Applications" / "Turing Agent.app" / "Contents" / "Resources" / "agent-payload" / "hermes-agent"
     bundle = bundle if bundle.is_dir() else _fake_bundle_root(tmp_path)
     return inspect_source_install(home, running_bundle_root=bundle, platform=platform).to_dict()
 
@@ -243,7 +243,7 @@ def test_windows_availability_requires_own_package_alias(monkeypatch, tmp_path):
     monkeypatch.setenv("LOCALAPPDATA", r"C:\Users\u\AppData\Local")
     monkeypatch.setattr(store, "_alias_name", lambda: "hermes-canary")
     monkeypatch.setattr(pkg, "package_full_name", lambda _p, _e: None)
-    assert "installed Hermes package" in bundled_cli_unavailable_reason("win32", shim)
+    assert "installed Turing package" in bundled_cli_unavailable_reason("win32", shim)
 
     monkeypatch.setattr(pkg, "package_full_name", lambda _p, _e: "Nous.Hermes_1.2.3.0_x64__abc123")
     seen: list[str] = []

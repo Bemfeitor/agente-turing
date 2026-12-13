@@ -318,7 +318,7 @@ def _transcribe_xai(
 
     def _post() -> Any:
         # Always name the model: xAI moved the server default from 1.0 to 2.0 mid-September and
-        # will retire 1.0, so an omitted field silently changes what Hermes runs.
+        # will retire 1.0, so an omitted field silently changes what Turing runs.
         resolved_model = normalize_xai_stt_model(model_name)
         data: dict[str, str] = {"model": resolved_model}
         if language:
@@ -330,7 +330,7 @@ def _transcribe_xai(
         data.update({flag: "true" for flag, default in flags if is_truthy_value(xai_config.get(flag, default))})
 
         def _post_transcription(bearer: str, endpoint_base_url: str):
-            headers = {"Authorization": f"Bearer {bearer}", "User-Agent": hermes_user_agent("Hermes-Agent")}
+            headers = {"Authorization": f"Bearer {bearer}", "User-Agent": hermes_user_agent("Turing-Agent")}
             return _post_audio_multipart(f"{endpoint_base_url}/stt", headers, file_path, data)
 
         response = _post_transcription(api_key, _resolve_base_url(creds))
@@ -409,7 +409,7 @@ def _transcribe_deepinfra(
                               provider_label="deepinfra", language=language, prompt=prompt)
 
 
-# Gemini Transcribe takes the container's own MIME type; extensions Hermes accepts map onto it.
+# Gemini Transcribe takes the container's own MIME type; extensions Turing accepts map onto it.
 _GEMINI_AUDIO_MIME = {".mp3": "audio/mp3", ".mpga": "audio/mpeg", ".mpeg": "audio/mpeg", ".wav": "audio/wav",
                       ".m4a": "audio/m4a", ".mp4": "audio/m4a", ".aac": "audio/aac", ".flac": "audio/flac",
                       ".ogg": "audio/ogg", ".oga": "audio/ogg", ".opus": "audio/opus", ".webm": "audio/webm",

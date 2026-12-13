@@ -12,7 +12,7 @@ non-default value. Two kinds of value land in config.yaml without the user choos
 
 This script reads both from every stable tag released without that fix, from the fix's parent
 commit and from the working tree's template, and writes, per current DEFAULT_CONFIG leaf path,
-the values (other than today's default) that Hermes itself once wrote there. The metric treats
+the values (other than today's default) that Turing itself once wrote there. The metric treats
 those values as "not changed by the user".
 
 Usage: scripts/hermes-python scripts/gen_former_config_defaults.py [--check]

@@ -173,7 +173,7 @@ async def test_hello_and_client_capabilities_answer_and_apply_the_same_declarati
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("bad", [{"name": "Hermes"}, {"name": "x", "version": "v 1"}])
+@pytest.mark.parametrize("bad", [{"name": "Turing"}, {"name": "x", "version": "v 1"}])
 async def test_a_malformed_client_in_the_hello_is_refused_before_anything_applies(tmp_path, monkeypatch, bad):
     from tests.tui_gateway.test_client_identity_hello import _hello_connection
     from tui_gateway import server_requests

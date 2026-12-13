@@ -64,7 +64,7 @@ async def test_a_hello_is_kept_on_the_connection_without_an_unknown_kind(tmp_pat
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize('bad', [{'name': 'Hermes'}, {'name': 'x', 'kind': 7}, {'name': 'x', 'version': 'v 1'}, None])
+@pytest.mark.parametrize('bad', [{'name': 'Turing'}, {'name': 'x', 'kind': 7}, {'name': 'x', 'version': 'v 1'}, None])
 async def test_a_malformed_hello_is_refused_and_the_earlier_one_kept(tmp_path, monkeypatch, bad):
     conn, connection, peer = await _hello_connection(tmp_path, monkeypatch)
     try:

@@ -1,4 +1,4 @@
-"""Tests for the shared Hermes Agent OAuth callback page renderer and handlers."""
+"""Tests for the shared Turing Agent OAuth callback page renderer and handlers."""
 
 from __future__ import annotations
 
@@ -47,9 +47,9 @@ def test_render_oauth_callback_page_includes_nous_girl_card_and_themes():
     assert '<meta name="color-scheme" content="light dark">' in html_text
     assert '<meta name="referrer" content="no-referrer">' in html_text
     assert "<h1>Google AI Ultra connected.</h1>" in html_text
-    assert "You can close this tab and return to Hermes Agent." in html_text
+    assert "You can close this tab and return to Turing Agent." in html_text
     assert "<span>Google AI Ultra plan</span>" in html_text
-    assert '<span class="brand">Hermes Agent</span>' in html_text
+    assert '<span class="brand">Turing Agent</span>' in html_text
     assert "<span>Nous Research</span>" in html_text
     assert 'class="card status-success"' in html_text
     # Packaged light + dark Nous Girl artwork embedded via zero-JS <picture>
@@ -131,7 +131,7 @@ def test_render_provider_callback_page_avoids_claiming_connected_before_exchange
     html_text = render_provider_callback_page("Google AI Ultra plan")
 
     assert "<h1>Authorization received.</h1>" in html_text
-    assert "Return to Hermes Agent to confirm sign-in completed." in html_text
+    assert "Return to Turing Agent to confirm sign-in completed." in html_text
     assert "connected." not in html_text.lower()
     assert "<span>Google AI Ultra plan</span>" in html_text
 

@@ -309,7 +309,7 @@ def test_g2_target_archived_by_watermark_compaction_resolves_to_its_active_clone
 
 # ── NewSession carries system_prompt / display_name / origin into persistence.conversation.sessions.SessionRepository.create ──
 
-PROMPT = "You are Hermes.\n\n  spaced\u00a0nbsp\ttab\n"
+PROMPT = "You are Turing.\n\n  spaced\u00a0nbsp\ttab\n"
 ORIGIN = {"platform": "telegram", "chat_id": "c9", "thread_id": None}
 
 

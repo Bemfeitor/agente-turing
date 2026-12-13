@@ -1,4 +1,4 @@
-"""--clone-all leaves the host's own trees at the Hermes root (portal-recovery/, lost+found/) behind."""
+"""--clone-all leaves the host's own trees at the Turing root (portal-recovery/, lost+found/) behind."""
 import os
 from pathlib import Path
 
@@ -19,7 +19,7 @@ def profile_env(tmp_path, monkeypatch):
 @pytest.mark.platforms("posix")
 @pytest.mark.skipif(getattr(os, "geteuid", lambda: 1)() == 0, reason="root bypasses chmod 0o000")
 def test_clone_all_skips_unreadable_host_managed_root_dirs(profile_env):
-    """Hermes Cloud keeps root-owned files under the Hermes root's portal-recovery/ (and a
+    """Turing Cloud keeps root-owned files under the Turing root's portal-recovery/ (and a
     volume has a root-only lost+found/). The agent cannot read them, so copying them aborted
     the whole clone. They belong to the host: leave them out, at the root only."""
     default_home = profile_env / ".hermes"
@@ -70,7 +70,7 @@ def test_clone_all_leaves_excluded_root_junctions_behind(profile_env):
 
 
 def test_clone_all_from_a_named_profile_keeps_its_portal_recovery_dir(profile_env):
-    """Only the Hermes root's portal-recovery/ is the host's; in a named profile it is user data."""
+    """Only the Turing root's portal-recovery/ is the host's; in a named profile it is user data."""
     (profile_env / ".hermes" / "config.yaml").write_text("model: test", encoding="utf-8")
     source = create_profile("work", no_alias=True)
     (source / "portal-recovery").mkdir()

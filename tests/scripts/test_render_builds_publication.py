@@ -96,7 +96,7 @@ def test_tag_publication_pending_rerun_stale_and_dry_run(monkeypatch, r2_server,
     appinstaller_url = rbt.r2.public_url_for(base, f'releases/win32/{channel}/{channel}.appinstaller')
     assert '.appinstaller' not in page
     assert 'App Installer (automatic updates)' not in page
-    assert 'Hermes Agent Canary' not in page
+    assert 'Turing Agent Canary' not in page
     assert '<!-- hermes-linux-rows -->' not in page
     assert '.appinstaller' not in body
 
@@ -105,7 +105,7 @@ def test_tag_publication_pending_rerun_stale_and_dry_run(monkeypatch, r2_server,
     assert set(re.findall(r'href="(http[^"]+)"', channel_page)) == expected | {release_url, appinstaller_url}
     assert '<td>Windows</td><td>Universal (x64 + ARM64)</td>' in channel_page
     assert f'<a href="{appinstaller_url}">App Installer (automatic updates)</a>' in channel_page
-    assert ('Hermes Agent Canary — nightly preview builds' in channel_page) == (channel == 'canary')
+    assert ('Turing Agent Canary — nightly preview builds' in channel_page) == (channel == 'canary')
     assert '<!-- hermes-linux-rows -->' not in channel_page
     render()
     assert release_body['body'] == body
@@ -295,8 +295,8 @@ def test_channel_pages_emit_appinstaller_row_first_under_desktop_and_match_acros
     assert _parse_hermes_build_metas(from_manifest) == [tag]
     assert from_manifest.count('<!-- hermes-linux-rows -->') == 1
 
-    desktop_section = _section_html(from_manifest, 'Hermes Desktop')
-    light_section = _section_html(from_manifest, 'Hermes Light (remote-only client)')
+    desktop_section = _section_html(from_manifest, 'Turing Desktop')
+    light_section = _section_html(from_manifest, 'Turing Light (remote-only client)')
     appinstaller_url = rbt.r2.public_url_for(base, f'releases/win32/{channel}/{channel}.appinstaller')
     appinstaller_row = (
         f'<tr><td>Windows</td><td>Universal (x64 + ARM64)</td>'
@@ -323,7 +323,7 @@ def test_channel_pages_emit_appinstaller_row_first_under_desktop_and_match_acros
     ) in from_manifest
 
     if channel == 'canary':
-        assert 'Hermes Agent Canary — nightly preview builds' in from_manifest
+        assert 'Turing Agent Canary — nightly preview builds' in from_manifest
         assert 'side by side' in from_manifest
         assert 'hermes-canary' in from_manifest
         assert '~/.hermes/' in from_manifest
@@ -332,7 +332,7 @@ def test_channel_pages_emit_appinstaller_row_first_under_desktop_and_match_acros
         assert 'HERMES_HOME' in from_manifest
         assert 'Reopening Stable restores the older app, not older data.' in from_manifest
     else:
-        assert 'Hermes Agent Canary' not in from_manifest
+        assert 'Turing Agent Canary' not in from_manifest
         assert 'hermes-canary' not in from_manifest
         assert '~/.hermes/' not in from_manifest
         assert r'%LOCALAPPDATA%\hermes' not in from_manifest
@@ -377,9 +377,9 @@ def test_channel_pages_without_bundled_windows_assets_omit_appinstaller_even_wit
     assert 'App Installer (automatic updates)' not in from_manifest
     assert 'Only objects this release actually staged in the bucket are listed.' in from_manifest
     assert 'follows the' not in from_manifest
-    assert '\n<!-- hermes-linux-rows -->\n</tbody>' in _section_html(from_manifest, 'Hermes Desktop')
-    assert '<!-- hermes-linux-rows -->' not in _section_html(from_manifest, 'Hermes Light (remote-only client)')
-    assert ('Hermes Agent Canary — nightly preview builds' in from_manifest) == (channel == 'canary')
+    assert '\n<!-- hermes-linux-rows -->\n</tbody>' in _section_html(from_manifest, 'Turing Desktop')
+    assert '<!-- hermes-linux-rows -->' not in _section_html(from_manifest, 'Turing Light (remote-only client)')
+    assert ('Turing Agent Canary — nightly preview builds' in from_manifest) == (channel == 'canary')
 
 
 def test_per_tag_attempt_and_commit_pages_omit_appinstaller_and_canary_intro():
@@ -393,10 +393,10 @@ def test_per_tag_attempt_and_commit_pages_omit_appinstaller_and_canary_intro():
     per_tag_canary = downloads_page.render_page(canary_tag, canary_assets, base)
     assert '.appinstaller' not in per_tag_canary
     assert 'App Installer (automatic updates)' not in per_tag_canary
-    assert 'Hermes Agent Canary' not in per_tag_canary
+    assert 'Turing Agent Canary' not in per_tag_canary
     assert 'Only objects this release actually staged in the bucket are listed.' in per_tag_canary
     assert 'follows the' not in per_tag_canary
-    assert '\n<!-- hermes-linux-rows -->\n</tbody>' in _section_html(per_tag_canary, 'Hermes Desktop')
+    assert '\n<!-- hermes-linux-rows -->\n</tbody>' in _section_html(per_tag_canary, 'Turing Desktop')
 
     per_tag_with_key = downloads_page.render_page(
         canary_tag,
@@ -433,7 +433,7 @@ def test_per_tag_attempt_and_commit_pages_omit_appinstaller_and_canary_intro():
         channel_page=True,
     )
     assert '.appinstaller' not in commit_page
-    assert 'Hermes Agent Canary' not in commit_page
+    assert 'Turing Agent Canary' not in commit_page
     assert '<!-- hermes-linux-rows -->' not in commit_page
 
     arm64_only_rows = dict(
@@ -441,7 +441,7 @@ def test_per_tag_attempt_and_commit_pages_omit_appinstaller_and_canary_intro():
             canary_assets,
             windows_appinstaller_key='releases/win32/canary/canary.appinstaller',
         )
-    )['Hermes Desktop']
+    )['Turing Desktop']
     assert arm64_only_rows[0] == (
         'Windows',
         'Universal (x64 + ARM64)',
@@ -449,7 +449,7 @@ def test_per_tag_attempt_and_commit_pages_omit_appinstaller_and_canary_intro():
         'releases/win32/canary/canary.appinstaller',
     )
     assert arm64_only_rows[1][0] == 'Windows' and arm64_only_rows[1][1] == 'ARM (arm64 / aarch64)'
-    default_rows = dict(downloads_page.table_rows(canary_assets))['Hermes Desktop']
+    default_rows = dict(downloads_page.table_rows(canary_assets))['Turing Desktop']
     assert len(default_rows) == 1 and default_rows[0][1] == 'ARM (arm64 / aarch64)'
 
     light_only = downloads_page.parse_assets([
@@ -461,10 +461,10 @@ def test_per_tag_attempt_and_commit_pages_omit_appinstaller_and_canary_intro():
             windows_appinstaller_key='releases/win32/canary/canary.appinstaller',
         )
     )
-    assert 'Hermes Desktop' not in light_sections
+    assert 'Turing Desktop' not in light_sections
     assert all(
         row[2] != 'App Installer (automatic updates)'
-        for row in light_sections['Hermes Light (remote-only client)']
+        for row in light_sections['Turing Light (remote-only client)']
     )
 
 
@@ -519,7 +519,7 @@ def test_channel_appinstaller_row_preserves_exact_vm_proof_gate_on_msixbundle_ro
     assert verified.count('App Installer (automatic updates)') == 1
     assert verified.count(downloads_page.VERIFIED_MSIXBUNDLE_LABEL) == 2
     assert verified.count('MSIXBUNDLE (manual install and updates)') == 1
-    desktop_verified = _section_html(verified, 'Hermes Desktop')
+    desktop_verified = _section_html(verified, 'Turing Desktop')
     assert desktop_verified.index('App Installer (automatic updates)') < desktop_verified.index(
         downloads_page.VERIFIED_MSIXBUNDLE_LABEL
     )

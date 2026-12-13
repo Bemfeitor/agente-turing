@@ -91,11 +91,11 @@ def test_notifier_activates_only_the_requested_profile(backend, monkeypatch, gat
 def test_process_credential_is_activation_only_and_dashboard_login_still_works(backend, tmp_path):
     client, root, secondary, token = backend
     body = {"name": "activation-probe", "home": str(root)}
-    valid = {"X-Hermes-Session-Token": token}
+    valid = {"X-Turing-Session-Token": token}
     rejected_headers = [
-        {}, {"X-Hermes-Session-Token": "stale-token"},
+        {}, {"X-Turing-Session-Token": "stale-token"},
         {"Authorization": f"Bearer {token}"},
-        [("X-Hermes-Session-Token", token), ("X-Hermes-Session-Token", token)],
+        [("X-Turing-Session-Token", token), ("X-Turing-Session-Token", token)],
         {**valid, "Origin": "https://example.test"}, {**valid, "Origin": ""},
     ]
     for headers in rejected_headers:

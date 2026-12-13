@@ -5,7 +5,7 @@ description: "How an SSH-tunnel client (Desktop or mobile SSH mode) reaches the 
 
 # Gateway over SSH: client contract
 
-This page is for authors of a client that reaches a Hermes host over SSH: it runs commands on
+This page is for authors of a client that reaches a Turing host over SSH: it runs commands on
 the host, forwards the gateway's loopback port, and then talks to the gateway as a local client
 would. Two commands on the host give it everything it needs:
 
@@ -46,7 +46,7 @@ administrator's OpenSSH login); it is `false` everywhere else, and a host that d
 key is treated as `false`. It is the value `attach --json` reports in
 `start_context.windows_service_session`. See client rule 2.
 
-A host whose Hermes predates this command exits non-zero and prints no JSON on stdout. That is
+A host whose Turing predates this command exits non-zero and prints no JSON on stdout. That is
 the signal to use the client's previous SSH path.
 
 ## `hermes gateway tickets --serve --json`
@@ -160,7 +160,7 @@ and is bound to that gateway instance. The HTTP API answers `401` to it. Request
 every dial, including a reconnect.
 
 **Using an HTTP ticket.** Send it on one HTTP request to the forwarded `api_origin`, in the
-`X-Hermes-Gateway-Ticket` header, with no `Origin` header. A ticket is single-use: it
+`X-Turing-Gateway-Ticket` header, with no `Origin` header. A ticket is single-use: it
 authenticates exactly one request, expires `expires_in` seconds after it was minted, and is bound
 to one agent and to that gateway instance. Request a fresh ticket for every HTTP request. The
 ticket `attach` returns is for the WebSocket only; the HTTP API answers `401` to it.
@@ -175,7 +175,7 @@ a client must not log them either.
    fall back: show a gateway refusal (authorization, draining, another session, agent) to the user.
 2. **A Windows service session only attaches.** If the probe reports
    `"windows_service_session": true`, run `attach --json` only, never `--start`. If the gateway
-   is absent, tell the user to start Hermes from a normal (non-administrator) window on that
+   is absent, tell the user to start Turing from a normal (non-administrator) window on that
    machine's desktop. Do not suggest `hermes gateway install`: it can start the gateway elevated,
    which that user's own windows are then refused by. A host that does not report the key is
    treated as `false`.

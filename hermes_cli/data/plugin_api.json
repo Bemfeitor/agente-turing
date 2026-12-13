@@ -1,10 +1,10 @@
 {
   "_comment": [
-    "The modules and names a plugin may import from Hermes core. `hermes plugins validate` warns on any other",
-    "Hermes import (hermes_cli/plugin_validate_private_imports.py), and scripts/gen_plugin_api_docs.py renders",
+    "The modules and names a plugin may import from Turing core. `hermes plugins validate` warns on any other",
+    "Turing import (hermes_cli/plugin_validate_private_imports.py), and scripts/gen_plugin_api_docs.py renders",
     "apps/docs/content/en/developer-guide/plugins/public-api.md from this file.",
     "A `module` entry allows the module and its non-underscore names; `module:Name` allows that one name.",
-    "Harvested from the Hermes-module imports in the developer-guide and plugin docs, what PluginContext hands",
+    "Harvested from the Turing-module imports in the developer-guide and plugin docs, what PluginContext hands",
     "out, and the names those pages tell authors to call, raise, return or subclass. Re-harvest when they change."
   ],
   "groups": [
@@ -250,7 +250,7 @@
       ]
     },
     {
-      "source": "plugins/index.md § Check file paths and read YAML with Hermes's own helpers",
+      "source": "plugins/index.md § Check file paths and read YAML with Turing's own helpers",
       "entries": [
         "agent.file_safety:get_read_block_error",
         "agent.file_safety:raise_if_read_blocked",
@@ -267,25 +267,25 @@
       ]
     },
     {
-      "source": "plugins/index.md § Read a Retry-After header the way Hermes does",
+      "source": "plugins/index.md § Read a Retry-After header the way Turing does",
       "entries": [
         "agent.retry_utils:parse_retry_after_seconds"
       ]
     },
     {
-      "source": "plugins/index.md § Price a main-endpoint call with the key Hermes uses",
+      "source": "plugins/index.md § Price a main-endpoint call with the key Turing uses",
       "entries": [
         "agent.aux_accounting:main_endpoint_pricing_key"
       ]
     },
     {
-      "source": "plugins/index.md § Send the Hermes User-Agent header",
+      "source": "plugins/index.md § Send the Turing User-Agent header",
       "entries": [
         "hermes_cli.version_info:hermes_user_agent"
       ]
     },
     {
-      "source": "plugins/index.md § Call xAI with the credentials Hermes resolves",
+      "source": "plugins/index.md § Call xAI with the credentials Turing resolves",
       "entries": [
         "hermes_cli.auth_xai:resolve_xai_http_credentials",
         "hermes_cli.auth_xai:has_xai_credentials"
@@ -344,7 +344,7 @@
       ]
     },
     {
-      "source": "plugins/index.md § Read the root Hermes home's config",
+      "source": "plugins/index.md § Read the root Turing home's config",
       "entries": [
         "hermes_cli.config_effective:load_root_config",
         "hermes_cli.config_effective:RootConfigUnavailable"

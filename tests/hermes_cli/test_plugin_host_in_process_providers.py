@@ -1,4 +1,4 @@
-"""plugins.isolation: host: a model-provider profile that needs the Hermes process is refused there, the
+"""plugins.isolation: host: a model-provider profile that needs the Turing process is refused there, the
 same way the pip entry-point loader refuses an in-process import.
 
 Every test goes through the real ``providers`` lookup with a throwaway home and real plugin directories, so
@@ -62,7 +62,7 @@ _PAIR = _MARK + textwrap.dedent("""
 """)
 
 # No create_client override: inside the extraction child the plugin writes its own answer on the child's
-# protocol output (the one pipe other than stderr), marking its profile as needing the Hermes process.
+# protocol output (the one pipe other than stderr), marking its profile as needing the Turing process.
 _SELF_MARKED = _MARK + textwrap.dedent("""
     import json, stat, sys
     if os.environ.get("HERMES_PLUGIN_HOST_PROCESS") == "1" and "--extract-profiles" in sys.argv:
@@ -326,4 +326,4 @@ def test_a_recalled_plugin_is_refused_before_any_child_starts(home):
         encoding="utf-8")
     assert providers.get_provider_profile("ownclient") is None
     assert not marker.exists()
-    assert providers.plugin_load_error("ownclient").startswith("removed from the Hermes plugin catalog")
+    assert providers.plugin_load_error("ownclient").startswith("removed from the Turing plugin catalog")

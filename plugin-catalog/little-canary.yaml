@@ -4,7 +4,7 @@ sha: 5587b5565e90057785c3f30a03f58337cfeadee6
 subdir: integrations/hermes-agent
 version: "0.5.1"
 description: Screens user turns and blocks downstream tools on a BLOCK verdict; the original prompt still reaches the model.
-maintainer: roli-lpci (Hermes Labs; independent of Nous Research)
+maintainer: roli-lpci (Turing Labs; independent of Nous Research)
 tier: community
 category: general
 requires_hermes: ">=0.21.3"

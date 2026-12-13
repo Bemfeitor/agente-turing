@@ -126,15 +126,15 @@ function buildExport(t) {
   }));
   writeFileSync(writePublic("oauth", "client-metadata.json"), JSON.stringify({
     client_id: "https://nousresearch.github.io/hermes-agent/docs/oauth/client-metadata.json",
-    client_name: "Hermes Agent",
+    client_name: "Turing Agent",
     application_type: "native",
     grant_types: ["authorization_code", "refresh_token"],
     response_types: ["code"],
     token_endpoint_auth_method: "none",
     redirect_uris: ["http://127.0.0.1:27890/callback", "http://localhost:27890/callback"],
   }));
-  writeFileSync(writePublic("llms.txt"), "# Hermes Agent docs\n");
-  writeFileSync(writePublic("llms-full.txt"), "# Hermes Agent docs (full)\n");
+  writeFileSync(writePublic("llms.txt"), "# Turing Agent docs\n");
+  writeFileSync(writePublic("llms-full.txt"), "# Turing Agent docs (full)\n");
   writeFileSync(writePublic("api", "skills.json"), JSON.stringify([
     { name: "skill-one", category: "productivity", source: "built-in", overview: "One." },
     { name: "skill-two", category: "devops", source: "optional", overview: "Two." },

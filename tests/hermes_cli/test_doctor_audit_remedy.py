@@ -107,7 +107,7 @@ def test_doctor_npm_audit_never_touches_sealed_bundle_or_creates_mirror(monkeypa
     from pathlib import Path
     import hermes_cli.doctor as doctor_mod
 
-    project = tmp_path / "Hermes.app" / "Contents" / "Resources" / "agent-payload" / "hermes-agent"
+    project = tmp_path / "Turing.app" / "Contents" / "Resources" / "agent-payload" / "hermes-agent"
     install_bridge = project / "scripts" / "whatsapp-bridge"
     install_bridge.mkdir(parents=True)
     (install_bridge / "bridge.js").write_text("// bridge\n", encoding="utf-8")
@@ -144,7 +144,7 @@ def test_doctor_npm_audit_audits_existing_hermes_home_mirror_on_sealed_bundle(mo
     from pathlib import Path
     import hermes_cli.doctor as doctor_mod
 
-    project = tmp_path / "Hermes.app" / "Contents" / "Resources" / "agent-payload" / "hermes-agent"
+    project = tmp_path / "Turing.app" / "Contents" / "Resources" / "agent-payload" / "hermes-agent"
     install_bridge = project / "scripts" / "whatsapp-bridge"
     install_bridge.mkdir(parents=True)
     (install_bridge / "bridge.js").write_text("// bridge\n", encoding="utf-8")

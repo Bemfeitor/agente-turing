@@ -62,7 +62,7 @@ def resolve_env_or_cfg(env_name: str, cfg_value: Any) -> str:
     return os.environ.get(env_name, "").strip() or str(cfg_value or "").strip()
 
 
-# Process-scoped random fallback signing keys keyed by normalized Hermes home. Held here rather
+# Process-scoped random fallback signing keys keyed by normalized Turing home. Held here rather
 # than inside a provider module because ``discover_plugins(force=True)`` evicts and re-executes
 # ``hermes_plugins.<slug>`` on every forced re-discovery, which would wipe module-level globals.
 _PROCESS_FALLBACK_SECRETS: dict[str, bytes] = {}

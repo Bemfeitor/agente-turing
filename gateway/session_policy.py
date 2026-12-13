@@ -1309,11 +1309,11 @@ def workspace_ready(policy) -> bool:
 
 
 def recover_workspace(authority, session_id, policy) -> str | None:
-    """Before a turn: a session whose Hermes worktree (``<repo>/.worktrees/<name>``) was removed
+    """Before a turn: a session whose Turing worktree (``<repo>/.worktrees/<name>``) was removed
     gets a new tree at the same path, on its old branch when that survived, and its viewers a
     warning saying so. The path stays, so the frozen cwd and the cached prompt still hold.
 
-    -> the recreated path, or None (folder present, or not a worktree Hermes can recreate: the
+    -> the recreated path, or None (folder present, or not a worktree Turing can recreate: the
     turn is then refused ``workspace_unavailable`` as before).
     """
     if policy is None or not session_id or workspace_ready(policy) or not Path(policy.cwd).is_absolute():

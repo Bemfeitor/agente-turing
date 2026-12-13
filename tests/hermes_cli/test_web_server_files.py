@@ -944,7 +944,7 @@ def _names(client, folder):
 
 def test_the_migration_backups_and_record_are_refused_like_env(forced_files_client, monkeypatch):
     """A backend migration's backups (the copy of .env, a hand-started backend's environment and command line)
-    and its record, directly under a Hermes home or a profile home, are refused exactly as .env is: never
+    and its record, directly under a Turing home or a profile home, are refused exactly as .env is: never
     listed, read, streamed, downloaded or written. Matched without regard to case."""
     client, root = forced_files_client
     home = root / "hermes-home"
@@ -975,7 +975,7 @@ def test_the_migration_backups_and_record_are_refused_like_env(forced_files_clie
 
 
 def test_an_unrelated_projects_backend_migration_names_are_ordinary_files(forced_files_client, monkeypatch):
-    """Outside a Hermes home the two names are a project's own: listed, read, downloaded and written as any file
+    """Outside a Turing home the two names are a project's own: listed, read, downloaded and written as any file
     (nothing changes for a user who never migrated)."""
     client, root = forced_files_client
     monkeypatch.setenv("HERMES_HOME", str(root / "hermes-home"))

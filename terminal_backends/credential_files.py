@@ -119,7 +119,7 @@ def _read_guard_allows_mount(rel: str, resolved: Path, hermes_home: Path, refusa
 
 
 def _is_agent_state(rel_parts: tuple[str, ...]) -> bool:
-    """True when the HERMES_HOME-relative *rel_parts* name Hermes' own agent state
+    """True when the HERMES_HOME-relative *rel_parts* name Turing's own agent state
     (``SKILL_UNMOUNTABLE_SUBPATHS``, also under ``profiles/<name>/``), matched case-insensitively;
     the SQLite sidecars ``state.db-wal``/``-shm``/``-journal`` count as the store, while a credential
     that merely shares a prefix (``cron-token.json``) does not. A spelling that climbs out of the home
@@ -157,7 +157,7 @@ def register_credential_file(relative_path: str, container_base: str = "/root/.h
     # protected) and the resolved file the upload reads.
     if (_is_agent_state(Path(os.path.normpath(relative_path)).parts)
             or _is_agent_state(resolved.relative_to(get_hermes_home().resolve()).parts)):
-        logger.warning("credential_files: refused %r — Hermes agent state is not a skill credential file", relative_path)
+        logger.warning("credential_files: refused %r — Turing agent state is not a skill credential file", relative_path)
         return False
 
     container_path = f"{container_base.rstrip('/')}/{relative_path}"
@@ -333,7 +333,7 @@ _CACHE_DIRS: list[tuple[str, str]] = [
     # Mount it so the agent's file tools can read dropped binaries (zip/pdf/...) from inside sandbox
     # containers instead of dangling host paths (#76577).
     ("attachments", "attachments"),
-    # Desktop stages a large plain-text paste as a `.txt` under this Hermes-managed dir
+    # Desktop stages a large plain-text paste as a `.txt` under this Turing-managed dir
     # (apps/desktop/electron/composer-paste.ts; `COMPOSER_PASTES_DIRNAME` in
     # agent/context_references.py) and attaches it as `@file:`. Without a mount/sync
     # entry, remote execution backends (ssh/daytona/vercel_sandbox) never received the

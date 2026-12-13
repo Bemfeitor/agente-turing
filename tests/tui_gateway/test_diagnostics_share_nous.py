@@ -271,7 +271,7 @@ def test_share_nous_upload_failure_is_structured(monkeypatch):
 
 def test_share_nous_redacts_browser_client_log_tickets_and_session_headers(captured_upload):
     """Browser client logs attached via extra_files must get server-side redaction for
-    Webapp tickets, ws_ticket, session_token, and X-Hermes-Session-Token headers too."""
+    Webapp tickets, ws_ticket, session_token, and X-Turing-Session-Token headers too."""
     canaries = {
         "ticket": "h158_ticket_canary_9876543210",
         "ws_ticket": "h158_wsticket_canary_9876543210",
@@ -286,8 +286,8 @@ def test_share_nous_redacts_browser_client_log_tickets_and_session_headers(captu
             f"2026-12-06 01:02:03,004 [browser error] ws dial failed wss://host.invalid/api/ws?ticket={canaries['ticket']}&ws_ticket={canaries['ws_ticket']}",
             f"2026-12-06 01:02:03,005 [browser warn] auth redirect https://host.invalid/?session_token={canaries['session_token']}&next=%2Fapi%2Fws%3Fticket%3D{canaries['enc_ticket']}",
             f"2026-12-06 01:02:03,006 [browser warn] nested https://host.invalid/?r=x%2526ws_ticket%253D{canaries['dbl_ws']}",
-            f"2026-12-06 01:02:03,007 [browser error] X-Hermes-Session-Token: {canaries['hdr_bare']}",
-            f'2026-12-06 01:02:03,008 [browser error] headers={{"X-Hermes-Session-Token": "{canaries["hdr_json"]}"}}',
+            f"2026-12-06 01:02:03,007 [browser error] X-Turing-Session-Token: {canaries['hdr_bare']}",
+            f'2026-12-06 01:02:03,008 [browser error] headers={{"X-Turing-Session-Token": "{canaries["hdr_json"]}"}}',
         ]
     )
 

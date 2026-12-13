@@ -49,7 +49,7 @@ _HOMEBREW_CI_POLLER_HINT = (
 
 # A foreground call whose only backgrounding was a trailing `&` is spawned as background=true.
 _AUTO_BACKGROUND_NOTE = (
-    "Ran in the background (the trailing & was converted to background=true; Hermes tracks the "
+    "Ran in the background (the trailing & was converted to background=true; Turing tracks the "
     "process). Do NOT re-run it. Use process_manage (poll/log/wait/kill, session_id above) to check it."
 )
 
@@ -63,7 +63,7 @@ _ASYNC_UNSUPPORTED_NOTE = (
 
 # A finite run's turn waits for its own notify_on_complete processes before it ends.
 _FINITE_DELIVERY_NOTE = (
-    "This is a one-shot run: when you end your turn, Hermes waits for this process and gives you its exit code "
+    "This is a one-shot run: when you end your turn, Turing waits for this process and gives you its exit code "
     "and output before the run finishes. Do NOT poll it; do other work or end your turn."
 )
 

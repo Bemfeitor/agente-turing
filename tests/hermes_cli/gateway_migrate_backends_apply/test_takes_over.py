@@ -180,8 +180,8 @@ def test_the_legacy_units_own_gateway_is_replaced_not_reported_as_outside_its_se
 
 @pytest.mark.parametrize(("unit", "env", "expected"), [
     ({"system": True}, ({}, None), "legacy system-wide gateway unit"),
-    ({}, ({"HERMES_HOME": "/srv/other"}, None), "it serves another Hermes home (/srv/other)"),
-    ({}, ({}, "an EnvironmentFile cannot be read"), "which Hermes home it serves cannot be told"),
+    ({}, ({"HERMES_HOME": "/srv/other"}, None), "it serves another Turing home (/srv/other)"),
+    ({}, ({}, "an EnvironmentFile cannot be read"), "which Turing home it serves cannot be told"),
 ])
 def test_a_legacy_unit_it_cannot_replace_blocks(home, tmp_path, capsys, unit, env, expected):
     host, _ = _legacy_host(home, tmp_path, **unit)

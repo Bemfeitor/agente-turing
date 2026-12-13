@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 
 #: After the profile-qualified ``hermes`` (``hermes -p NAME``), the way the migration prints its own steps.
 PLAN_ARGS = "gateway migrate --backends --apply --dry-run"
-#: Backends Hermes Desktop owns are its own business, never offered for migration.
+#: Backends Turing Desktop owns are its own business, never offered for migration.
 _DESKTOP_OWNED = frozenset({"desktop-ssh", "desktop-local"})
 #: Overall wall-clock budget for waiting on the post-update old-backend scan; on timeout the notice is skipped.
 _SCAN_TIMEOUT_SECONDS = 5.0
@@ -116,15 +116,15 @@ def old_backend_notice(home: Path | None = None) -> str | None:
     if not found:
         return None
     what = "; ".join(_describe(item) for item in found)
-    noun = "an old Hermes backend" if len(found) == 1 else f"{len(found)} old Hermes backends"
+    noun = "an old Turing backend" if len(found) == 1 else f"{len(found)} old Turing backends"
     if _chats_relayed_to_gateway(home):
         chats = ("Chats from phones and browsers connected to it already run in the gateway: this old backend "
                  "only passes them through, so moving it mainly changes which address serves what.")
     else:
         chats = ("Phones and browsers connected to it use a second copy "
-                 "of Hermes that runs its own chats, apart from the gateway.")
+                 "of Turing that runs its own chats, apart from the gateway.")
     return (f"Found {noun} for this profile: {what}. {chats} Moving it to the gateway makes its "
-            "address serve the Webapp (the browser version of Hermes Desktop); the Web Dashboard's pages are "
+            "address serve the Webapp (the browser version of Turing Desktop); the Web Dashboard's pages are "
             "not served at that address. The dry run lists what changes. To see what moving it to the gateway "
             f"would do (this changes nothing): {plan_command(home)}")
 

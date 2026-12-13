@@ -35,7 +35,7 @@ async def _mutate(fixture, operation, payload):
 @pytest_asyncio.fixture
 async def reset_history(tmp_path, monkeypatch):
     # A linked worktree's Git metadata can live under the operator's protected
-    # Hermes home. This fixture never runs an updater; keep its marker probe in
+    # Turing home. This fixture never runs an updater; keep its marker probe in
     # tmp_path too, without bypassing the real-home I/O guard.
     monkeypatch.setattr("hermes_cli._early_recovery.interrupted_pull_marker", lambda root: tmp_path / "update-pull")
     from gateway import run

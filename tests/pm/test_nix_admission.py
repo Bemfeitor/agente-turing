@@ -186,9 +186,9 @@ def test_a_plugin_update_follows_the_same_rule(client, tmp_path, monkeypatch, is
 def test_extras_are_checked_through_the_worker(client, tmp_path, monkeypatch, isolated_python):
     _nix_package(tmp_path, monkeypatch, isolated_python)
     (tmp_path / "home").mkdir()
-    with pytest.raises(InstallError, match="extra 'no-such-extra' \\(no such extra in this Hermes\\)") as caught:
+    with pytest.raises(InstallError, match="extra 'no-such-extra' \\(no such extra in this Turing\\)") as caught:
         client.sync_venv(["no-such-extra"], explicit=True)
-    assert caught.value.remedy == "nothing was changed"  # no rebuild adds an extra Hermes does not declare
+    assert caught.value.remedy == "nothing was changed"  # no rebuild adds an extra Turing does not declare
     assert client.venv_is_current() is True
     assert client.venv_is_current(extras=["no-such-extra"]) is False
     with pytest.raises(InstallError, match="part of its Nix package"):
@@ -323,7 +323,7 @@ def test_missing_reports_extras_against_the_installed_core(tmp_path, monkeypatch
     assert package.missing(["web"]) == []
     assert package.missing(["voice"]) == ["absent-dist>=2 (extra 'voice')"]
     assert package.missing(["all"]) == ["absent-dist>=2 (extra 'all')"]
-    assert package.missing(["unknown"]) == ["extra 'unknown' (no such extra in this Hermes)"]
+    assert package.missing(["unknown"]) == ["extra 'unknown' (no such extra in this Turing)"]
     plugin = tmp_path / "plugin"
     plugin.mkdir()
     (plugin / "plugin.yaml").write_text('name: plugin\npython_dependencies: ["odd-dist>=1", "present-dist>=2", '

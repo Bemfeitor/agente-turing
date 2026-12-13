@@ -60,7 +60,7 @@ def _preflight_service_removability(
                 _, foreign_home = conflict
                 warnings.append(
                     f"Refusing to remove Scheduled Task {svc.identifier}: live task belongs to another "
-                    f"Hermes home ({foreign_home})."
+                    f"Turing home ({foreign_home})."
                 )
                 blockers.append(f"{svc.kind}:{svc.identifier}")
     return blockers
@@ -189,7 +189,7 @@ def _remove_windows_service_checked(svc: SourceServiceRef, warnings: list[str]) 
                 _, foreign_home = conflict
                 warnings.append(
                     f"Refusing to remove Scheduled Task {svc.identifier}: live task belongs to another "
-                    f"Hermes home ({foreign_home})."
+                    f"Turing home ({foreign_home})."
                 )
                 return (False, True)
         try:
@@ -535,7 +535,7 @@ def _reregister_bundled_services(
         if foreign is not None:
             svc_path, foreign_home = foreign
             warnings.append(
-                f"Refusing to overwrite {svc_path}: it belongs to another Hermes home ({foreign_home}); "
+                f"Refusing to overwrite {svc_path}: it belongs to another Turing home ({foreign_home}); "
                 f"keeping pending registration for profile '{profile}'."
             )
             continue

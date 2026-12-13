@@ -1,8 +1,8 @@
 """OSC 7577 Program Resume reporting for the interactive CLI surfaces.
 
-``terminal_notify`` encodes the sequences. This module decides which command brings Hermes back and
+``terminal_notify`` encodes the sequences. This module decides which command brings Turing back and
 keeps one pane's record in step with it: report when the command changes, clear when the user ends
-Hermes, keep the record when the terminal goes away.
+Turing, keep the record when the terminal goes away.
 """
 
 from __future__ import annotations
@@ -127,7 +127,7 @@ class ProgramResumeReporter:
 
     ``sync`` reports the command when it changed; no command (None) or one that cannot be encoded
     sends a clear for a reported record so it is not resumed in its place (best effort: a failed write
-    is dropped). ``clear`` is for the user ending Hermes; ``keep`` closes
+    is dropped). ``clear`` is for the user ending Turing; ``keep`` closes
     the reporter without clearing (signal, terminal loss, relaunch handoff). A lock orders the writes: a SIGCONT
     re-report runs on its own thread and must not land after the user's clear.
     """

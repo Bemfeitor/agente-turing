@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plugin upgrade-preservation verifier (Hermes release-harness hook).
+"""Plugin upgrade-preservation verifier (Turing release-harness hook).
 
 Standalone and stdlib-only. Snapshot/verify are read-only against the home;
 the explicit seed command creates controlled fixtures in a disposable home.
@@ -50,7 +50,7 @@ MAX_EXTERNAL_ENTRIES = 10000
 MAX_METADATA_BYTES = 4 << 20
 INSTALL_METADATA_FILE = ".install-metadata.json"
 CATALOG_SIDECAR_FILE = ".hermes-catalog.json"
-# Ephemeral staging directories and atomic-write/lock artifacts Hermes creates
+# Ephemeral staging directories and atomic-write/lock artifacts Turing creates
 # directly under a plugins/ root during install/update; never user plugins.
 STAGING_DIR_RE = re.compile(
     r"^(?:\.(?:install|update|repin-preview)-[a-z0-9_]{8}|\.previous-[0-9a-f]{32})$"

@@ -49,7 +49,7 @@ def _client_then_offline_request(**kw):
     """Stand-in for PTB's ``HTTPXRequest``: build a client on the resolved proxy, then send one request.
     A scheme-less value now resolves to ``http://...`` and builds, so its failure comes after
     construction: the proxy at 127.0.0.1:1 refuses the connect (no network involved). The stand-in's
-    own httpcore DEBUG trace is not a Hermes call site (and its ``socket_options=`` matches the
+    own httpcore DEBUG trace is not a Turing call site (and its ``socket_options=`` matches the
     ``socks5`` password's pieces), so it stays out of the captured logs."""
     trace = logging.getLogger("httpcore")
     level = trace.level

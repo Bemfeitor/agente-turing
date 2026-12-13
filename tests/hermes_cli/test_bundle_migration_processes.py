@@ -283,14 +283,14 @@ def test_find_running_source_gateway_pids_excludes_foreign_and_unverifiable_home
     assert find_running_source_gateway_pids(source_root, active_home, platform="linux") == [81001, 81004]
     assert require_flags and all(require_flags)
 
-    # A1: Drive-less POSIX path `/Users/Jane/Hermes` must NOT count as absolute on win32.
-    assert _is_absolute_target_path("/Users/Jane/Hermes", "win32") is False
-    assert _is_absolute_target_path("C:\\Hermes", "win32") is True
+    # A1: Drive-less POSIX path `/Users/Jane/Turing` must NOT count as absolute on win32.
+    assert _is_absolute_target_path("/Users/Jane/Turing", "win32") is False
+    assert _is_absolute_target_path("C:\\Turing", "win32") is True
     assert _is_absolute_target_path("\\\\server\\share\\hermes", "win32") is True
 
-    # A7: Discrete Windows argv token `HERMES_HOME=C:\Hermes Team` keeps full space-containing value
-    #     so it never truncates to `C:\Hermes`; empty/flattened argv returns None.
-    assert _argv_hermes_home(["HERMES_HOME=C:\\Hermes Team", "python.exe"], "win32") == Path("C:\\Hermes Team")
+    # A7: Discrete Windows argv token `HERMES_HOME=C:\Turing Team` keeps full space-containing value
+    #     so it never truncates to `C:\Turing`; empty/flattened argv returns None.
+    assert _argv_hermes_home(["HERMES_HOME=C:\\Turing Team", "python.exe"], "win32") == Path("C:\\Turing Team")
     assert _argv_hermes_home([], "win32") is None
 
     # Exact _process_argv must be used on Windows/macOS too (not only Linux) so spaced paths match

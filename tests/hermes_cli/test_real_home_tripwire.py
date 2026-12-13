@@ -87,23 +87,23 @@ def test_rename_cannot_overwrite_a_protected_destination(protected_home, tmp_pat
 def test_installed_desktop_app_can_be_read_but_never_changed(tmp_path, monkeypatch):
     from tests import conftest
 
-    app = tmp_path / "Applications" / "Hermes.app"
+    app = tmp_path / "Applications" / "Turing.app"
     (app / "Contents").mkdir(parents=True)
     plist = app / "Contents" / "Info.plist"
     plist.write_text("unchanged", encoding="utf-8")
-    replacement = tmp_path / "Hermes.app.new"
+    replacement = tmp_path / "Turing.app.new"
     replacement.mkdir()
     changes = [lambda: shutil.rmtree(app), plist.unlink, lambda: replacement.replace(app),
                lambda: plist.write_text("clobbered", encoding="utf-8")]
     try:  # Windows without Developer Mode cannot create symlinks
         (tmp_path / "linked").symlink_to(app.parent, target_is_directory=True)
-        changes.append(lambda: shutil.rmtree(tmp_path / "linked" / "Hermes.app"))
+        changes.append(lambda: shutil.rmtree(tmp_path / "linked" / "Turing.app"))
     except OSError:
         pass
     monkeypatch.setattr(conftest, "_REAL_INSTALLED_GUI_APPS", [os.path.normcase(os.path.realpath(app))])
     assert plist.read_text(encoding="utf-8") == "unchanged"
     for change in changes:
-        with pytest.raises(pytest.fail.Exception, match="REAL installed Hermes desktop app"):
+        with pytest.raises(pytest.fail.Exception, match="REAL installed Turing desktop app"):
             change()
     assert plist.read_text(encoding="utf-8") == "unchanged"
 
@@ -188,7 +188,7 @@ def test_relative_path_metadata_exemption_tracks_working_directory(protected_hom
 
 def test_resolving_a_path_entry_under_the_home_is_command_lookup(protected_home, monkeypatch):
     """Command resolution realpath()s a PATH entry under the home (``~/.hermes/tools/<tool>``)
-    to tell Hermes-managed bin dirs apart; that lstats the entry and each of its ancestors."""
+    to tell Turing-managed bin dirs apart; that lstats the entry and each of its ancestors."""
     from tests.home_io_guard import HomeIOGuard
 
     entry = protected_home / "tools" / "npm" / "bin"
@@ -232,10 +232,10 @@ def test_pm_generation_dir_around_the_running_venv_is_the_interpreter(tmp_path, 
 
 
 def test_hermes_exported_scratch_tmp_is_not_the_test_temp_root(tmp_path):
-    """A Hermes-launched shell hands pytest TMPDIR=<home>/cache/scratch (tagged by
+    """A Turing-launched shell hands pytest TMPDIR=<home>/cache/scratch (tagged by
     HERMES_SCRATCH_DIR). With that home guarded, honoring it would put the session
     sandbox, basetemp and every tempfile default inside the guarded root; the
-    conftest must drop Hermes' own export before anything allocates temp space."""
+    conftest must drop Turing's own export before anything allocates temp space."""
     home = tmp_path / "home"
     scratch = home / "cache" / "scratch"
     scratch.mkdir(parents=True)
@@ -263,8 +263,8 @@ def test_hermes_exported_scratch_tmp_is_not_the_test_temp_root(tmp_path):
 
 
 def test_a_hermes_rooted_pythonpath_entry_is_hermes_owned(tmp_path):
-    """Ownership is by provenance: an entry under a guarded Hermes root is Hermes', one outside it is the
-    developer's, and this checkout is never Hermes' even when the default install put it under the home."""
+    """Ownership is by provenance: an entry under a guarded Turing root is Turing', one outside it is the
+    developer's, and this checkout is never Turing's even when the default install put it under the home."""
     from tests.conftest import PROJECT_ROOT, _hermes_exported_pythonpath
 
     home = tmp_path / "home"
@@ -288,10 +288,10 @@ def test_the_guarded_root_itself_stays_on_pythonpath(tmp_path):
 
 
 def test_hermes_exported_pythonpath_is_not_the_test_search_path(tmp_path):
-    """A Hermes-hosted shell exports its own install on PYTHONPATH so its interpreter can import the
+    """A Turing-hosted shell exports its own install on PYTHONPATH so its interpreter can import the
     installed copy. Handed to pytest, those entries shadow the checkout for every child of a test and put
     reads of the guarded home on the import path, where the tripwire's ``TEST BUG: file I/O against the REAL
-    hermes home`` reads as a product bug. The conftest drops Hermes' entries and keeps the developer's."""
+    hermes home`` reads as a product bug. The conftest drops Turing's entries and keeps the developer's."""
     home = tmp_path / "home"
     install = home / "installs" / "0123456789abcdef" / "hermes-agent"
     install.mkdir(parents=True)
@@ -318,4 +318,4 @@ def test_hermes_exported_pythonpath_is_not_the_test_search_path(tmp_path):
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "1 passed" in result.stdout
-    assert "dropped Hermes-owned PYTHONPATH entries" in result.stdout
+    assert "dropped Turing-owned PYTHONPATH entries" in result.stdout

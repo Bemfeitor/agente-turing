@@ -73,7 +73,7 @@ class HostCallableReleased(LookupError):
 _REMOTE_EXCEPTIONS["HostCallableReleased"] = HostCallableReleased
 
 
-# Hermes exceptions a plugin catches by class across the host boundary, carrying their ``reason``:
+# Turing exceptions a plugin catches by class across the host boundary, carrying their ``reason``:
 # imported when one arrives (this module imports nothing from hermes_cli). Each takes
 # ``(message, reason=...)``.
 _REASONED_EXCEPTIONS = {"PluginClientRequestError": ("hermes_cli.plugin_rpc", "PluginClientRequestError")}
@@ -127,7 +127,7 @@ class Opaque:
         self.type_name, self.text = type_name, text
 
     def __getattr__(self, name: str) -> Any:
-        raise AttributeError(f"{self.type_name!r} is a live object in the Hermes process and is not "
+        raise AttributeError(f"{self.type_name!r} is a live object in the Turing process and is not "
                              f"available inside the plugin host (attribute {name!r})")
 
     def __bool__(self) -> bool:

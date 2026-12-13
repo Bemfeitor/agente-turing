@@ -28,7 +28,7 @@ from tests.waiting import wait_until
 
 @pytest.fixture(autouse=True)
 def _standard_root(monkeypatch):
-    """The homes here stand for the user's standard Hermes root, so steps say `hermes -p NAME`; the root
+    """The homes here stand for the user's standard Turing root, so steps say `hermes -p NAME`; the root
     pin for any other root is tested in test_gateway_migrate_backends_root_pin.py."""
     monkeypatch.setattr("hermes_cli.gateway_migrate_backends_plan._is_standard_root", lambda root: True)
 
@@ -308,7 +308,7 @@ def test_s6_docker_desktop_and_detached_shapes(host, no_writes, monkeypatch):
     host.proc(4309, ["tini", "--"], ppid=4000)
     host.proc(4320, _argv("serve", "--isolated", "--ssh-session-token-file", "/tmp/t", "--port", "0"))
     host.proc(4330, _argv("serve", "--host", "127.0.0.1", "--port", "0"), ppid=4329)
-    host.proc(4329, ["/Applications/Hermes"], ppid=1)
+    host.proc(4329, ["/Applications/Turing"], ppid=1)
     host.proc(4340, _argv("serve", "--host", "100.64.0.2", "--port", "9119"), ppid=1)
     host.proc(4350, ["vim", "notes about hermes serve"], ppid=1)  # not a backend
 
@@ -618,7 +618,7 @@ def test_the_pointer_names_the_default_profile_for_the_default_home(monkeypatch)
 
 
 def _elsewhere_line(profile: str) -> str:
-    return (f"Profile '{profile}' runs elsewhere (the 'sandbox-plugin' plugin runs its backend): Hermes does not "
+    return (f"Profile '{profile}' runs elsewhere (the 'sandbox-plugin' plugin runs its backend): Turing does not "
             "move this backend to the gateway on this host.")
 
 

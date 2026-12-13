@@ -1,4 +1,4 @@
-"""Credentials Hermes itself consumes never reach the children it spawns: each child-env builder is
+"""Credentials Turing itself consumes never reach the children it spawns: each child-env builder is
 driven with sentinel values and the child (or the env handed to it) is observed."""
 
 import json
@@ -12,9 +12,9 @@ from terminal_backends import local, local_env_policy
 
 # 1Password vault access: Connect server credentials and ``op signin`` session tokens.
 OP_VAULT_AUTH = ["OP_SESSION", "OP_SESSION_myacct", "OP_CONNECT_TOKEN", "OP_CONNECT_HOST"]
-# Hermes' own non-provider secrets: no child gets them, credentialed CLIs included.
+# Turing's own non-provider secrets: no child gets them, credentialed CLIs included.
 ALWAYS_WITHHELD = ["SLACK_SIGNING_SECRET", "HERMES_DASHBOARD_BASIC_AUTH_PASSWORD_HASH", *OP_VAULT_AUTH]
-# Inference / upload keys Hermes reads in code: withheld unless the child runs with the profile's
+# Inference / upload keys Turing reads in code: withheld unless the child runs with the profile's
 # provider credentials (``inherit_credentials=True``).
 PROVIDER_KEYS = ["HUGGING_FACE_HUB_TOKEN", "HUGGINGFACE_HUB_TOKEN", "HUGGINGFACE_TOKEN",
                  "AZURE_ANTHROPIC_KEY", "CUSTOM_API_KEY"]
@@ -105,7 +105,7 @@ def test_launch_profile_gateway_restart_keeps_an_env_only_dashboard_login(sentin
 
 
 def test_hermes_own_vault_children_keep_1password_access(sentinels):
-    """Hermes' own ``op`` (secret source), a ``key_cmd`` helper and a restart of the launch profile's
+    """Turing's own ``op`` (secret source), a ``key_cmd`` helper and a restart of the launch profile's
     gateway keep the 1Password session/Connect credentials they authenticate with; another
     profile's gateway and a credentialed CLI never get them."""
     from agent.secret_sources.onepassword import _op_child_env
@@ -255,7 +255,7 @@ def test_vault_token_name_from_the_newer_config_read_survives_an_older_concurren
 def test_execute_code_client_toolchain_never_carries_hermes_credentials(
         sentinels, project_python):  # health: allow F811 -- pytest injects the imported project_python fixture by parameter name
     """A local shell session's opted-in toolchain names reach the interpreter probe and the kernel
-    unless Hermes withholds the name from every child (a vault token under the name the profile's
+    unless Turing withholds the name from every child (a vault token under the name the profile's
     config gives it included); look-alike names still travel."""
     from agent.session_client_env import accept_client_env, client_env_scope
 
@@ -282,7 +282,7 @@ def test_execute_code_client_toolchain_never_carries_hermes_credentials(
 
 def test_execute_code_project_interpreter_startup_never_sees_hermes_credentials(
         sentinels, project_python, monkeypatch):  # health: allow F811 -- pytest injects the imported project_python fixture by parameter name
-    """The project venv's own startup code (``sitecustomize``) runs in Hermes' interpreter probe
+    """The project venv's own startup code (``sitecustomize``) runs in Turing's interpreter probe
     and in the kernel; every run gets the kernel's environment: no credential, ordinary names kept."""
     _python, prefix = project_python
     site = next(prefix.rglob("project_only_probe.py")).parent

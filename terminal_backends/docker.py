@@ -114,7 +114,7 @@ _sandbox_dir_name = sanitize_task_id_for_path
 
 
 def _get_active_profile_name() -> str:
-    """Active Hermes profile name (the container key's own lookup), or ``"default"`` on error. Resolved
+    """Active Turing profile name (the container key's own lookup), or ``"default"`` on error. Resolved
     at container-create time so a container stays tagged with its creator even if the process switches
     profiles."""
     return home_profile_name()
@@ -228,7 +228,7 @@ def reap_orphan_containers(
 
 
 def remove_workspace_containers(workspace_key: str, *, docker_exe: str | None = None) -> int:
-    """Remove every Hermes container bound to a host workspace (``workspace_key``: its
+    """Remove every Turing container bound to a host workspace (``workspace_key``: its
     ``tools.terminal_tool.workspace_key_for`` digest, the ``hermes-workspace`` label) -> how many. For a workspace folder that was deleted and made
     again at the same path: a container's bind mount keeps the deleted directory, so its tools
     would never see the new one. A live environment recreates its container on the next
@@ -719,7 +719,7 @@ class DockerEnvironment(BaseEnvironment):
         self._init_env_values: dict[str, str] = {}
         self._workspace_dir: Optional[str] = None
         self._home_dir: Optional[str] = None
-        # (host_dir, container_path) of the Hermes-created sandbox bind mounts; owner handback targets.
+        # (host_dir, container_path) of the Turing-created sandbox bind mounts; owner handback targets.
         self._sandbox_mounts: list[tuple[str, str]] = []
         logger.info("DockerEnvironment volumes: %s", volumes)
         if volumes is not None and not isinstance(volumes, list):

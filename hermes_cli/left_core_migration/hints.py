@@ -1,4 +1,4 @@
-"""What the rest of Hermes says about a feature that left core: install hints for a platform, provider,
+"""What the rest of Turing says about a feature that left core: install hints for a platform, provider,
 terminal backend, host, moved command or plugin name, and the env names and legacy plugin keys the rows
 reserve.
 """
@@ -48,7 +48,7 @@ def platform_install_hint(platform: str, home: Optional[Path] = None) -> str:
     home = Path(home or get_hermes_home())
     # Before the installed-but-off branch: a tree an install still running placed is not yet enabled.
     if _install_in_flight() and not _installed_for_good(home, feature.plugin):
-        return (f". {feature.label} moved out of core into the '{feature.plugin}' plugin; another Hermes "
+        return (f". {feature.label} moved out of core into the '{feature.plugin}' plugin; another Turing "
                 "process is installing plugins right now: retry in a minute, once it finishes")
     if not plugin_present(feature.plugin, home):
         return f". {_install_sentence(feature, home)}"

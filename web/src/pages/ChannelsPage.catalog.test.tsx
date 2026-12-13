@@ -17,7 +17,7 @@ let container: HTMLDivElement;
 
 function row(overrides: Partial<CatalogMessagingPlatform>): CatalogMessagingPlatform {
   return {
-    name: "qqbot", title: "QQ Bot", badge: "official", summary: "Chat with Hermes in QQ Bot.",
+    name: "qqbot", title: "QQ Bot", badge: "official", summary: "Chat with Turing in QQ Bot.",
     disclosure: "", blocked: "", blocked_reason: "", install_command: "hermes plugins install qqbot",
     ...overrides,
   };
@@ -74,7 +74,7 @@ it("lists an available platform with its badge, summary and disclosure", async (
   expect(container.textContent).toContain("Available to install");
   expect(el.textContent).toContain("QQ Bot");
   expect(el.textContent).toContain("Official");
-  expect(el.textContent).toContain("Chat with Hermes in QQ Bot.");
+  expect(el.textContent).toContain("Chat with Turing in QQ Bot.");
   expect(el.textContent).toContain("Disclosure: Messages pass through Tencent servers.");
 });
 

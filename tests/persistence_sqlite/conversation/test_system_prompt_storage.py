@@ -53,7 +53,7 @@ def _prompt_count(db) -> int:
 
 
 def test_prompt_snapshots_are_deduplicated_and_hydrated_for_readers(store, db):
-    prompt = "You are Hermes.\n" + ("Follow the profile policy.\n" * 5)
+    prompt = "You are Turing.\n" + ("Follow the profile policy.\n" * 5)
     create_session(
         db,
         "s1",

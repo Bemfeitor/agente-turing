@@ -39,7 +39,7 @@ _SENSITIVE_PATH_PREFIXES = (
 _SENSITIVE_EXACT_PATHS = {"/var/run/docker.sock", "/run/docker.sock"}
 
 def _get_hermes_config_resolved() -> str | None:
-    """Resolved absolute path of the Hermes config file for the ACTIVE profile.
+    """Resolved absolute path of the Turing config file for the ACTIVE profile.
 
     Resolved per call, never memoised: a multiplexed gateway serves many profiles
     in one process, and a memo would let a later profile rewrite its own
@@ -52,7 +52,7 @@ def _get_hermes_config_resolved() -> str | None:
 
 
 def _get_real_hermes_home() -> str | None:
-    """Realpath of the authoritative Hermes home for the ACTIVE profile.
+    """Realpath of the authoritative Turing home for the ACTIVE profile.
 
     Resolved per call so it tracks the per-turn ``HERMES_HOME`` scope (#107327).
     ``None`` fails closed at the consumer: the ``~/.hermes`` exemption is skipped,
@@ -66,8 +66,8 @@ def _get_real_hermes_home() -> str | None:
 
 
 def _hermes_exempt_homes() -> tuple[str, ...]:
-    """Realpaths of the Hermes home tree(s) the protected-instruction gate must stay out of:
-    the ACTIVE profile's home, plus the Hermes ROOT when that home is a named profile
+    """Realpaths of the Turing home tree(s) the protected-instruction gate must stay out of:
+    the ACTIVE profile's home, plus the Turing ROOT when that home is a named profile
     (``<root>/profiles/<name>``). Exempting only the profile dir left the root's DIRECT files
     (LEDGER.md / MEMORY.md / USER.md ...) to the ``.hermes`` component rule, which
     gated them like a project-local ``<repo>/.hermes/config.yaml`` — fail-closed headless
@@ -148,7 +148,7 @@ def _check_sensitive_path(filepath: str, task_id: str = "default") -> str | None
     if hermes_config and (deny_key(hermes_config) in keys or (
             _writes_host_filesystem(task_id) and _same_existing_file(candidates[0], hermes_config))):
         return (
-            f"Refusing to write to Hermes config file: {filepath}\n"
+            f"Refusing to write to Turing config file: {filepath}\n"
             "Agent cannot modify security-sensitive configuration with file tools. "
             # The CLI is the sanctioned route (a change to the approval policy through it asks
             # first), not editing this same file, and the profile's path differs per platform
@@ -236,7 +236,7 @@ def _protected_instruction_reason(filepath: str, task_id: str = "default",
     except (OSError, ValueError, RuntimeError):
         resolved = normalized if hosted else os.path.realpath(normalized)
 
-    # Basenames and operator patterns gate EVERYWHERE, the Hermes home included:
+    # Basenames and operator patterns gate EVERYWHERE, the Turing home included:
     # the live SOUL.md / AGENTS.md and cron ``scripts/`` there steer the agent and
     # no other file-tool guard covers them (#92146).
     for candidate in (normalized, resolved):
@@ -420,7 +420,7 @@ def _check_approval_required_write(paths: list[str], task_id: str = "default") -
                     "without a user present to approve it. To allow flagged "
                     "actions in single-query mode, set approvals.single_query_mode: "
                     "approve in config.yaml."),
-            # The gate's clause: an unattended platform (named) or a turn Hermes started itself.
+            # The gate's clause: an unattended platform (named) or a turn Turing started itself.
             unattended_deny_message=blocked.format(
                 why=f"requires approval but {_approval._unattended_clause()}. To allow "
                     "flagged actions when no user is present, set "
@@ -434,7 +434,7 @@ def _check_approval_required_write(paths: list[str], task_id: str = "default") -
 
 
 def _get_container_mirror_prefix_for_task(task_id: str = "default") -> str | None:
-    """Return the container-side Hermes mirror prefix for persistent Docker file tools."""
+    """Return the container-side Turing mirror prefix for persistent Docker file tools."""
     try:
         from tools.terminal_tool import (
             _cached_env_on_backend, _env_lock, _get_env_config, _planned_backends,
@@ -458,7 +458,7 @@ def _get_container_mirror_prefix_for_task(task_id: str = "default") -> str | Non
 
 def _check_cross_profile_path(filepath: str, task_id: str = "default") -> str | None:
     """Soft-guard: warn when ``filepath`` lands on a host-side or Docker sandbox MIRROR of
-    Hermes state (a write the host never reads). Not profile isolation — that guard was
+    Turing state (a write the host never reads). Not profile isolation — that guard was
     removed; ``cross_profile=True`` keeps bypassing this one for replay compat. Fails open."""
     try:
         from agent.file_safety import get_container_mirror_warning, get_sandbox_mirror_warning

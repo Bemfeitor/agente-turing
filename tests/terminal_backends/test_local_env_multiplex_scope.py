@@ -10,7 +10,7 @@ semantics as ``build_subprocess_env(strip_launch_profile=True)``."""
 from terminal_backends.local import _make_run_env
 from terminal_backends.process_registry import ProcessRegistry
 
-# A Hermes-managed provider credential name, built at runtime so no credential-shaped
+# A Turing-managed provider credential name, built at runtime so no credential-shaped
 # literal sits in the source: the test only needs the NAME to be blocklisted.
 _PROVIDER_KEY = "OPENAI_" + "API_KEY"
 

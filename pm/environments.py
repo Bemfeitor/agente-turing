@@ -38,7 +38,7 @@ def installs_root() -> Path:
 def named_install_state_dir() -> Path | None:
     """The state folder a launcher named for this process (``HERMES_INSTALL_STATE_DIR``), else ``None``.
 
-    A launcher names one when it starts Hermes on an interpreter it prepared, where the install's own
+    A launcher names one when it starts Turing on an interpreter it prepared, where the install's own
     state cannot be used: a sandbox that may read the selected environment and nothing else of
     ``installs/<key>`` still sees that folder, cannot read or lock it, and would end at start on it.
     Such a process and its children keep their locks and markers in the named folder. Start-up reads
@@ -68,9 +68,9 @@ def refuse_dependency_change() -> None:
 
     raise InstallError(
         "venv",
-        "this Hermes runs on the Python environment its launcher chose (HERMES_INSTALL_STATE_DIR is set), "
+        "this Turing runs on the Python environment its launcher chose (HERMES_INSTALL_STATE_DIR is set), "
         "and an environment built from here would never be used",
-        "run the command from Hermes started outside that launcher",
+        "run the command from Turing started outside that launcher",
     )
 
 
@@ -646,7 +646,7 @@ def _skip_foreign_environment(project_root: Path, environment: Path, built: tupl
     import logging
 
     logging.getLogger(__name__).warning(
-        "%s; keeping this interpreter's own packages (start Hermes on Python %d.%d to use them)",
+        "%s; keeping this interpreter's own packages (start Turing on Python %d.%d to use them)",
         mismatch, *built)
 
 
@@ -766,8 +766,8 @@ def activate_dependencies(project_root: Path) -> None:
 
 
 # PATH as this process inherited it, kept before the first startup step that writes PATH: this
-# module's activate_dependencies() (Hermes's own command dirs), pm.install.activate() (tool dirs) or
-# a PATH line in a Hermes .env file (hermes_cli.env_loader).
+# module's activate_dependencies() (Turing's own command dirs), pm.install.activate() (tool dirs) or
+# a PATH line in a Turing .env file (hermes_cli.env_loader).
 _inherited_path: str | None = None
 
 
@@ -779,7 +779,7 @@ def remember_inherited_path() -> None:
 
 
 def inherited_path() -> str:
-    """PATH as this process inherited it, before startup put Hermes's own directories first: the
+    """PATH as this process inherited it, before startup put Turing's own directories first: the
     PATH a new terminal starts from. PATH itself when startup never changed it."""
     return os.environ.get("PATH", "") if _inherited_path is None else _inherited_path
 

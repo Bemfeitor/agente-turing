@@ -89,7 +89,7 @@ async def test_disconnected_stream_keeps_partial_reply_marked_interrupted(discon
                     async with http.post(f"http://127.0.0.1:{port}/v1/chat/completions", json={
                             "model": "fake-model", "stream": True,
                             "messages": [{"role": "user", "content": "write a long answer"}]}) as resp:
-                        session_id = resp.headers["X-Hermes-Session-Id"]
+                        session_id = resp.headers["X-Turing-Session-Id"]
                         await resp.text()
                 assert await asyncio.to_thread(turn_done.wait, 30)
                 async with http.get(f"http://127.0.0.1:{port}/api/sessions/{session_id}/messages") as resp:

@@ -2,7 +2,7 @@
 
 ``generate_systemd_unit`` (``hermes_cli.gateway``) resolves every value; ``render_systemd_unit`` lays
 them out. ``generated_service_keys`` renders a reference system unit with every optional block present,
-so the set of keys Hermes writes is read from the renderer itself. ``unit_service_user`` and
+so the set of keys Turing writes is read from the renderer itself. ``unit_service_user`` and
 ``installed_unit_account`` read the account an installed unit runs as, the way systemd reads its file.
 """
 
@@ -112,8 +112,8 @@ def repair_command(unit_path: Path, *args: str) -> str | None:
 
 @functools.cache
 def generated_service_keys() -> frozenset[str]:
-    """Every ``[Service]`` key a Hermes system unit can carry: a reference unit with an account, a
-    watchdog and the optional environment blocks, plus the directives older Hermes releases wrote
+    """Every ``[Service]`` key a Turing system unit can carry: a reference unit with an account, a
+    watchdog and the optional environment blocks, plus the directives older Turing releases wrote
     (``_SYSTEMD_OPTIONAL_DIRECTIVES``)."""
     from hermes_cli.gateway import _SYSTEMD_OPTIONAL_DIRECTIVES
     from hermes_cli.gateway_bundled_env import systemd_env_line
@@ -161,7 +161,7 @@ def unit_service_user(unit_path: Path) -> tuple[bool, str | None]:
     escapes or ``%`` specifiers in the value), ``DynamicUser=`` other than a clean false (systemd then
     allocates the account, named by ``User=`` or the unit, or uses a static one of that name if it
     exists at start: no static account is known here), or no ``User=`` in a ``[Service]`` that is not
-    one Hermes writes: a line ending in a backslash (a continuation could hide one), or any key outside
+    one Turing writes: a line ending in a backslash (a continuation could hide one), or any key outside
     ``generated_service_keys()`` other than a clean-false ``DynamicUser=``/``PrivateUsers=`` (hand-added
     keys such as ``PrivateUsers=managed`` can run it as another host uid). The account is then unknown
     rather than root. *hint* is an uninterpretable ``User=`` value without surrounding quotes, or None."""

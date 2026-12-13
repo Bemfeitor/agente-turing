@@ -1,7 +1,7 @@
 ---
 sidebar_position: 11
 title: "Cron Internals"
-description: "How Hermes stores, schedules, edits, pauses, skill-loads, and delivers cron jobs"
+description: "How Turing stores, schedules, edits, pauses, skill-loads, and delivers cron jobs"
 ---
 
 # Cron Internals
@@ -315,7 +315,7 @@ end of its run, so a shutdown drain waits for a fire that is still being
 claimed.
 
 Config (all non-secret; on hosted agents Nous sets these at provision time, in the root
-Hermes home's `config.yaml`, and every agent reads the `cron.chronos.*` keys from there):
+Turing home's `config.yaml`, and every agent reads the `cron.chronos.*` keys from there):
 
 | key | meaning |
 |---|---|

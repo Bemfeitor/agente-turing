@@ -46,7 +46,7 @@ class PackageGateway:
 def package_gateways(processes: Iterable, own_package: str, exe_of: Callable[[int], str | None],
                      environ: Mapping[str, str]) -> list[PackageGateway]:
     """The profile gateways whose executable lies in ``own_package``'s folder. A gateway of another
-    install (a CLI checkout sharing this Hermes home) does not hold this package and keeps running."""
+    install (a CLI checkout sharing this Turing home) does not hold this package and keeps running."""
     selected = []
     for proc in processes:
         exe = exe_of(int(proc.pid))

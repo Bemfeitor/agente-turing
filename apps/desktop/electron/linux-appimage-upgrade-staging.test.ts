@@ -52,7 +52,7 @@ function makeDeps(overrides: Partial<LinuxAppImageGuardDeps> = {}) {
 
   const deps: LinuxAppImageGuardDeps = {
     dialog,
-    appName: 'Hermes Agent',
+    appName: 'Turing Agent',
     isPackaged: true,
     installStamp: makeStableStamp('v0.25.0'),
     execPath: `${appDir}/hermes-desktop`,
@@ -71,8 +71,8 @@ function makeDeps(overrides: Partial<LinuxAppImageGuardDeps> = {}) {
 describe('guardLinuxAppImageLaunch staged upgrades', () => {
   it('retries an unfinished Stable AppImage upgrade when stopping the older app failed after staging the new payload', async () => {
     const homeDir = makeTempDir()
-    const installedAppImage = path.join(homeDir, 'Apps', 'Hermes.AppImage')
-    const downloadedAppImage = path.join(homeDir, 'Downloads', 'Hermes-0.25.0.AppImage')
+    const installedAppImage = path.join(homeDir, 'Apps', 'Turing.AppImage')
+    const downloadedAppImage = path.join(homeDir, 'Downloads', 'Turing-0.25.0.AppImage')
     fs.mkdirSync(path.dirname(installedAppImage), { recursive: true })
     fs.mkdirSync(path.dirname(downloadedAppImage), { recursive: true })
     fs.writeFileSync(installedAppImage, 'old-0.24.0-binary')
@@ -119,7 +119,7 @@ describe('guardLinuxAppImageLaunch staged upgrades', () => {
 
     const attempt1 = await guardLinuxAppImageLaunch({
       dialog: { showMessageBox: showMessageBox1 },
-      appName: 'Hermes',
+      appName: 'Turing',
       isPackaged: true,
       installStamp: makeStableStamp('v0.25.0'),
       execPath: '/tmp/.mount_Hermes25/hermes-desktop',
@@ -145,7 +145,7 @@ describe('guardLinuxAppImageLaunch staged upgrades', () => {
     const relaunched: string[] = []
     const attempt2 = await guardLinuxAppImageLaunch({
       dialog: { showMessageBox: showMessageBox2 },
-      appName: 'Hermes',
+      appName: 'Turing',
       isPackaged: true,
       installStamp: makeStableStamp('v0.25.0'),
       execPath: '/tmp/.mount_Hermes25/hermes-desktop',
@@ -168,7 +168,7 @@ describe('guardLinuxAppImageLaunch staged upgrades', () => {
     const showMessageBox3 = vi.fn()
     const attempt3 = await guardLinuxAppImageLaunch({
       dialog: { showMessageBox: showMessageBox3 },
-      appName: 'Hermes',
+      appName: 'Turing',
       isPackaged: true,
       installStamp: makeStableStamp('v0.25.0'),
       execPath: '/tmp/.mount_Hermes25/hermes-desktop',
@@ -185,7 +185,7 @@ describe('guardLinuxAppImageLaunch staged upgrades', () => {
 
   it('aborts before stopping on staging marker failure and before links/prune on activation marker failure', async () => {
     const { deps, homeDir, appImagePath } = makeDeps()
-    const installedAppImage = path.join(homeDir, 'Apps', 'Hermes.AppImage')
+    const installedAppImage = path.join(homeDir, 'Apps', 'Turing.AppImage')
     fs.mkdirSync(path.dirname(installedAppImage), { recursive: true })
     fs.mkdirSync(path.dirname(appImagePath), { recursive: true })
     fs.writeFileSync(installedAppImage, 'old-0.24.0')
@@ -245,8 +245,8 @@ describe('guardLinuxAppImageLaunch staged upgrades', () => {
   it('keeps staged flag across primary upgrade-stop-failed boot reuse so next launch retries upgrade', async () => {
     const { preparePayloadCopy } = await import('./appimage-payload')
     const homeDir = makeTempDir()
-    const installedAppImage = path.join(homeDir, 'Apps', 'Hermes.AppImage')
-    const downloadedAppImage = path.join(homeDir, 'Downloads', 'Hermes-0.25.0.AppImage')
+    const installedAppImage = path.join(homeDir, 'Apps', 'Turing.AppImage')
+    const downloadedAppImage = path.join(homeDir, 'Downloads', 'Turing-0.25.0.AppImage')
     fs.mkdirSync(path.dirname(installedAppImage), { recursive: true })
     fs.mkdirSync(path.dirname(downloadedAppImage), { recursive: true })
     fs.writeFileSync(installedAppImage, 'old-0.24.0-binary')
@@ -299,7 +299,7 @@ describe('guardLinuxAppImageLaunch staged upgrades', () => {
     // 1. Primary launch (NOT secondary handoff): stop fails -> returns continue/upgrade-stop-failed.
     const primaryAttempt = await guardLinuxAppImageLaunch({
       dialog: { showMessageBox: vi.fn().mockResolvedValue({ response: 0 }) },
-      appName: 'Hermes',
+      appName: 'Turing',
       isPackaged: true,
       installStamp: makeStableStamp('v0.25.0'),
       execPath: '/tmp/.mount_Hermes25/hermes-desktop',
@@ -326,7 +326,7 @@ describe('guardLinuxAppImageLaunch staged upgrades', () => {
     const relaunched: string[] = []
     const retryAttempt = await guardLinuxAppImageLaunch({
       dialog: { showMessageBox: vi.fn().mockResolvedValue({ response: 0 }) },
-      appName: 'Hermes',
+      appName: 'Turing',
       isPackaged: true,
       installStamp: makeStableStamp('v0.25.0'),
       execPath: '/tmp/.mount_Hermes25/hermes-desktop',
@@ -345,7 +345,7 @@ describe('guardLinuxAppImageLaunch staged upgrades', () => {
     expect(fs.readFileSync(installedAppImage, 'utf8')).toBe('new-0.25.0-binary')
 
     // 4. A9: Adopting a moved staged sole install updates appImagePath and clears staged atomically.
-    const movedPath = path.join(homeDir, 'Apps', 'Hermes-Moved.AppImage')
+    const movedPath = path.join(homeDir, 'Apps', 'Turing-Moved.AppImage')
     fs.writeFileSync(movedPath, 'new-0.25.0-binary')
     fs.rmSync(oldDir, { recursive: true, force: true })
     fs.writeFileSync(
@@ -355,7 +355,7 @@ describe('guardLinuxAppImageLaunch staged upgrades', () => {
     const logs: string[] = []
     const adoptFail = await guardLinuxAppImageLaunch({
       dialog: { showMessageBox: vi.fn() },
-      appName: 'Hermes',
+      appName: 'Turing',
       isPackaged: true,
       installStamp: makeStableStamp('v0.25.0'),
       execPath: '/tmp/.mount_Hermes25/hermes-desktop',
@@ -377,7 +377,7 @@ describe('guardLinuxAppImageLaunch staged upgrades', () => {
 
     const adoptOk = await guardLinuxAppImageLaunch({
       dialog: { showMessageBox: vi.fn() },
-      appName: 'Hermes',
+      appName: 'Turing',
       isPackaged: true,
       installStamp: makeStableStamp('v0.25.0'),
       execPath: '/tmp/.mount_Hermes25/hermes-desktop',
@@ -474,7 +474,7 @@ describe('guardLinuxAppImageLaunch staged upgrades', () => {
       const prune1 = vi.fn()
       const attempt1 = await guardLinuxAppImageLaunch({
         dialog: { showMessageBox: vi.fn().mockResolvedValue({ response: 0 }) },
-        appName: 'Hermes',
+        appName: 'Turing',
         isPackaged: true,
         installStamp: makeStableStamp('v0.25.0'),
         execPath: '/tmp/.mount_Hermes25/hermes-desktop',
@@ -509,7 +509,7 @@ describe('guardLinuxAppImageLaunch staged upgrades', () => {
       const prune2 = vi.fn()
       const attempt2 = await guardLinuxAppImageLaunch({
         dialog: { showMessageBox: vi.fn() },
-        appName: 'Hermes',
+        appName: 'Turing',
         isPackaged: true,
         installStamp: makeStableStamp('v0.25.0'),
         execPath: '/tmp/.mount_Hermes25/hermes-desktop',
@@ -541,7 +541,7 @@ describe('guardLinuxAppImageLaunch staged upgrades', () => {
       const prune3 = vi.fn()
       const attempt3 = await guardLinuxAppImageLaunch({
         dialog: { showMessageBox: vi.fn() },
-        appName: 'Hermes',
+        appName: 'Turing',
         isPackaged: true,
         installStamp: makeStableStamp('v0.25.0'),
         execPath: '/tmp/.mount_Hermes25/hermes-desktop',

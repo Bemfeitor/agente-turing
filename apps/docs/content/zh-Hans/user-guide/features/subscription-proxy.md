@@ -6,14 +6,14 @@ description: "将你的 Nous Portal 订阅（或其他 OAuth 提供商）用作�
 
 # 订阅代理
 
-订阅代理是一个本地 HTTP 服务器，让外部应用——OpenViking、Karakeep、Open WebUI，以及任何支持 OpenAI 兼容聊天补全（chat completions）的应用——能够将你的 Hermes 托管提供商订阅用作其 LLM 端点。代理会自动附加正确的凭据（并在需要时自动刷新），因此应用无需静态 API 密钥。
+订阅代理是一个本地 HTTP 服务器，让外部应用——OpenViking、Karakeep、Open WebUI，以及任何支持 OpenAI 兼容聊天补全（chat completions）的应用——能够将你的 Turing 托管提供商订阅用作其 LLM 端点。代理会自动附加正确的凭据（并在需要时自动刷新），因此应用无需静态 API 密钥。
 
 这与 [API 服务器](./api-server.md) 不同：
 
 | | API 服务器 | 订阅代理 |
 |---|---|---|
 | 服务内容 | 你的 Agent（完整工具集、记忆、技能） | 原始模型推理 |
-| 使用场景 | "将 Hermes 用作聊天后端" | "从其他应用使用我的 Portal 订阅" |
+| 使用场景 | "将 Turing 用作聊天后端" | "从其他应用使用我的 Portal 订阅" |
 | 认证 | 你的 `API_SERVER_KEY` | 代理自己的令牌（代理附加真实凭据） |
 | 工具调用 | 是——Agent 执行工具 | 否——仅透传 |
 
@@ -27,7 +27,7 @@ description: "将你的 Nous Portal 订阅（或其他 OAuth 提供商）用作�
 hermes portal
 ```
 
-这会打开浏览器进行 Nous Portal OAuth 流程。Hermes 将刷新令牌存储在 `~/.hermes/auth.json` 中——与所有 Hermes 提供商登录信息存放在同一位置。
+这会打开浏览器进行 Nous Portal OAuth 流程。Turing 将刷新令牌存储在 `~/.hermes/auth.json` 中——与所有 Turing 提供商登录信息存放在同一位置。
 
 ### 2. 启动代理
 
@@ -36,7 +36,7 @@ hermes proxy start
 ```
 
 ```
-Hermes proxy for Nous Portal
+Turing proxy for Nous Portal
   Listening on:  http://127.0.0.1:8645/v1
   Forwarding to: (resolved per-request from your subscription)
   API key:       9f3k...
@@ -54,7 +54,7 @@ Hermes proxy for Nous Portal
 ```
 Base URL:   http://127.0.0.1:8645/v1
 API key:    ~/.hermes/proxy_token 中的令牌（在终端运行时 hermes proxy start 也会显示它）
-Model:      Hermes-4-70B    # 或 Hermes-4.3-36B、Hermes-4-405B
+Model:      Turing-4-70B    # 或 Turing-4.3-36B、Turing-4-405B
 ```
 
 本机的其他操作系统账户也能访问回环端口，因此代理只响应在 `Authorization` 请求头中以 Bearer 令牌形式发送其令牌的调用方。首次启动会生成令牌，并在成功监听端口后以仅属主可读（POSIX 上为 0600；Windows 上该文件继承所在目录的权限）的方式写入当前配置文件目录下的 `proxy_token`（默认 `~/.hermes/proxy_token`）。该配置文件中之后的启动（包括在另一个端口或提供商上运行的第二个代理）都会复用它，因此令牌在重启后保持不变，直到你删除该文件。若该文件是链接、其他账户可读，或不是可用的令牌，则会被新令牌替换。若要自行指定，请在该配置文件的 `.env` 中设置 `HERMES_PROXY_TOKEN`（不能带首尾空白、控制字符或非 ASCII 字符），它优先于该文件。令牌不会离开代理：代理会改为将你真实的 Portal 凭据附加到上游请求中。当 bearer 令牌临近过期时，刷新会自动进行。
@@ -74,7 +74,7 @@ hermes proxy status
 ```
 
 ```
-Hermes proxy upstream adapters
+Turing proxy upstream adapters
 
   [nous    ] Nous Portal — ready (bearer expires 2026-05-15T06:43:21Z)
 ```
@@ -104,7 +104,7 @@ Hermes proxy upstream adapters
 {
   "vlm": {
     "provider": "openai",
-    "model": "Hermes-4-70B",
+    "model": "Turing-4-70B",
     "api_base": "http://127.0.0.1:8645/v1",
     "api_key": "<hermes proxy start 打印的令牌>"
   }
@@ -133,7 +133,7 @@ OpenViking 的 VLM 调用现在将通过你的 Portal 订阅进行。Embedding �
 # Karakeep .env
 OPENAI_API_BASE_URL=http://127.0.0.1:8645/v1
 OPENAI_API_KEY=<hermes proxy start 打印的令牌>
-INFERENCE_TEXT_MODEL=Hermes-4-70B
+INFERENCE_TEXT_MODEL=Turing-4-70B
 ```
 
 同样的方式适用于 Open WebUI、LobeChat、NextChat 或任何其他 OpenAI 兼容客户端。

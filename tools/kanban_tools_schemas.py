@@ -221,7 +221,7 @@ KANBAN_SCHEDULE_SCHEMA = _schema(
         )),
         "until": _prop("string", (
             "Optional ISO8601 wake deadline, e.g. 2026-10-14T09:30:00+03:00; "
-            "a stamp without an offset is in the configured Hermes timezone."
+            "a stamp without an offset is in the configured Turing timezone."
         )),
     },
     [],
@@ -362,7 +362,7 @@ KANBAN_ATTACH_SCHEMA = _schema(
 KANBAN_ATTACH_URL_SCHEMA = _schema(
     "kanban_attach_url",
     (
-        "Attach a file to a task by URL (Hermes downloads it server-side, max 25 MB). Use when "
+        "Attach a file to a task by URL (Turing downloads it server-side, max 25 MB). Use when "
         "you have a link rather than the bytes. Only http/https URLs are "
         "accepted."
     ),

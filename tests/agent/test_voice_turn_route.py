@@ -326,7 +326,7 @@ def test_asides_a_voice_turn_ended_before_taking_come_back_as_one_turn(tmp_path,
 def test_a_follow_up_the_client_submits_as_spoken_is_a_voice_aside_turn(tmp_path, monkeypatch):
     """Chained Voice Chat sends words heard as a turn finished, its answer unheard, as ``prompt.submit``
     with ``voice_aside`` (``agent._voice_aside_pending``): the row is the words, flagged, and the model
-    gets the chained note (Hermes may still owe the unheard answer). The next turn is plain."""
+    gets the chained note (Turing may still owe the unheard answer). The next turn is plain."""
     from agent.voice_turn_route import VOICE_ASIDE_NOTE
 
     with FakeLLMServer([Text("Rome replaces Paris."), Text("typed reply")]) as main:

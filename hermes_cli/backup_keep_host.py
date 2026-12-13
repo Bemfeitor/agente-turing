@@ -1,6 +1,6 @@
 """``hermes import --keep-host``: restore a backup over an agent whose host set part of it up.
 
-A Hermes Cloud agent is provisioned by its platform: it is signed in to Nous Portal, its model and
+A Turing Cloud agent is provisioned by its platform: it is signed in to Nous Portal, its model and
 tools route through Nous, its dashboard is gated by the portal's OAuth client, and its scheduler is
 tuned for the container. Replacing that agent with someone's local backup must bring over
 everything that makes the agent theirs (memory, persona, skills, conversations, jobs, settings, and
@@ -32,8 +32,8 @@ included), under the same ``exclusive_maintenance`` reservation, so nothing here
 * Never taken from the archive: ``shared/nous_auth.json``, ``webapp/`` (the Webapp's sign-in
   state), ``install_id`` and lock files.
 * Replace, not merge: in the root home and in every profile the archive carries, a file the archive
-  lacks is removed (except the root's ``workspace/``, ``home/`` and non-Hermes dot-entries: HOME's,
-  on Hermes Cloud), and the root's ``config.yaml``/``.env``/``auth.json`` keep only their host-owned
+  lacks is removed (except the root's ``workspace/``, ``home/`` and non-Turing dot-entries: HOME's,
+  on Turing Cloud), and the root's ``config.yaml``/``.env``/``auth.json`` keep only their host-owned
   part. Kept: databases (restored page by page, never unlinked under a live reader), logs and the
   host's runtime records. A profile only the destination has is left exactly as it is, except on
   an undo: the undo point lists the profiles the agent had, and one the transfer brought is removed.
@@ -45,7 +45,7 @@ finish leaves a marker naming its undo point, and the next keep-host import (a r
 instead of backing up a half-restored agent. ``hermes import <undo point> --force --keep-host`` puts
 the agent back.
 
-In an s6 container (the image Hermes Cloud runs) the gateway owns the profile, and ``hermes import``
+In an s6 container (the image Turing Cloud runs) the gateway owns the profile, and ``hermes import``
 refuses ``state.db`` while it does. :func:`gateway_paused` asks the gateway to drain and exit through
 its control socket (the ``pause-for-update`` verb ``hermes update`` uses) with its s6 slot marked
 run-once so the supervisor does not bring it back mid-restore, then starts the slot again.
@@ -72,7 +72,7 @@ from hermes_cli.home_data_layout import HOME_ENV_FILES
 
 logger = logging.getLogger(__name__)
 
-# Top-level config.yaml sections the hosting platform provisions. Hermes Cloud seeds the model and
+# Top-level config.yaml sections the hosting platform provisions. Turing Cloud seeds the model and
 # provider (Nous), the Nous tool gateway routing (web/image_gen/video_gen/tts/stt), the dashboard's
 # portal OAuth client (``dashboard.oauth``) and Web Access listener, and the container's scheduler and
 # session caps. Keep this ONE list: the import, its docs and the Desktop confirmation name this set.
@@ -82,7 +82,7 @@ HOST_CONFIG_KEYS = (
     "max_concurrent_sessions", "max_live_sessions",
 )
 
-# .env names the host provisions: the Nous sign-in and portal endpoints, the Tool Gateway, Hermes'
+# .env names the host provisions: the Nous sign-in and portal endpoints, the Tool Gateway, Turing'
 # own deployment switches, and the container's generated API server key (docker/stage2-hook.sh).
 _HOST_ENV_PREFIXES = ("NOUS_", "HERMES_", "TOOL_GATEWAY_")
 _HOST_ENV_NAMES = frozenset({"API_SERVER_KEY"})
@@ -103,10 +103,10 @@ _RUNTIME_FILES = frozenset({("cron", "ticker_last_success"), ("cron", "ticker_he
 # other processes hold, never restored or removed.
 _CONTENT_TREES = frozenset({"skills", "plugins"})
 _ROOT_HOST_FILES = frozenset({("config.yaml",), (".env",), ("auth.json",)})
-# Hermes Cloud runs with HOME set to the Hermes home, so the agent's workspace and the container's
+# Turing Cloud runs with HOME set to the Turing home, so the agent's workspace and the container's
 # dotfiles (.ssh, .gitconfig, .config) sit in the root home, and no backup from another machine
 # carries them. A replace never removes these root entries; the archive's own copies still land.
-# Hermes' own root dot-files (credentials, CLI history) are agent files and are replaced as usual.
+# Turing's own root dot-files (credentials, CLI history) are agent files and are replaced as usual.
 _HOME_ENTRIES = frozenset({"workspace", "home"})
 _AGENT_DOTFILES = frozenset({*HOME_ENV_FILES, ".anthropic_oauth.json", ".hermes_history"})
 _DB_SUFFIXES = (".db", ".db-wal", ".db-shm", ".db-journal")
@@ -429,7 +429,7 @@ class KeepHostImport:
                 self.profiles.add(parts[1])
         # Restoring an undo point: a profile the agent did not have then came with the transfer.
         self.created = (_profile_names(root) - had_profiles - self.profiles) if had_profiles is not None else set()
-        # Where HOME is the Hermes home (the Cloud image), external files land inside it.
+        # Where HOME is the Turing home (the Cloud image), external files land inside it.
         base = root.resolve()
         for target in self.external.values():
             if target.is_relative_to(base):

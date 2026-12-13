@@ -1,6 +1,6 @@
 """A launcher can name the folder a process keeps its install state in (``HERMES_INSTALL_STATE_DIR``).
 
-It does so when it starts Hermes on an interpreter it prepared, somewhere the install's own state cannot be
+It does so when it starts Turing on an interpreter it prepared, somewhere the install's own state cannot be
 used: a sandbox that may read the selected environment and nothing else of ``installs/<key>``. There the state
 folder is still seen, cannot be read or locked, and start-up ends on it.
 """

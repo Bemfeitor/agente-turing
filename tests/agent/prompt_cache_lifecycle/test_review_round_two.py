@@ -1,6 +1,6 @@
 """Second-round review invariants (alt-glitch on 893b54f9), one each:
 
-- Hermes' own managed llama-server unloads an idle model (and its prompt cache): its cache is certainly
+- Turing's own managed llama-server unloads an idle model (and its prompt cache): its cache is certainly
   cold once the unload has run, while a user's own local server never expires on the clock.
 - A malformed entry in ``cache/prompt_cache_routes.json`` is dropped, never raised into agent build or
   usage accounting.

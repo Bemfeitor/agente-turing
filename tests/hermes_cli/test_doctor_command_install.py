@@ -204,7 +204,7 @@ def _bundled_tree(tmp_path, monkeypatch, *, app_dir: Path | None = None, cli_nam
     home.mkdir(exist_ok=True)
     user_home = tmp_path / "user"
     user_home.mkdir(exist_ok=True)
-    payload_root = (app_dir or (tmp_path / "Applications" / "Hermes Agent Canary.app" / "Contents" / "Resources")) / "agent-payload"
+    payload_root = (app_dir or (tmp_path / "Applications" / "Turing Agent Canary.app" / "Contents" / "Resources")) / "agent-payload"
     project = payload_root / "hermes-agent"
     project.mkdir(parents=True)
     (project / "hermes").write_text("#!/usr/bin/env bash\nexit 0\n", encoding="utf-8")
@@ -489,7 +489,7 @@ def test_command_installation_path_check_respects_zdotdir_and_configured_rc(tmp_
     assert f"{zdotdir}/.zprofile" in out_missing
 
     (zdotdir / ".zprofile").write_text(
-        '# Hermes Agent command\n'
+        '# Turing Agent command\n'
         'case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac\n',
         encoding="utf-8",
     )
@@ -678,7 +678,7 @@ def test_path_check_ignores_a_path_only_the_hermes_env_file_sets(tmp_path, monke
     env_loader.load_hermes_dotenv(hermes_home=env_file.parent, load_external_secrets=False)
     assert os.environ["PATH"].split(os.pathsep)[0] == str(link_dir)
 
-    # Hermes's own processes see the .env PATH; a new terminal never reads that file.
+    # Turing's own processes see the .env PATH; a new terminal never reads that file.
     assert doctor.run_doctor(Namespace(fix=False)) == 1
 
     assert "~/.local/bin is not on your PATH" in capsys.readouterr().out
@@ -730,7 +730,7 @@ def test_source_install_warns_when_local_bin_missing_from_path_even_when_launche
     assert "~/.local/bin is not on your PATH" in out
 
     (tmp_path / ".bashrc").write_text(
-        '# Hermes Agent command\n'
+        '# Turing Agent command\n'
         'case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac\n',
         encoding="utf-8",
     )

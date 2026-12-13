@@ -1,6 +1,6 @@
 name: elm
 title: ELM
-repo: https://github.com/Miawd3/ELM-Hermes-plugin
+repo: https://github.com/Miawd3/ELM-Turing-plugin
 sha: f62fc2952e25208e8e6b22adfb98647caaa48818
 subdir: stock-plugin
 version: "0.4.0-preview"
@@ -17,7 +17,7 @@ description: >-
   own. Data stays in the profile's plugin-data/elm SQLite file. Recalled notes are added to the
   current message and so reach your model provider; in auto mode notes saved in one chat are
   recalled in your other chats (never in messaging, cron, subagent or ACP chats). Two optional,
-  per-chat opt-in features make model calls through Hermes's auxiliary model slots: a search planner
+  per-chat opt-in features make model calls through Turing's auxiliary model slots: a search planner
   (query text only) and an organizer (selected captured text). Opt-in capture stores finished turns
   as plain text locally. Routing stores agent names, up to 12 plain-word goal keywords, success and
   duration (no task or result text), only for chats with ELM on, scoped like notes. Deleting a chat
@@ -26,7 +26,7 @@ description: >-
 maintainer: Miawd3
 tier: community
 category: memory
-docs_url: https://github.com/Miawd3/ELM-Hermes-plugin/blob/f62fc2952e25208e8e6b22adfb98647caaa48818/stock-plugin/README.md
+docs_url: https://github.com/Miawd3/ELM-Turing-plugin/blob/f62fc2952e25208e8e6b22adfb98647caaa48818/stock-plugin/README.md
 capabilities:
   provides_tools:
     - elm_memory

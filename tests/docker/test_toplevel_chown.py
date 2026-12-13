@@ -70,7 +70,7 @@ def test_root_owned_state_files_repaired_on_boot(
 def test_root_written_install_state_repaired_on_boot(
     built_image: str, container_name: str,
 ) -> None:
-    """A Hermes command run as root takes the dependency install lock root-owned; the supervised
+    """A Turing command run as root takes the dependency install lock root-owned; the supervised
     services (uid hermes) must still be able to take it after the next boot (#159960)."""
     start_container(built_image, container_name)
     take_lock = (
@@ -82,7 +82,7 @@ def test_root_written_install_state_repaired_on_boot(
         "with runtime_lock(root, timeout=10) as held: assert held\n"
         "print(install_lock_paths(state)[1])"
     )
-    # As a root `docker exec`/`docker run --entrypoint` Hermes command finds a fresh install state.
+    # As a root `docker exec`/`docker run --entrypoint` Turing command finds a fresh install state.
     r = docker_exec(container_name, "/opt/hermes/.venv/bin/python", "-c", take_lock, "fresh",
                     user="root", timeout=60)
     assert r.returncode == 0, r.stderr
@@ -120,7 +120,7 @@ def test_non_allowlisted_host_file_not_touched(
 ) -> None:
     """A non-allowlisted host-owned file must NOT be chowned, even if
     root-owned. Regression guard for #19788 / #19795: a bind-mounted
-    $HERMES_HOME may contain host-owned files Hermes does not manage."""
+    $HERMES_HOME may contain host-owned files Turing does not manage."""
     start_container(built_image, container_name)
 
     # Create a non-allowlisted file as root

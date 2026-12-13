@@ -66,7 +66,7 @@ def record_tui_worktree(wt_info: dict) -> None:
 
 
 def _hermes_tree(candidate: Path, tree, repo, branch) -> Optional[dict]:
-    """*tree* on *branch* when it is *candidate* and a direct child of *repo*'s Hermes worktree dir
+    """*tree* on *branch* when it is *candidate* and a direct child of *repo*'s Turing worktree dir
     (as ``_setup_worktree`` and the Desktop app make them) of a repo that still exists, else None."""
     repo, tree, branch = Path(str(repo or "")), Path(str(tree or "")), str(branch or "")
     if (branch and (repo / ".git").exists()
@@ -174,7 +174,7 @@ def _rebuild(repo_root: str, tree: Path, branch: str, git: str, env) -> Optional
     """Under the tree's rebuild lock: clear what an earlier tree left in git, then check it out
     again -> the branch used, or None."""
     from hermes_cli.worktree_ops import _git_quiet
-    # A deleted tree keeps its admin entry, locked when Hermes retained it for a session (an
+    # A deleted tree keeps its admin entry, locked when Turing retained it for a session (an
     # earlier recovery did): unlock it so the prune drops it and the path can be added again.
     _git_quiet(["worktree", "unlock", str(tree)], repo_root, timeout=15, stdin=subprocess.DEVNULL, env=env, executable=git)
     # A staging tree an interrupted rebuild left behind still holds the branch: drop it (the

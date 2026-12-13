@@ -30,8 +30,8 @@ test('HADESK-257: agent Pin to top reorders the Portal sidebar immediately and p
       await expect(composer(page)).toBeVisible({ timeout: 120_000 })
 
       const agentNames = page.locator('[data-slot="agent-group"] .portal-agent-name')
-      const initialOrder = ['analyst', 'Hermes', 'writer']
-      const pinnedOrder = ['writer', 'analyst', 'Hermes']
+      const initialOrder = ['analyst', 'Turing', 'writer']
+      const pinnedOrder = ['writer', 'analyst', 'Turing']
 
       await expect(agentNames).toHaveText(initialOrder, { timeout: 60_000 })
 

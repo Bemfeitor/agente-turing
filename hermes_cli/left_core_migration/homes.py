@@ -37,7 +37,7 @@ def _isolation_remedy() -> str:
 def _isolation_notice(lost: str) -> Callable[..., str]:
     """Core ran its bundled plugins in-process under ``plugins.isolation: host``; a catalog plugin runs in the
     profile's plugin host, where *lost* is not available. Said on every migration outcome, never weakened
-    away: the profile chose to keep non-bundled code out of the Hermes process."""
+    away: the profile chose to keep non-bundled code out of the Turing process."""
     def notice(home: Path, *, process_env: bool = False) -> str:
         if not _host_isolated(home):
             return ""

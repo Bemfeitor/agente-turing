@@ -4,7 +4,7 @@ hermes.exe runs the bootstrap interpreter in a KILL_ON_JOB_CLOSE | SILENT_BREAKA
 ``subprocess.call`` child silently breaks away into the nearest enclosing job that forbids silent
 breakaway; if that job also forbids breakaway (the Multica daemon's, an agent host's), the relaunched
 process's CREATE_BREAKAWAY_FROM_JOB spawn fails with WinError 5 and the gateway start refuses with
-``windows_breakaway_unavailable``. Every Multica per-task home is relaunched, so the Hermes runtime
+``windows_breakaway_unavailable``. Every Multica per-task home is relaunched, so the Turing runtime
 never started a gateway there.
 
 Topology (real job objects, real processes): enclosing job (KILL_ON_JOB_CLOSE only: no breakaway)

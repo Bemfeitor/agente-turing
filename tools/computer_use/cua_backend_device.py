@@ -1,4 +1,4 @@
-"""computer_use on the user's own computer (``device="user"``), through the Hermes Desktop app.
+"""computer_use on the user's own computer (``device="user"``), through the Turing Desktop app.
 
 The user's computer is reached only through its ``device`` terminal environment (one ``device.exec``
 per shell script, ``tools.user_device``), so the driver is spoken to over its CLI, not MCP stdio:

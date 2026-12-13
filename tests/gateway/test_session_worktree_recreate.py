@@ -1,7 +1,7 @@
 """A turn in a chat whose worktree was removed gets a new tree at the same path and a warning, instead
 of the "folder is gone, start a new chat" refusal. Real gateway, real git, loopback model, both
 execution routes (in-process; the managed worker of a safe-mode session), and both records of a
-tree: the launcher's (a ``-w`` tree Hermes' quit removed) and git's own (a folder deleted by hand)."""
+tree: the launcher's (a ``-w`` tree Turing's quit removed) and git's own (a folder deleted by hand)."""
 import asyncio
 import json
 import shutil

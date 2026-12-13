@@ -92,7 +92,7 @@ def _docker_persistent_sandbox_roots(
 def _mounted_workspace_cwd(workspace_cwd: str = "") -> list[Path]:
     """The host dir the cwd bind mounts at ``/workspace``, or nothing.
 
-    The terminal does not bind a cwd that ``host_cwd_mount_refusal`` refuses (a home, a Hermes home
+    The terminal does not bind a cwd that ``host_cwd_mount_refusal`` refuses (a home, a Turing home
     or state inside one); that container's ``/workspace`` is its own sandbox directory, so the
     refused dir is never the host side of ``/workspace``.
     """

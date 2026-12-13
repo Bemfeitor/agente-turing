@@ -137,7 +137,7 @@ def test_loopback_webapp_login_page_explains_hermes_webapp_without_forms(loopbac
     # Provider bootstrap requires the loopback token when unauthenticated and advertises no
     # browser sign-in providers when authenticated (with or without registered providers).
     assert browser.get("/api/auth/providers").status_code == 401
-    token_headers = {"X-Hermes-Session-Token": _TOKEN}
+    token_headers = {"X-Turing-Session-Token": _TOKEN}
     assert browser.get("/api/auth/providers", headers=token_headers).status_code == 200
     assert browser.get("/api/auth/providers", headers=token_headers).json() == {"providers": []}
 
@@ -262,7 +262,7 @@ def test_loopback_webapp_launch_link_token_works_beside_registered_providers_and
     for name, value in _mint_replayed_cookies(loopback_webapp, provider="basic").items():
         browser.cookies.set(name, value)
 
-    headers = {"X-Hermes-Session-Token": _TOKEN}
+    headers = {"X-Turing-Session-Token": _TOKEN}
     me = browser.get("/api/auth/me", headers=headers)
     assert me.status_code == 200, me.text
     assert me.json()["provider"] == "loopback"
@@ -324,7 +324,7 @@ def test_standalone_loopback_dashboard_is_launch_link_only(loopback_webapp, monk
     assert page.status_code == 200
     assert '<form class="provider-form"' not in page.text
     assert "hermes dashboard" in page.text and "hermes webapp" not in page.text
-    token_headers = {"X-Hermes-Session-Token": _TOKEN}
+    token_headers = {"X-Turing-Session-Token": _TOKEN}
     assert browser.get("/api/auth/providers", headers=token_headers).json()["providers"] == []
 
     assert browser.get("/api/profiles").status_code == 401
@@ -371,7 +371,7 @@ def test_gateway_dashboard_mount_loopback_webapp_stays_launch_link_only(tmp_path
                 assert "<form" not in login_page.text
                 assert "set-cookie" not in login_page.headers
 
-                headers = {"X-Hermes-Session-Token": web._SESSION_TOKEN}
+                headers = {"X-Turing-Session-Token": web._SESSION_TOKEN}
                 assert (await client.get("/api/auth/providers")).status_code == 401
                 assert (await client.get("/api/auth/providers", headers=headers)).json() == {"providers": []}
 

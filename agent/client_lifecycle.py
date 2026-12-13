@@ -41,7 +41,7 @@ def _qwen_portal_headers() -> dict:
 
 def xai_default_headers() -> dict:
     from hermes_cli.version_info import hermes_user_agent
-    return {"User-Agent": hermes_user_agent("Hermes-Agent")}
+    return {"User-Agent": hermes_user_agent("Turing-Agent")}
 
 
 # Route-specific default headers; first host match wins (order preserved from the original chain).

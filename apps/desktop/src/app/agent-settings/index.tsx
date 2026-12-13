@@ -127,7 +127,7 @@ export function AgentSettingsView(props: AgentSettingsViewProps) {
           }
           className="mt-6"
           description={error ? <span role="alert">{error}</span> : c.openAgentDescription}
-          // Every machine's default agent is "Hermes": the machine badge says which one this is.
+          // Every machine's default agent is "Turing": the machine badge says which one this is.
           title={
             <span className="agent-management-gated-title">
               {label}
@@ -506,8 +506,8 @@ function MachineBadge({ children, connected, name }: MachineBadgeProps) {
 }
 
 /** The agent's machine: the roster's label (what the chat opener records) and the label the chat
- *  sidebar shows ("Hermes host"), never the raw serving address; plus the agent's own name as the
- *  Agents list shows it ("Hermes" for a default). */
+ *  sidebar shows ("Turing host"), never the raw serving address; plus the agent's own name as the
+ *  Agents list shows it ("Turing" for a default). */
 function useAgentMachine(owner: AgentRouteOwner) {
   const { t } = useI18n()
   const roster = useStore($fleetRoster)

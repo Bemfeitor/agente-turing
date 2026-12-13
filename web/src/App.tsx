@@ -612,8 +612,14 @@ export default function App() {
               >
                 <PluginSlot name="header-left" />
 
+                <img
+                  src={`${import.meta.env.BASE_URL}favicon.ico`}
+                  alt=""
+                  className="h-8 w-8 rounded-md"
+                />
+
                 <Typography className="font-bold text-[1.125rem] leading-[0.95] tracking-[0.0525rem] text-midground uppercase">
-                  Hermes
+                  Turing
                   <br />
                   Agent
                 </Typography>
@@ -1091,7 +1097,7 @@ function SidebarSystemActions({
         sharedGateway
           ? sharedGatewayRestartDescription(sharedGateway)
           : (t.status.restartGatewayConfirmMessage ??
-            "This restarts the Hermes gateway process. Connected channels and active sessions will reconnect afterward.")
+            "This restarts the Turing gateway process. Connected channels and active sessions will reconnect afterward.")
       }
       loading={pendingAction === "restart"}
       onCancel={() => setRestartConfirmOpen(false)}

@@ -116,7 +116,7 @@ class PythonDeclaration:
             return None
         if SpecifierSet(self.requires_python).contains(version, prereleases=True):
             return None
-        return f"requires Python {self.requires_python}, but Hermes runs on Python {version}"
+        return f"requires Python {self.requires_python}, but Turing runs on Python {version}"
 
     def __post_init__(self) -> None:
         if not self.external:
@@ -126,7 +126,7 @@ class PythonDeclaration:
 def applicable_requirements(specs: tuple[str, ...] | list[str]) -> tuple[str, ...]:
     """Index requirements only; let uv evaluate markers for the target interpreter.
 
-    The application checkout supplies Hermes itself. Installing it from an index
+    The application checkout supplies Turing itself. Installing it from an index
     would replace that checkout; direct URLs bypass the reviewed package source.
     Markers must survive snapshots built for a different Python or platform.
     """
@@ -205,7 +205,7 @@ def _normalize_extra(name: str) -> str:
 
 @dataclass(frozen=True)
 class CoreBaseClosure:
-    """Packages and package extras guaranteed by Hermes core's base environment."""
+    """Packages and package extras guaranteed by Turing core's base environment."""
 
     versions: Mapping[str, frozenset[str]]
     extras: frozenset[tuple[str, str]]
@@ -270,7 +270,7 @@ def _generation_workspace_owner(workspace: Path) -> Path | None:
 
 
 def _canonical_core_root(project_root: Path | None = None) -> Path | None:
-    """Resolve the canonical Hermes core root (source checkout or sealed payload), never a generation workspace."""
+    """Resolve the canonical Turing core root (source checkout or sealed payload), never a generation workspace."""
     from pm import paths
 
     root = paths.install_root().resolve() if project_root is None else Path(project_root).resolve()
@@ -292,7 +292,7 @@ def read_core_base_closure(
     target_env: Mapping[str, str] | None = None,
     root_extras: Iterable[str] = (),
 ) -> CoreBaseClosure | None:
-    """Resolve Hermes core's guaranteed base dependency closure from ``<core_root> / 'uv.lock'``.
+    """Resolve Turing core's guaranteed base dependency closure from ``<core_root> / 'uv.lock'``.
 
     Walks ONLY the root package's base ``dependencies`` (never ``optional-dependencies``,
     ``dev-dependencies``, or any plugin generation), evaluating PEP 508 markers against
@@ -582,7 +582,7 @@ def _pyproject_uv_sources(pyproject: Path | None) -> frozenset[str] | None:
 
 
 def _core_declared_extras(project_root: Path | None = None) -> frozenset[str] | None:
-    """Normalized names of the extras Hermes core declares, or ``None`` when unreadable.
+    """Normalized names of the extras Turing core declares, or ``None`` when unreadable.
 
     PM's ``uv sync`` names only core extras (``--extra``, or ``--all-extras`` over the root),
     and a generation keeps only the member extras that sync selects, so these names bound
@@ -726,7 +726,7 @@ def _pyproject_install_triggers(pyproject: Path | None, *, project_root: Path | 
     """Human-readable names of the ``pyproject.toml`` features that set ``pyproject_installs``.
 
     With *filter_extras*, ``[project.optional-dependencies]`` counts only when an extra can add
-    packages (``_optional_dependencies_install``): an extra no Hermes sync selects, or one whose
+    packages (``_optional_dependencies_install``): an extra no Turing sync selects, or one whose
     specs core's same-named extra already pins, installs nothing new.
     """
     if pyproject is None:
@@ -762,7 +762,7 @@ def unsatisfied_requirements(
     target_env: Mapping[str, str] | None = None,
     allow_marker_skip: bool = True,
 ) -> tuple[str, ...]:
-    """Return declared requirements NOT guaranteed by Hermes core's base environment.
+    """Return declared requirements NOT guaranteed by Turing core's base environment.
 
     Inspects ``declaration.requirements`` (before URL stripping) so applicable direct URLs
     are never bypassed. Fails conservatively: unparseable specs, applicable direct URLs,
@@ -913,7 +913,7 @@ def assess_workspace_membership(
     """Assess whether *declaration* requires a PM uv workspace member and why.
 
     Single source of truth for PM workspace membership: False for external plugins and for
-    pure-metadata plugins whose declared requirements are already guaranteed by Hermes core's
+    pure-metadata plugins whose declared requirements are already guaranteed by Turing core's
     base environment (no build-system/extras/groups, no ``[tool.uv.sources]`` overrides,
     compatible ``requires-python``, and zero unsatisfied or direct-URL dependencies).
     """
@@ -967,7 +967,7 @@ def assess_workspace_membership(
     )
     if unsatisfied:
         reasons.append(
-            "unsatisfied Python requirement(s) not in Hermes core base environment: "
+            "unsatisfied Python requirement(s) not in Turing core base environment: "
             + ", ".join(unsatisfied)
         )
 

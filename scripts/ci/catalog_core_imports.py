@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Which pinned catalog plugins a change to core breaks, from a committed index of their core imports.
 
-Catalog plugins live in their own repositories, pinned by sha, and many import Hermes modules that are
+Catalog plugins live in their own repositories, pinned by sha, and many import Turing modules that are
 not on the published plugin API. A core PR that removes or renames such a module or name breaks the
 plugin on the next release, and nothing in this repository's CI sees it (the plugin's code is not here).
 
-``catalog_core_imports/*.json`` records, per catalog entry at its pinned sha, every Hermes import the
+``catalog_core_imports/*.json`` records, per catalog entry at its pinned sha, every Turing import the
 plugin makes (``hermes_cli.plugin_validate_private_imports.hermes_import_sites``, the parser
 ``hermes plugins validate`` uses). Two commands:
 
@@ -370,7 +370,7 @@ def _runs(resolver: Resolver, branch: ImportBranch) -> bool:
 
 
 def _runs_on_hermes(resolver: Resolver, branch: ImportBranch) -> bool:
-    """The block runs AND reaches Hermes through at least one import, directly or in a nested ``try``."""
+    """The block runs AND reaches Turing through at least one import, directly or in a nested ``try``."""
     return _runs(resolver, branch) and (bool(branch.sites) or any(
         _runs_on_hermes(resolver, b) for choice in branch.choices for b in choice.branches))
 
@@ -380,9 +380,9 @@ def _sites(branch: ImportBranch) -> list[ImportSite]:
 
 
 def _lost_sites(choice: ImportChoice, before: Resolver, after: Resolver) -> list[ImportSite]:
-    """The sites to report when no branch of ``choice`` that reaches Hermes runs on ``after`` while one did on
-    ``before``: what those branches no longer resolve. A ``try`` that still runs without Hermes (a handler
-    with no Hermes import) has lost the feature, so it is reported too. When a branch still runs on both
+    """The sites to report when no branch of ``choice`` that reaches Turing runs on ``after`` while one did on
+    ``before``: what those branches no longer resolve. A ``try`` that still runs without Turing (a handler
+    with no Turing import) has lost the feature, so it is reported too. When a branch still runs on both
     trees, a ``try`` nested in it can still lose its own feature: only that branch is looked into, since an
     unused handler can resolve too."""
     surviving = [branch for branch in choice.branches if _runs_on_hermes(after, branch)]

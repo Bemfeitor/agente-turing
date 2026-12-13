@@ -533,7 +533,7 @@ def assess_downgrade_risk(
     warning: str | None = None
     if schema_newer:
         warning = (
-            f"Your existing Hermes data uses database schema v{max_db_schema}, which is newer than "
+            f"Your existing Turing data uses database schema v{max_db_schema}, which is newer than "
             f"this bundled release (schema v{bundle_schema}). Switching may cause data or session incompatibility."
         )
     elif newer_than_bundle:

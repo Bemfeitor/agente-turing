@@ -1126,7 +1126,7 @@ class SessionRepository(Protocol):
         ...
 
     def store_owner(self) -> Optional[str]:
-        """The profile owning this store, from where the store lives: ``default`` for the store at the default Hermes root, the profile's name for one directly under ``<root>/profiles`` with a valid profile name, else ``None``. It is the owner a row created without ``profile_name`` is stamped with. Reads no row and never raises."""
+        """The profile owning this store, from where the store lives: ``default`` for the store at the default Turing root, the profile's name for one directly under ``<root>/profiles`` with a valid profile name, else ``None``. It is the owner a row created without ``profile_name`` is stamped with. Reads no row and never raises."""
         ...
 
     def resolve_id(self, id_or_prefix: str) -> Optional[SessionId]:

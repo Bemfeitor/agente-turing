@@ -748,7 +748,7 @@ class GatewayAgent:
             params["display_kind"] = staged["display_kind"]
         if getattr(self, "_finite", False):
             params["finite"] = True
-            if launched_by_hermes_turn():  # a Hermes turn ran this `chat -q`: not a person's own request
+            if launched_by_hermes_turn():  # a Turing turn ran this `chat -q`: not a person's own request
                 params["hermes_launched"] = True
         if self.clarify_callback is not None:
             # Main's batch panel answers the clarify tool's whole question set (one ``clarify`` request).

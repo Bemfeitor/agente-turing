@@ -40,7 +40,7 @@ def _clean_process_env(monkeypatch):
 
 @pytest.fixture
 def root(tmp_path, monkeypatch):
-    """A Hermes root whose named profile ``ops`` is this process's home; ``.env`` files in both."""
+    """A Turing root whose named profile ``ops`` is this process's home; ``.env`` files in both."""
     home = tmp_path / ".hermes"
     ops = home / "profiles" / "ops"
     ops.mkdir(parents=True)

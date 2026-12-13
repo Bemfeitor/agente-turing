@@ -14,7 +14,7 @@ bind of the same home and kind entered ON the event loop inside that body binds 
 made it, so tasks the body spawns (drains, watchers) read afresh; it holds that task weakly, and a
 task entering its own scope drops the records it inherited, so a chain of follow-ups each spawned
 from its predecessor keeps no finished turn (or its secrets) alive. Off the loop nothing changes:
-worker threads keep reading the files, which is where that I/O belongs. A Hermes ``.env`` write
+worker threads keep reading the files, which is where that I/O belongs. A Turing ``.env`` write
 (``invalidate_env_file_cache``) or config write (``hermes_cli.config_backend``) retires every record
 made before it (:func:`scope_generation`).
 
@@ -61,7 +61,7 @@ def prepared_for(home: Path | str, kind: ScopeKind = "profile") -> Optional[tupl
     """``(secrets, terminal policy)`` the enclosing async body prepared off the loop for *home*, or
     ``None``: off the event loop, in any task but the one that prepared it (a task the body spawns,
     such as a long-lived drain, copies the context but is a separate activity that reads afresh),
-    when nothing was prepared for that home and kind, or when a Hermes ``.env`` or config writer ran
+    when nothing was prepared for that home and kind, or when a Turing ``.env`` or config writer ran
     since preparing began."""
     entries = _PREPARED.get()
     if not entries:

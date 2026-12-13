@@ -11,16 +11,16 @@ vi.mock('./mac-applications-guard', async importOriginal => {
   return {
     ...actual,
     guardMacApplicationsLaunch: async (deps: { dialog: { showMessageBox: (o: object) => Promise<unknown> } }) => {
-      await deps.dialog.showMessageBox({ message: 'Update installed Hermes from 1.0.2 to 1.0.3?' })
+      await deps.dialog.showMessageBox({ message: 'Update installed Turing from 1.0.2 to 1.0.3?' })
 
       return { action: 'continue' }
     }
   }
 })
 
-const DMG_EXEC = '/Volumes/Hermes Agent/Hermes Agent.app/Contents/MacOS/Hermes Agent'
-const INSTALLED = '/Applications/Hermes Agent.app'
-const USER_DATA = '/Users/u/Library/Application Support/Hermes'
+const DMG_EXEC = '/Volumes/Turing Agent/Turing Agent.app/Contents/MacOS/Turing Agent'
+const INSTALLED = '/Applications/Turing Agent.app'
+const USER_DATA = '/Users/u/Library/Application Support/Turing'
 
 const stamp: InstallStamp = {
   schemaVersion: 1,
@@ -86,7 +86,7 @@ function macSession() {
         return true
       }
 
-      deliverSecondInstance(['Hermes Agent'])
+      deliverSecondInstance(['Turing Agent'])
 
       return false
     }
@@ -132,7 +132,7 @@ describe('macOS DMG upgrade prompt stays in front of the running older app', () 
       platform: 'darwin',
       execPath: DMG_EXEC,
       env: {},
-      argv: ['Hermes Agent'],
+      argv: ['Turing Agent'],
       handoffCheck,
       readMacLockOwnerBundle: () => INSTALLED
     })
@@ -144,10 +144,10 @@ describe('macOS DMG upgrade prompt stays in front of the running older app', () 
     await runSecondaryBundleHandoff({
       app: handoffApp as never,
       dialog: dialog as never,
-      appName: 'Hermes Agent',
+      appName: 'Turing Agent',
       isPackaged: true,
       installStamp: stamp,
-      resourcesPath: '/Volumes/Hermes Agent/Hermes Agent.app/Contents/Resources',
+      resourcesPath: '/Volumes/Turing Agent/Turing Agent.app/Contents/Resources',
       log: () => undefined
     })
 
@@ -161,7 +161,7 @@ describe('macOS DMG upgrade prompt stays in front of the running older app', () 
     const { screen, deliverSecondInstance } = macSession()
 
     screen.frontmost = 'handoff'
-    deliverSecondInstance(['Hermes Agent'])
+    deliverSecondInstance(['Turing Agent'])
 
     expect(screen.activations).toBe(1)
     expect(screen.frontmost).toBe('primary')

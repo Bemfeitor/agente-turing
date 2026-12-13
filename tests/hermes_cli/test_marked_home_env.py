@@ -57,7 +57,7 @@ def _clean_process_env(monkeypatch):
 
 @pytest.fixture
 def root(tmp_path, monkeypatch):
-    """A Hermes root with the default profile and two named profiles, ``ops`` and ``dev``."""
+    """A Turing root with the default profile and two named profiles, ``ops`` and ``dev``."""
     home = tmp_path / ".hermes"
     home.mkdir()
     (home / "config.yaml").write_text("{}\n", encoding="utf-8")

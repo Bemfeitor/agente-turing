@@ -1,4 +1,4 @@
-"""``hermes plugins validate`` warns (never fails) on imports of private Hermes core modules."""
+"""``hermes plugins validate`` warns (never fails) on imports of private Turing core modules."""
 
 from __future__ import annotations
 
@@ -214,7 +214,7 @@ def test_plugin_guide_file_safety_and_yaml_example_validates_clean(tmp_path):
 
 
 def test_retry_after_parser_is_public_but_the_rest_of_retry_utils_is_not(tmp_path):
-    """A plugin that honours a rate limit's Retry-After header with Hermes's parser gets no
+    """A plugin that honours a rate limit's Retry-After header with Turing's parser gets no
     private-import warning; another name from the same module still warns."""
     clean = _plugin(tmp_path / "graph", {"client.py": (
         "from agent.retry_utils import parse_retry_after_seconds\n"
@@ -249,7 +249,7 @@ def test_slash_confirm_resolver_is_public_in_both_spellings_but_its_store_is_not
 
 
 def test_silence_helpers_are_public_text_checks_and_the_rest_of_response_filters_is_not(tmp_path):
-    """A plugin that imports Hermes's silence-marker text helpers gets no private-import warning;
+    """A plugin that imports Turing's silence-marker text helpers gets no private-import warning;
     delivery-policy helpers from the same module (such as ``silence_allowed``) still warn. The
     helpers answer what the docs row says."""
     clean = _plugin(tmp_path / "notifier", {"markers.py": (

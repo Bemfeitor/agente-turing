@@ -1113,7 +1113,7 @@ class CLIModelSwitchMixin:
 
         Usage:
             /model --runtime                     — show current state
-            /model --runtime auto                — Hermes default (chat_completions)
+            /model --runtime auto                — Turing default (chat_completions)
             /model --runtime codex_app_server    — hand turns to codex subprocess
             /model --runtime on / off            — synonyms for the above
         """

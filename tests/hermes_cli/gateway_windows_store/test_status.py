@@ -52,6 +52,6 @@ def test_status_names_the_alias_when_only_the_shared_one_is_there(broken, monkey
     broken.present.discard(PER_PACKAGE)
     broken.present.add(SHARED)
 
-    assert "App execution aliases > Hermes (hermes-canary.exe)" in gateway_windows_store.autostart_problem()
+    assert "App execution aliases > Turing (hermes-canary.exe)" in gateway_windows_store.autostart_problem()
     broken.present.add(PER_PACKAGE)
     assert gateway_windows_store.autostart_problem() is None

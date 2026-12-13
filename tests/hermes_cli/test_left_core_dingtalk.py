@@ -104,7 +104,7 @@ def test_a_dingtalk_home_gets_the_plugin_once_with_the_labs_notice(tmp_path):
     assert lcm.migrate_home(home, install=install, say=said.append) == ["dingtalk"]
     assert lcm.migrate_home(home, install=install, say=said.append) == []
     assert calls == ["dingtalk"]
-    assert "DingTalk is now a Hermes Labs plugin: built by Nous Research, not supported" in said[0]
+    assert "DingTalk is now a Turing Labs plugin: built by Nous Research, not supported" in said[0]
 
 
 def test_a_bare_dingtalk_in_plugins_disabled_is_kept_with_one_enable_notice(tmp_path):

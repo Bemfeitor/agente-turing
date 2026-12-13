@@ -44,11 +44,11 @@ class SidecarDeviceRoute(SessionDeviceRoute):
         if self.withdrawn:
             raise DeviceRequestError(0, "the user turned off Execution on this computer")
         if not self.connected():
-            raise DeviceRequestError(0, "the Hermes Desktop app is not connected")
+            raise DeviceRequestError(0, "the Turing Desktop app is not connected")
         # An interrupt settles it through ``server_requests.cancel(sid)``; an error answer is a refusal.
         result = server_requests.send(method, self.session_id, dict(params), timeout=timeout, transport=self.transport)
         if not isinstance(result, dict):
-            raise DeviceRequestError(0, "the Hermes Desktop app refused or did not answer")
+            raise DeviceRequestError(0, "the Turing Desktop app refused or did not answer")
         return result
 
 

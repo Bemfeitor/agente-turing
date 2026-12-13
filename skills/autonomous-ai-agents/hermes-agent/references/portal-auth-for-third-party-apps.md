@@ -9,20 +9,20 @@ them in order before proposing solutions.
 
 ---
 
-## Layer 1 — Is this thing a Hermes plugin, or a separate app?
+## Layer 1 — Is this thing a Turing plugin, or a separate app?
 
 This is the question to answer FIRST. The "OpenViking" case in particular
 trips agents up.
 
 | Surface | What it actually is | Auth path |
 |---|---|---|
-| **OpenViking memory plugin** (catalog: `hermes plugins install openviking`) | Code that runs **inside the Hermes process**. Its LLM calls go through Hermes's already-configured provider. | Already uses Portal if user's Hermes is configured for Portal. Nothing extra needed. `OPENVIKING_API_KEY` is the OpenViking *server's* own auth, not LLM auth. |
+| **OpenViking memory plugin** (catalog: `hermes plugins install openviking`) | Code that runs **inside the Turing process**. Its LLM calls go through Turing's already-configured provider. | Already uses Portal if user's Turing is configured for Portal. Nothing extra needed. `OPENVIKING_API_KEY` is the OpenViking *server's* own auth, not LLM auth. |
 | **OpenViking the standalone server** (separate container) | A separate context-DB service. If it ever calls an LLM on its own, that's a separate HTTP client. | Same as any external app — Layer 2/3 below. |
 | **Karakeep, n8n, LibreChat, OpenWebUI, any self-hosted app** | Different process, often different machine. Makes its own HTTPS calls to `inference-api.nousresearch.com`. | Layer 2/3 below. |
 
 **Pitfall to avoid**: do not pitch "OAuth into Portal" as the solution for a
-plugin that already runs inside Hermes. That LLM call is already authenticated
-via Hermes's provider config. The plugin's own server auth (e.g.
+plugin that already runs inside Turing. That LLM call is already authenticated
+via Turing's provider config. The plugin's own server auth (e.g.
 `OPENVIKING_API_KEY` for talking to the OpenViking REST API) is unrelated to
 Portal.
 
@@ -41,10 +41,10 @@ There is **no general OAuth 2.0 authorization server**. There is no
 against. There is no shared cookie or session that browser-Portal-login
 extends to other apps on the same machine.
 
-What Hermes Agent has that *feels* like OAuth — `hermes login --provider nous`
+What Turing Agent has that *feels* like OAuth — `hermes login --provider nous`
 opening a browser, user signs in, token lands in `~/.hermes/auth.json` — is a
-**Hermes-specific browser flow**. Under the hood it produces a credential
-Hermes uses as a bearer. It is not a public OAuth provider that Karakeep et al.
+**Turing-specific browser flow**. Under the hood it produces a credential
+Turing uses as a bearer. It is not a public OAuth provider that Karakeep et al.
 can implement a client for, because it isn't an OAuth provider at all from the
 outside.
 
@@ -55,7 +55,7 @@ outside.
 Yes. The pattern is a **local credential-broker proxy**. Even without a public
 OAuth flow, an app on the user's machine can:
 
-1. Read Hermes's existing Portal credential out of `~/.hermes/auth.json`.
+1. Read Turing's existing Portal credential out of `~/.hermes/auth.json`.
 2. Expose a local OpenAI-compatible endpoint at `http://localhost:NNNN/v1`.
 3. Forward incoming requests to `inference-api.nousresearch.com/v1` with that
    bearer attached.
@@ -65,9 +65,9 @@ proxy's own token as their API key (`hermes proxy start` prints it and keeps it
 owner-only in `$HERMES_HOME/proxy_token`: 0600 on POSIX, while on Windows the file inherits its
 directory's permissions). Every start in that profile reuses the file's token until the file is
 deleted, unless `HERMES_PROXY_TOKEN` pins one. The user never copies their Portal key around — the proxy
-rides on the credential Hermes already holds.
+rides on the credential Turing already holds.
 
-Where this could live in Hermes:
+Where this could live in Turing:
 
 - `gateway/platforms/api_server.py` is the precedent — it exposes the agent
   over a local OpenAI-compatible endpoint, but routes through the full agent
@@ -103,7 +103,7 @@ without depending on third-party app changes:
   the sub, scope a key to specific models), in a shape every existing app
   already supports.
 - **Per-key rate limits** so a noisy app can be capped without eating the
-  user's headroom for Hermes itself.
+  user's headroom for Turing itself.
 
 ---
 
@@ -111,8 +111,8 @@ without depending on third-party app changes:
 
 When the user asks "can $APP use my Portal subscription":
 
-1. First decide: Hermes plugin (runs inside Hermes) or separate app? If plugin,
-   it already uses Portal via Hermes's provider config — done.
+1. First decide: Turing plugin (runs inside Turing) or separate app? If plugin,
+   it already uses Portal via Turing's provider config — done.
 2. If separate app: today, paste the static API key from Portal → API Keys.
    Base URL `https://inference-api.nousresearch.com/v1`. Rate limits are
    subscription-tier based, applied per-key.
@@ -120,12 +120,12 @@ When the user asks "can $APP use my Portal subscription":
    the local-broker-proxy answer (Layer 3). Worth building. Not a Portal-side
    OAuth roadmap problem.
 4. Mixed setup ("Portal for some things, OpenRouter/Ollama Cloud for the
-   Hermes agent itself") is fully supported. Hermes treats agent
+   Turing agent itself") is fully supported. Turing treats agent
    provider/model and tool-side LLM calls as independent config; you can
    point each at a different endpoint.
 
 **Note on the Tool Gateway**: the "no separate accounts, no API key juggling"
-pitch in the Tool Gateway announcement is specifically about Hermes Agent's
+pitch in the Tool Gateway announcement is specifically about Turing Agent's
 *tools* (web search, browser, image gen, TTS) flowing through the Portal
-subscription when Hermes is configured to use Portal as its provider. It is
+subscription when Turing is configured to use Portal as its provider. It is
 **not** a claim that arbitrary third-party apps inherit Portal auth.

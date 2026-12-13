@@ -387,7 +387,7 @@ def test_clearing_an_endpoint_key_keeps_the_variable_the_main_model_reads(home, 
 
 
 def test_hermes_model_custom_flow_rotates_the_known_row_variable(home, monkeypatch):
-    """``hermes model`` for an endpoint that already has a Hermes-written row writes the new key
+    """``hermes model`` for an endpoint that already has a Turing-written row writes the new key
     under that row's variable, so every block reading it (here an aux slot) gets the rotation."""
     from hermes_cli import model_setup_flows_custom as flow
     from hermes_cli.config import load_config, read_raw_config

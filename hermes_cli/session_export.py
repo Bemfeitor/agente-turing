@@ -63,7 +63,7 @@ def render_sessions_export(sessions: Iterable[dict[str, Any]], *, fmt: str = "js
         headings = (lambda s: f"User prompts for session {_heading_text(_session_id(s))}",
                     lambda s: f"Session {_heading_text(_session_id(s))}")
     else:
-        multi_title, append_body = "Hermes sessions export", _append_session_messages
+        multi_title, append_body = "Turing sessions export", _append_session_messages
         headings = (lambda s: f"Session: {_heading_text(_session_title_or_id(s))}",) * 2
     lines: list[str] = []
     single = len(session_list) == 1
@@ -227,7 +227,7 @@ def export_timings(messages: list[dict[str, Any]], session_id: Optional[str] = N
 
     Exports get attached to bug reports; a reader should not have to infer from raw
     timestamps whether a slow turn was one long model gap or many small tool
-    intervals. Hermes persists no model/tool stopwatch samples, so message
+    intervals. Turing persists no model/tool stopwatch samples, so message
     timestamps are the durable floor (``complete`` is therefore always False).
     Ids, roles, counts and durations only: never prompt text, arguments or results.
     Corrupt timestamp cells go through ``coerce_epoch`` like every other reader: they

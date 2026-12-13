@@ -243,7 +243,7 @@ def reseed_if_terminal(auth_path: str, seed_raw: str) -> str:
         return "no_auth_file"
 
     # The read, the terminal/newer decision and the replace are ONE transaction under the store lock,
-    # taken before the read even when no Hermes process has created the lock yet: the gateway rotates
+    # taken before the read even when no Turing process has created the lock yet: the gateway rotates
     # refresh tokens (and every other writer saves) through hermes_cli.auth under that lock, and an
     # unlocked read-modify-replace here erases whatever they commit after our read.
     with _store_lock_held(_store_lock_path(auth_path)) as locked:

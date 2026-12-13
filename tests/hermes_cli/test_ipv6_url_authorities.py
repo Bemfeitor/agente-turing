@@ -135,7 +135,7 @@ class TestBrowserOpenUrl:
         web_server.start_server(host="::1", port=9119, open_browser=False)
 
         captured = capsys.readouterr()
-        assert "Hermes Web UI → http://[::1]:9119" in captured.out + captured.err
+        assert "Turing Web UI → http://[::1]:9119" in captured.out + captured.err
 
 
 class TestAttachUrl:

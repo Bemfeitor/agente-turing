@@ -4,28 +4,28 @@ sidebar_position: 2
 
 # Agents: Running Multiple Agents [#profiles-running-multiple-agents]
 
-Run multiple independent Hermes agents on the same machine — each with its own config, API keys, memory, sessions, skills, and gateway state.
+Run multiple independent Turing agents on the same machine — each with its own config, API keys, memory, sessions, skills, and gateway state.
 
 ## What are agents? [#what-are-profiles]
 
-An agent is a separate Hermes home directory. Each agent gets its own directory containing its own `config.yaml`, `.env`, `SOUL.md`, memories, sessions, skills, cron jobs, and state database. Hermes recognises a directory under `~/.hermes/profiles/` as an agent only when it carries one of those identity files (`config.yaml`, `.env`, `SOUL.md`, `profile.yaml`, `auth.json`, `state.db`); a bare directory left behind by logging or cron is ignored by `profile list`, gateways and `-p`. Agents let you run separate assistants for different purposes — a coding assistant, a personal bot, a research agent — without mixing up Hermes state.
+An agent is a separate Turing home directory. Each agent gets its own directory containing its own `config.yaml`, `.env`, `SOUL.md`, memories, sessions, skills, cron jobs, and state database. Turing recognises a directory under `~/.hermes/profiles/` as an agent only when it carries one of those identity files (`config.yaml`, `.env`, `SOUL.md`, `profile.yaml`, `auth.json`, `state.db`); a bare directory left behind by logging or cron is ignored by `profile list`, gateways and `-p`. Agents let you run separate assistants for different purposes — a coding assistant, a personal bot, a research agent — without mixing up Turing state.
 
 :::caution[Give every running agent its own home]
-Never point two agent processes at the same Hermes home. Both write memory automatically, and each loads the other's writes into its system prompt at session start — so two writers on one home compound each other's state until it stops being anything you configured. Agents exist exactly to prevent this; agents that need shared memory should use an [external memory provider](./features/memory-providers.md) instead.
+Never point two agent processes at the same Turing home. Both write memory automatically, and each loads the other's writes into its system prompt at session start — so two writers on one home compound each other's state until it stops being anything you configured. Agents exist exactly to prevent this; agents that need shared memory should use an [external memory provider](./features/memory-providers.md) instead.
 :::
 
 When you create an agent, it automatically becomes its own command. Create an agent called `coder` and you immediately have `coder chat`, `coder setup`, `coder gateway start`, etc.
 
 ### Agents, running agents, and bots [#profiles-agents-and-bots]
 
-These terms describe different parts of Hermes:
+These terms describe different parts of Turing:
 
 - **Agent** is the persistent home for an assistant's configuration and data.
   It keeps the same state across conversations and restarts. Agents were called
   profiles before, which is why the CLI manages them with `hermes profile`.
 
-- **Running agent** is the Hermes assistant process that uses that configuration
-  and state. "Hermes Agent" also names the product.
+- **Running agent** is the Turing assistant process that uses that configuration
+  and state. "Turing Agent" also names the product.
 
 - **Roster agent** is an agent presented as a named entry in the Desktop and
   Webapp [Agents](./bot-mode.md) roster, with an avatar and a persistent agent chat.
@@ -36,7 +36,7 @@ These terms describe different parts of Hermes:
   stays off it.
 
 - **Messaging bot** is an account on a platform such as Telegram, Discord, or
-  Slack, connected to Hermes through the gateway. Its
+  Slack, connected to Turing through the gateway. Its
   [bot token](#different-bot-tokens) identifies that platform account.
 
 - **Subagent** is a child assistant spawned by
@@ -50,7 +50,7 @@ hermes profile create coder       # creates profile + "coder" command alias
 coder chat                        # start chatting (keys and model come from the current profile)
 ```
 
-That's it. `coder` is now its own Hermes agent with its own config, memory, and state.
+That's it. `coder` is now its own Turing agent with its own config, memory, and state.
 
 ## Creating an agent [#creating-a-profile]
 
@@ -106,7 +106,7 @@ This is explicit, opt-in and one-directional, and it links the clone to the **ex
 hermes profile create backup --clone-all
 ```
 
-Copies **everything** — config, API keys, personality, all memories, skills, plugins. A complete working snapshot. Per-agent history is excluded (session history, `state.db`, `backups/`, `state-snapshots/`, `checkpoints/`) — these belong to the source agent and can reach tens of GB. When cloning from the default agent, the local-model runtime trees (`models/`, `runtimes/`, `node/` — downloaded weights and managed binaries, re-fetched on demand) are skipped too, as `hermes backup` already does, along with the host's own `portal-recovery/` and `lost+found/` at the root of `~/.hermes` (Hermes Cloud's recovery snapshots and the volume's `lost+found/`, often unreadable by the agent). Same-named folders inside a skill or a named agent are still copied. **Cron jobs are not cloned** either: they are scheduled work bound to the source agent and its delivery channel, and a clone that inherited them would run every job twice (two gateways, same job ids). The new agent starts with an empty `cron/`. For a full backup including history and cron jobs, use `hermes profile export` or `hermes backup` instead.
+Copies **everything** — config, API keys, personality, all memories, skills, plugins. A complete working snapshot. Per-agent history is excluded (session history, `state.db`, `backups/`, `state-snapshots/`, `checkpoints/`) — these belong to the source agent and can reach tens of GB. When cloning from the default agent, the local-model runtime trees (`models/`, `runtimes/`, `node/` — downloaded weights and managed binaries, re-fetched on demand) are skipped too, as `hermes backup` already does, along with the host's own `portal-recovery/` and `lost+found/` at the root of `~/.hermes` (Turing Cloud's recovery snapshots and the volume's `lost+found/`, often unreadable by the agent). Same-named folders inside a skill or a named agent are still copied. **Cron jobs are not cloned** either: they are scheduled work bound to the source agent and its delivery channel, and a clone that inherited them would run every job twice (two gateways, same job ids). The new agent starts with an empty `cron/`. For a full backup including history and cron jobs, use `hermes profile export` or `hermes backup` instead.
 
 :::note[OAuth logins are shared, not copied]
 Anthropic (Claude Pro/Max), OpenAI Codex, xAI OAuth, and Nous Portal logins use **single-use refresh tokens** — a copy of one is not a second credential, it is the same credential with two owners, and the first agent to refresh it revokes it for every other copy. `--clone-all` (and a logins copy made by `--isolated-auth` or from a named agent) therefore drops those OAuth rows from the copy. The new agent keeps reading the login from the root `~/.hermes/auth.json` unless the copy's saved logins (`auth.json`) kept another credential for that provider (a stored API key, or for Nous an agent key), which it uses instead. A key in the agent's `.env` does not shadow the root login. A token refresh performed inside any agent is written back to root, so all agents stay signed in. Static API keys are copied as usual. To give an agent its own separate OAuth login, run `hermes -p <name> auth add <provider>` inside it. That login is saved in the agent's own `auth.json`, also when root has no login for the provider yet, and from then on the agent uses it instead of the root login; root's `auth.json` is not changed. If the login cannot be saved, the command fails with an error instead of printing `Added`.
@@ -218,7 +218,7 @@ hermes profile use default    # switch back
 
 Sets a default so plain `hermes` commands target that agent. Like `kubectl config use-context`.
 
-If the sticky agent's directory is deleted by hand, Hermes refuses to run ordinary commands
+If the sticky agent's directory is deleted by hand, Turing refuses to run ordinary commands
 in the default agent instead, since they would read or write the wrong agent's state. Only
 the ways out still run, with a warning: `hermes profile list`, `hermes profile use default`, and
 `hermes uninstall` without `--data` or `--full` (those two stay refused; the interactive
@@ -236,7 +236,7 @@ The CLI always shows which agent is active:
 
 Agents are often confused with workspaces or sandboxes, but they are different things:
 
-- An **agent** gives Hermes its own state directory: `config.yaml`, `.env`, `SOUL.md`, sessions, memory, logs, cron jobs, and gateway state.
+- An **agent** gives Turing its own state directory: `config.yaml`, `.env`, `SOUL.md`, sessions, memory, logs, cron jobs, and gateway state.
 - A **workspace** or **working directory** is where terminal commands start. That is controlled separately by `terminal.cwd`.
 - A **sandbox** is what limits filesystem access. Agents are **not** sandboxes.
 
@@ -250,7 +250,7 @@ terminal:
   cwd: /absolute/path/to/project
 ```
 
-Using `cwd: "."` on the local backend means "the directory Hermes was launched from", not "the agent directory".
+Using `cwd: "."` on the local backend means "the directory Turing was launched from", not "the agent directory".
 
 Also note:
 
@@ -407,7 +407,7 @@ Add the line to your `~/.bashrc` or `~/.zshrc` for persistent completion. Comple
 
 ## How it works
 
-Agents use the `HERMES_HOME` environment variable. When you run `coder chat`, the wrapper script sets `HERMES_HOME=~/.hermes/profiles/coder` before launching hermes. Since 119+ files in the codebase resolve paths via `get_hermes_home()`, Hermes state automatically scopes to the agent's directory — config, sessions, memory, skills, state database, gateway PID, logs, and cron jobs.
+Agents use the `HERMES_HOME` environment variable. When you run `coder chat`, the wrapper script sets `HERMES_HOME=~/.hermes/profiles/coder` before launching hermes. Since 119+ files in the codebase resolve paths via `get_hermes_home()`, Turing state automatically scopes to the agent's directory — config, sessions, memory, skills, state database, gateway PID, logs, and cron jobs.
 
 This is separate from terminal working directory. Tool execution starts from `terminal.cwd` (or the launch directory when `cwd: "."` on the local backend), not automatically from `HERMES_HOME`.
 
@@ -419,22 +419,22 @@ per-agent tool config can opt in with `terminal.home_mode: profile`.
 
 This means two things that are easy to mix up:
 
-- `HERMES_HOME` is the agent boundary. It controls Hermes config, `.env`,
-  memory, sessions, skills, logs, cron jobs, gateway state, and other Hermes
+- `HERMES_HOME` is the agent boundary. It controls Turing config, `.env`,
+  memory, sessions, skills, logs, cron jobs, gateway state, and other Turing
   data.
 - `HOME` is the operating-system/user home that external CLIs expect. On host
-  installs, Hermes keeps it as the real user home by default so tools like
+  installs, Turing keeps it as the real user home by default so tools like
   `git`, `ssh`, `gh`, `az`, `npm`, Claude Code, and Codex find the same
   credentials they use in your normal shell.
 
 The tradeoff is that host agents share normal user-level CLI state by default.
 If you need separate CLI identities per agent, set `terminal.home_mode:
-profile` in that agent's `config.yaml`. In that mode Hermes launches tool
+profile` in that agent's `config.yaml`. In that mode Turing launches tool
 subprocesses with `HOME={HERMES_HOME}/home`; you then need to initialize or link
 the agent-specific `~/.ssh`, `~/.gitconfig`, `~/.config/gh`, cloud CLI auth,
 Claude/Codex auth, npm state, and similar files inside that agent home.
 
-Hermes also exposes `HERMES_REAL_HOME` to subprocesses so scripts can still find
+Turing also exposes `HERMES_REAL_HOME` to subprocesses so scripts can still find
 the actual account home when `home_mode: profile` is active.
 
 The default agent is simply `~/.hermes` itself. No migration needed — existing installs work identically.

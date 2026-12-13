@@ -1,4 +1,4 @@
-"""Shell-path patterns for the Hermes home and its protected stores (#109367).
+"""Shell-path patterns for the Turing home and its protected stores (#109367).
 
 The terminal approval gate (approval.detection.patterns) prompts before destructive verbs reach these
 targets; the store list is HERMES_PROTECTED_SUBPATHS, shared with agent.file_safety's write deny.
@@ -7,7 +7,7 @@ import re
 
 from hermes_cli.home_data_layout import HERMES_PROTECTED_SUBPATHS
 
-# The Hermes home itself and the application-owned stores the file tools refuse to write
+# The Turing home itself and the application-owned stores the file tools refuse to write
 # (HERMES_PROTECTED_SUBPATHS: state.db, sessions/, vault/, ...). Destroying them is recoverable only
 # from backup, so destructive shell verbs on these targets prompt; reads and copies OUT stay clean.
 _HERMES_HOME_ROOT = r'(?:~/\.hermes|(?:\$home|\$\{home\})/\.hermes|(?:\$hermes_home|\$\{hermes_home\}))'

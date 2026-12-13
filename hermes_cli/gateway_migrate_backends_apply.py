@@ -709,7 +709,7 @@ def _put_back(home: Path, m: dict, key: str, name: str) -> None:
     """Write ``home/name`` back from its backup, checked immediately before the write: only while it is
     exactly as this migration wrote it and the backup can be read. Otherwise nothing is written (the
     caller keeps the old backend down and prints the manual steps). ``.env`` is checked and written under
-    the ``.env`` write lock Hermes' own writers take, as the apply's write is."""
+    the ``.env`` write lock Turing's own writers take, as the apply's write is."""
     from hermes_cli.config import _env_write_lock
     with _env_write_lock(Path(home) / name) if name == ".env" else contextlib.nullcontext():
         _put_back_checked(home, m, key, name)
@@ -762,15 +762,15 @@ def _replayed_multiplex_write(data: bytes) -> Optional[str]:
     """sha256 of *data* after the gateway's ``gateway.multiplex_profiles: true`` write, else None.
 
     The gateway's own writer (``gateway_migrate.set_multiplex_flag``) on a copy in a fresh temporary
-    directory, published with ``atomic_config_replace`` instead of ``_write_user_config`` (no Hermes-home
-    skeleton or metrics side effects): nothing is created in any Hermes home. A copy that cannot be read,
+    directory, published with ``atomic_config_replace`` instead of ``_write_user_config`` (no Turing-home
+    skeleton or metrics side effects): nothing is created in any Turing home. A copy that cannot be read,
     parsed or written proves nothing (None)."""
     try:
         with tempfile.TemporaryDirectory(prefix="hermes-multiplex-replay-") as scratch:
             copy = Path(scratch) / "config.yaml"
             copy.write_bytes(data)
             set_multiplex_flag(copy, True, atomic_config_replace)
-            return hashlib.sha256(copy.read_bytes()).hexdigest()  # config-reader: ok — a private scratch copy, no Hermes home's config
+            return hashlib.sha256(copy.read_bytes()).hexdigest()  # config-reader: ok — a private scratch copy, no Turing home's config
     except (OSError, RuntimeError, ValueError, TypeError):  # a refused read or write, an unwritable copy
         logger.debug("could not replay the gateway's multiplex write", exc_info=True)
         return None
@@ -1226,7 +1226,7 @@ def _manual_rollback_steps(m: dict, *, home: Optional[Path] = None) -> list[str]
     from hermes_cli.gateway_migrate_backends_plan import hermes_command
     rec = m["old_backend"]
     raw_home = m.get("home") or (str(home) if home is not None else None)
-    home_text = raw_home or "the Hermes home"
+    home_text = raw_home or "the Turing home"
     hermes = hermes_command(raw_home, powershell=os.name == 'nt')
     steps = [f"{hermes} gateway stop", *(_file_step(m, home_text, key, name) for key, name in _RESTORED_FILES)]
     if not m["gateway"]["installed"]:
@@ -1617,12 +1617,12 @@ def _gateway_service_blockers(host, plan: BackendPlan) -> None:
     from hermes_cli.gateway_migrate_backends_plan import hermes_command
     if (other := host.foreign_gateway_home()) is not None:
         unit = (plan.gateway or {}).get("unit") or "the gateway service"
-        plan.blockers.append(f"{unit} belongs to another Hermes home (it runs HERMES_HOME={other}): the move "
+        plan.blockers.append(f"{unit} belongs to another Turing home (it runs HERMES_HOME={other}): the move "
                              f"would restart, stop or remove that home's gateway. Run the migration from that "
                              f"home, or remove its service there first, then run this again. Nothing changed.")
     # An automatic move replaces the legacy units it can (plan._legacy, which blocks on the others).
     if host.legacy_gateway_units() and not (plan.rec and (plan.legacy_units or any("legacy" in b for b in plan.blockers))):
-        plan.blockers.append("A legacy Hermes gateway unit (hermes.service) is installed: installing the gateway "
+        plan.blockers.append("A legacy Turing gateway unit (hermes.service) is installed: installing the gateway "
                              "would stop, disable and delete it, and a rollback or --restore could not bring it "
                              f"back. Run `{hermes_command(host.home, powershell=os.name == 'nt')} gateway "
                              "migrate-legacy` first, then run this again. Nothing changed.")

@@ -757,7 +757,7 @@ class TestHostedRoomRuns:
 
     @pytest.mark.asyncio
     async def test_room_grant_run_cannot_choose_memory_scope(self, auth_adapter, tmp_path):
-        """X-Hermes-Session-Key is reserved for API-key callers; a room grant is refused
+        """X-Turing-Session-Key is reserved for API-key callers; a room grant is refused
         before anything starts, and the same dispatch without the header still runs."""
         adapter = auth_adapter
         _use_idempotency_db(adapter, tmp_path / "idem.db")
@@ -809,12 +809,12 @@ class TestHostedRoomRuns:
                 rejected = await cli.post(
                     "/v1/runs",
                     json={"input": prompt, "hosted_room_dispatch": dispatch},
-                    headers={**headers, "X-Hermes-Session-Key": "agent:main:webui:dm:user-42"},
+                    headers={**headers, "X-Turing-Session-Key": "agent:main:webui:dm:user-42"},
                 )
                 rejected_body = await rejected.json()
                 assert rejected.status == 403
-                assert "X-Hermes-Session-Key" in rejected_body["error"]["message"]
-                assert "X-Hermes-Session-Key" not in rejected.headers
+                assert "X-Turing-Session-Key" in rejected_body["error"]["message"]
+                assert "X-Turing-Session-Key" not in rejected.headers
                 assert adapter._run_statuses == {}
                 create.assert_not_called()
                 accepted = await cli.post(
@@ -823,7 +823,7 @@ class TestHostedRoomRuns:
                     headers=headers,
                 )
                 assert accepted.status == 202
-                assert "X-Hermes-Session-Key" not in accepted.headers
+                assert "X-Turing-Session-Key" not in accepted.headers
 
 
 class TestRunSessionKeyOutsideRooms:
@@ -839,9 +839,9 @@ class TestRunSessionKeyOutsideRooms:
                 create.return_value = agent
                 started = await cli.post(
                     "/v1/runs", json={"input": "hi"},
-                    headers={"Authorization": "Bearer sk-secret", "X-Hermes-Session-Key": "webui:chan-1"})
+                    headers={"Authorization": "Bearer sk-secret", "X-Turing-Session-Key": "webui:chan-1"})
                 assert started.status == 202
-                assert started.headers["X-Hermes-Session-Key"] == "webui:chan-1"
+                assert started.headers["X-Turing-Session-Key"] == "webui:chan-1"
                 await async_wait_until(lambda: create.called, what="agent created")
             assert create.call_args.kwargs["gateway_session_key"] == "webui:chan-1"
 
@@ -853,9 +853,9 @@ class TestRunSessionKeyOutsideRooms:
             with patch.object(adapter, "_create_agent") as create:
                 refused = await cli.post(
                     "/v1/runs", json={"input": "hi"},
-                    headers={"Authorization": "Bearer any", "X-Hermes-Session-Key": "webui:chan-1"})
+                    headers={"Authorization": "Bearer any", "X-Turing-Session-Key": "webui:chan-1"})
                 assert refused.status == 403
-                assert "X-Hermes-Session-Key" in (await refused.json())["error"]["message"]
+                assert "X-Turing-Session-Key" in (await refused.json())["error"]["message"]
                 create.assert_not_called()
                 plain = await cli.post("/v1/runs", json={"input": "hi"})
                 assert plain.status == 202
@@ -868,7 +868,7 @@ class TestRunSessionKeyOutsideRooms:
     def test_session_key_accepts_exactly_the_credentials_auth_accepts(
             self, auth_adapter, authorization, authenticated):
         request = make_mocked_request("POST", "/v1/runs", headers={
-            "Authorization": authorization, "X-Hermes-Session-Key": "webui:chan-1"})
+            "Authorization": authorization, "X-Turing-Session-Key": "webui:chan-1"})
         assert (auth_adapter._check_auth(request) is None) is authenticated
         key, error = auth_adapter._parse_session_key_header(request)
         assert (key == "webui:chan-1") is authenticated
@@ -889,7 +889,7 @@ class TestRunSessionKeyOutsideRooms:
                 for presented, authenticated in (
                         ("worker-profile-api-key-123456", True), ("default-listener-api-key-123456", False)):
                     request = make_mocked_request("POST", "/p/worker/v1/runs", headers={
-                        "Authorization": f"Bearer {presented}", "X-Hermes-Session-Key": "webui:chan-1"})
+                        "Authorization": f"Bearer {presented}", "X-Turing-Session-Key": "webui:chan-1"})
                     assert (adapter._check_auth(request) is None) is authenticated
                     assert (adapter._parse_session_key_header(request)[0] == "webui:chan-1") is authenticated
         finally:

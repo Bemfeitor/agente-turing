@@ -1,7 +1,7 @@
 """``hermes import --keep-host``: the backup replaces the agent, the host's own setup stays.
 
 Real ``hermes backup`` of a source home, real ``hermes import --keep-host`` into a destination home
-that looks like a Hermes Cloud agent (Nous sign-in, platform config, NOUS_* keys), then the undo.
+that looks like a Turing Cloud agent (Nous sign-in, platform config, NOUS_* keys), then the undo.
 """
 
 import errno
@@ -41,7 +41,7 @@ def _write(root: Path, rel: str, text: str) -> None:
     (root / rel).write_text(text)
 
 
-DST_CONFIG = ("# Provisioned by Hermes Cloud\nmodel:\n  provider: nous  # host routing\n  default: Hermes-4\n"
+DST_CONFIG = ("# Provisioned by Turing Cloud\nmodel:\n  provider: nous  # host routing\n  default: Turing-4\n"
               "nous:\n  guest: false\ncron:\n  preflight: true\ndashboard:\n  oauth:\n    client_id: agent:abc\n"
               "display:\n  skin: mono  # my pick\n")
 
@@ -218,7 +218,7 @@ def test_keep_host_keeps_the_backups_config_comments(homes, monkeypatch):
 
     text = (dst / "config.yaml").read_text()
     assert text.startswith("# my agent\n") and "skin: ares  # dark" in text
-    assert _yaml(dst / "config.yaml")["model"] == {"provider": "nous", "default": "Hermes-4"}
+    assert _yaml(dst / "config.yaml")["model"] == {"provider": "nous", "default": "Turing-4"}
 
 
 def test_transfer_then_undo_returns_the_agent_byte_for_byte(homes, monkeypatch):
@@ -307,7 +307,7 @@ def test_a_transfer_brings_the_bots_switched_off_and_its_undo_brings_the_cloud_b
 
 
 def test_a_transfer_leaves_what_no_backup_carries_when_home_is_the_hermes_home(homes, monkeypatch):
-    """Hermes Cloud runs with HOME set to the Hermes home: the agent's workspace and the container's
+    """Turing Cloud runs with HOME set to the Turing home: the agent's workspace and the container's
     dotfiles sit beside the agent's files, and a backup from another machine never carries them."""
     src, dst, tmp = homes
     monkeypatch.setattr(Path, "home", lambda: dst)
@@ -317,7 +317,7 @@ def test_a_transfer_leaves_what_no_backup_carries_when_home_is_the_hermes_home(h
         _write(dst, rel, text)
     _write(dst, "sessions/cloud.json", "{}\n")
     _write(dst, "skills/cloud-only/.hidden", "x\n")  # only the root's dot-entries are HOME's
-    for hermes_dotfile in (".op.env", ".anthropic_oauth.json"):  # Hermes' own: replaced as usual
+    for hermes_dotfile in (".op.env", ".anthropic_oauth.json"):  # Turing's own: replaced as usual
         _write(dst, hermes_dotfile, "stale login\n")
     _write(src, "plugins/mine/plugin.yaml", "name: mine\n")
 
@@ -380,7 +380,7 @@ def test_undo_point_holds_the_memory_provider_files_outside_the_home(homes, monk
 @pytest.mark.parametrize("active", [False, True], ids=["provider-installed", "provider-active"])
 def test_keep_host_leaves_the_proxy_token_out_of_its_undo_point_where_a_provider_declares_the_home(
         homes, monkeypatch, install_memory_provider, active):
-    """A provider declaring the folder that holds the Hermes home does not carry a ``_external/``
+    """A provider declaring the folder that holds the Turing home does not carry a ``_external/``
     proxy-token member into the plan: the live token is neither replaced nor copied into the undo point,
     also when the provider is the active one, whose declared files every full backup collects."""
     src, dst, tmp = homes
@@ -929,7 +929,7 @@ def test_keep_host_transfer_succeeds_with_chmod_0000_portal_recovery_on_posix(ho
 
 
 def test_full_backup_excludes_portal_recovery_and_lost_and_found_at_the_hermes_root_only(tmp_path, monkeypatch):
-    """Only the Hermes root's portal-recovery/ and lost+found/ belong to the host. Same-named folders
+    """Only the Turing root's portal-recovery/ and lost+found/ belong to the host. Same-named folders
     in a skill or a named profile are user data: they stay in backups (and so in undo points)."""
     from hermes_cli.backup import _write_full_zip_backup
 
@@ -956,7 +956,7 @@ def test_full_backup_excludes_portal_recovery_and_lost_and_found_at_the_hermes_r
 
 def test_plain_import_of_an_older_archive_leaves_the_hosts_portal_recovery_alone(homes, monkeypatch):
     """Archives made before the backup exclusion still carry portal-recovery/: a plain import must not
-    write it (on Hermes Cloud the folder is root-owned, so the write fails and the import reports incomplete)."""
+    write it (on Turing Cloud the folder is root-owned, so the write fails and the import reports incomplete)."""
     src, dst, tmp = homes
     archive = _backup(monkeypatch, src, tmp / "src.zip")
     with zipfile.ZipFile(archive, "a") as zf:

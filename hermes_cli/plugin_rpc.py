@@ -72,7 +72,7 @@ def request_client(self, session_id: str, name: str, payload: Any = None, *, tim
                                     timeout=float(timeout))
     if result is None:
         raise PluginClientRequestError(
-            f"No Hermes window viewing this chat answered '{name}' (none attached or showing it, the "
+            f"No Turing window viewing this chat answered '{name}' (none attached or showing it, the "
             "plugin's desktop half is off, the turn was stopped, or it timed out).", reason="unanswered")
     if result.get("ok") is not True:
         raise PluginClientRequestError(str(result.get("error") or f"'{name}' failed in the desktop half"))

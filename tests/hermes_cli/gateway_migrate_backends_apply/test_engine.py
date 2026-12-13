@@ -351,7 +351,7 @@ def test_the_webapp_page_check_needs_this_bundle_served(home, tmp_path, answer, 
             if self.path == "/" and answer == "index":
                 body, code, extra = index.encode(), 200, {}
             elif self.path == "/" and answer == "unavailable":
-                body, code, extra = b"<h1>Hermes is unavailable</h1>", 404, {}
+                body, code, extra = b"<h1>Turing is unavailable</h1>", 404, {}
             elif self.path == "/":
                 body, code, extra = b"", 302, {"Location": "/login?next=%2F"}
             elif self.path == "/assets/index-abc.js":
@@ -1419,7 +1419,7 @@ def test_a_gateway_unit_of_another_home_is_refused_before_any_change(home, capsy
 
     assert engine.cmd_apply(host, _args(dry_run=dry_run)) == engine.EXIT_BLOCKED
 
-    assert "belongs to another Hermes home (it runs HERMES_HOME=/srv/team/profiles/work)" in capsys.readouterr().out
+    assert "belongs to another Turing home (it runs HERMES_HOME=/srv/team/profiles/work)" in capsys.readouterr().out
     _nothing_applied(host, home, before)
 
 
@@ -1432,7 +1432,7 @@ def test_a_legacy_hermes_service_is_refused_before_the_gateway_install_could_del
     assert engine.cmd_apply(host, _args(dry_run=dry_run)) == engine.EXIT_BLOCKED
 
     out = capsys.readouterr().out
-    assert "legacy Hermes gateway unit (hermes.service)" in out and "gateway migrate-legacy` first" in out
+    assert "legacy Turing gateway unit (hermes.service)" in out and "gateway migrate-legacy` first" in out
     _nothing_applied(host, home, before)
 
 

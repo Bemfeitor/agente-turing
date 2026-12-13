@@ -340,7 +340,7 @@ def test_startup_recovery_backs_off_after_a_failed_install(tmp_path, monkeypatch
 
 @pytest.mark.parametrize(("name", "label"), [("byterover", "ByteRover"), ("retaindb", "RetainDB")])
 def test_labs_provider_is_installed_once_with_the_unsupported_notice(tmp_path, monkeypatch, name, label):
-    """ByteRover and RetainDB left core for the Hermes Labs repo: a home still configured for one gets
+    """ByteRover and RetainDB left core for the Turing Labs repo: a home still configured for one gets
     its catalog plugin at agent start with the consent the built-in carried, the install line says once
     that it is no longer supported, the next start installs nothing, and memory.provider is untouched.
     Real provider lookup: nothing in core answers for these names any more."""
@@ -369,7 +369,7 @@ def test_labs_provider_is_installed_once_with_the_unsupported_notice(tmp_path, m
     monkeypatch.setattr(mig, "_attempted", set())  # the next process start
     assert mig.recover_at_startup(name, say=said.append) is False
     assert installs == [(name, True)]
-    assert len(said) == 1 and f"{label} is now a Hermes Labs plugin: built by Nous Research, not supported" in said[0]
+    assert len(said) == 1 and f"{label} is now a Turing Labs plugin: built by Nous Research, not supported" in said[0]
     assert (tmp_path / "config.yaml").read_text(encoding="utf-8") == config
 
 
@@ -377,7 +377,7 @@ def test_maintained_provider_install_line_carries_no_labs_notice(home, monkeypat
     monkeypatch.setattr(mig, "catalog_source", lambda name: name)
     said: list[str] = []
     mig.migrate_home(home, install=lambda n: (home / "plugins" / n).mkdir(parents=True) or {"ok": True}, say=said.append)
-    assert len(said) == 1 and "Hermes Labs" not in said[0]
+    assert len(said) == 1 and "Turing Labs" not in said[0]
 
 
 def _labs_profile(tmp_path, monkeypatch, name="byterover"):
@@ -407,7 +407,7 @@ def test_labs_provider_messages_aim_every_command_at_the_affected_profile(tmp_pa
 @pytest.mark.parametrize("allow_lazy_installs", [True, False])
 def test_labs_notice_reaches_startup_whether_or_not_lazy_installs_are_allowed(tmp_path, monkeypatch,
                                                                              allow_lazy_installs):
-    """With lazy installs off Hermes fetches nothing, but the line telling the user to install the
+    """With lazy installs off Turing fetches nothing, but the line telling the user to install the
     Labs provider themselves must still say it is unsupported, and aim at the profile that printed it."""
     from pm import install as pm_install
 
@@ -423,13 +423,13 @@ def test_labs_notice_reaches_startup_whether_or_not_lazy_installs_are_allowed(tm
     finally:
         reset_hermes_home_override(token)
     assert len(said) == 1
-    assert "ByteRover is now a Hermes Labs plugin: built by Nous Research, not supported" in said[0]
+    assert "ByteRover is now a Turing Labs plugin: built by Nous Research, not supported" in said[0]
     assert "`hermes -p work plugins install byterover`" in said[0]
 
 
 def test_install_waits_for_another_installer_and_installs_once(tmp_path, monkeypatch):
     """Memory installs hold the lock every unattended plugin installer holds (default plugins, left-core
-    platforms). A start that finds its Labs provider missing while another Hermes process is placing it waits,
+    platforms). A start that finds its Labs provider missing while another Turing process is placing it waits,
     then neither clones over that tree nor reports the other installer's work as its own failure."""
     import threading
     from hermes_cli import default_plugins
@@ -558,7 +558,7 @@ def test_a_labs_notice_from_a_cron_migration_waits_for_the_next_watched_turn(tmp
         watched = agent("cli")
         monkeypatch.setattr(watched, "_emit_warning", lambda message, **_kw: seen.append(message))
         deliver_kept_startup_notices(watched)
-    assert len([m for m in seen if "ByteRover is now a Hermes Labs plugin" in m]) == 1, seen
+    assert len([m for m in seen if "ByteRover is now a Turing Labs plugin" in m]) == 1, seen
 
 
 def test_an_unusable_installer_lock_is_reported_and_the_update_goes_on(tmp_path, monkeypatch):
@@ -647,7 +647,7 @@ def test_a_start_that_found_the_lock_busy_retries_in_the_same_process_without_wa
     assert mig.recover_at_startup("retaindb", say=said.append) is True
     assert len(asked) == 2
     assert sum("still installing plugins" in line for line in said) == 1
-    assert any("RetainDB is now a Hermes Labs plugin" in line for line in said)
+    assert any("RetainDB is now a Turing Labs plugin" in line for line in said)
     assert not mig._failure_stamp(tmp_path, "retaindb").exists()
 
 
@@ -722,7 +722,7 @@ def test_a_cron_start_that_installs_nothing_leaves_the_report_to_the_next_watche
     assert mig.recover_at_startup("byterover", say=None) is False
     said: list[str] = []
     assert mig.recover_at_startup("byterover", say=said.append) is False
-    assert len(said) == 1 and "security.allow_lazy_installs is off" in said[0] and "Hermes Labs" in said[0]
+    assert len(said) == 1 and "security.allow_lazy_installs is off" in said[0] and "Turing Labs" in said[0]
 
 
 def test_another_kind_of_plugin_with_the_same_leaf_name_does_not_park_the_provider(tmp_path, monkeypatch):
@@ -949,7 +949,7 @@ def test_update_never_installs_a_provider_that_never_shipped_with_hermes(tmp_pat
     said: list[str] = []
     assert mig.migrate_all_homes(say=said.append) == []
     assert installs == [] and not (work / "plugins").exists()
-    assert any("never shipped with Hermes" in line and "`hermes -p work plugins install someplugin`" in line
+    assert any("never shipped with Turing" in line and "`hermes -p work plugins install someplugin`" in line
                for line in said)
 
 

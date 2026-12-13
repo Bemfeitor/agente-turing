@@ -16,8 +16,8 @@ def _non_negative_keep(value: str) -> int:
 def build_backup_parser(subparsers, *, cmd_backup: Callable) -> None:
     """Attach the ``backup`` subcommand to ``subparsers``."""
     backup_parser = subparsers.add_parser(
-        "backup", help="Back up Hermes home directory to a zip file",
-        description="Create a zip archive of your entire Hermes configuration, "
+        "backup", help="Back up Turing home directory to a zip file",
+        description="Create a zip archive of your entire Turing configuration, "
         "skills, sessions, and data (excludes the hermes-agent codebase). "
         "Use --quick for a fast snapshot of just critical state files.")
     backup_parser.add_argument(
@@ -35,6 +35,6 @@ def build_backup_parser(subparsers, *, cmd_backup: Callable) -> None:
     backup_parser.add_argument(
         "--routines-paused", action="store_true",
         help="Every scheduled job in the archive is paused (this machine's own jobs keep running), so "
-        "the agent it is restored on never runs a routine this machine also runs. The Hermes Cloud "
+        "the agent it is restored on never runs a routine this machine also runs. The Turing Cloud "
         "transfer passes it")
     backup_parser.set_defaults(func=cmd_backup)

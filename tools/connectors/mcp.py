@@ -661,7 +661,7 @@ def _no_card_result(
             return tool_error(
                 f"Cannot install secret-needing MCP server(s) {', '.join(needing_secrets)} without an "
                 "interactive connection card: API keys are never collected in chat history. "
-                "Add them from Hermes Desktop, CLI, or Tern."
+                "Add them from Turing Desktop, CLI, or Tern."
             )
 
     card_targets = _build_card_targets(action, targets, plans)

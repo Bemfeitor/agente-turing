@@ -2,7 +2,7 @@
 
 A Kanban card's completion wakes its subscriber's chat session. Nobody typed that turn (nor a
 background process's or delegation's result turn), so it resolves from ``approvals.unattended_mode``
-like a webhook turn, and in every context Hermes started itself (cron, unattended platforms, these
+like a webhook turn, and in every context Turing started itself (cron, unattended platforms, these
 turns) in deny mode a merge, release, GitHub API write or default-branch push is refused. A turn a
 person asked for (attended, or their own ``hermes chat -q``) runs the same commands as before.
 """
@@ -173,7 +173,7 @@ def test_an_allowlisted_rule_key_lets_the_unattended_turn_run_it(chat_turn, monk
 
 
 def test_a_persons_own_single_query_run_merges_and_pushes_as_before(monkeypatch):
-    """`hermes chat -q` is a request a person typed: only a turn Hermes started refuses remote writes."""
+    """`hermes chat -q` is a request a person typed: only a turn Turing started refuses remote writes."""
     for name in ("HERMES_CRON_SESSION", "HERMES_GATEWAY_SESSION", "HERMES_EXEC_ASK", "HERMES_SESSION_PLATFORM",
                  "HERMES_YOLO_MODE"):
         monkeypatch.delenv(name, raising=False)

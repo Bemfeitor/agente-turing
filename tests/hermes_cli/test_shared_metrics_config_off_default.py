@@ -1,11 +1,11 @@
 """``hermes.config.off_default``: once a day, the shipped setting paths a profile changed from default.
 
 * Only ``DEFAULT_CONFIG`` key paths leave, never a value: a user-named entry under a shipped empty
-  section (a custom provider) reports as that section's path, keys Hermes does not ship are skipped,
-  and so are bookkeeping keys Hermes writes itself (``onboarding``, ``telemetry``). The contract
+  section (a custom provider) reports as that section's path, keys Turing does not ship are skipped,
+  and so are bookkeeping keys Turing writes itself (``onboarding``, ``telemetry``). The contract
   refuses any other ``setting`` string.
 * A value equal to the default (``"yes"`` for ``True``) or a ``${VAR}`` template is not reported; a
-  value Hermes itself once wrote there (an older build's dumped default) reads ``former_default``.
+  value Turing itself once wrote there (an older build's dumped default) reads ``former_default``.
 * Each row counts at most once per day, and the rows package against the v4 schema.
 """
 from __future__ import annotations
@@ -63,7 +63,7 @@ def test_the_daily_snapshot_names_only_changed_shipped_settings(direct_runtime, 
     for unshipped in ("bob@acme.com", "acme-internal", "providers.acme-internal"):
         assert not contract.counter_dimensions_are_valid(
             contract.CONFIG_OFF_DEFAULT_METRIC, {"origin": "custom", "setting": unshipped})
-    # The unchanged install template is Hermes-written; an explicit empty fallback list (default null) is a choice.
+    # The unchanged install template is Turing-written; an explicit empty fallback list (default null) is a choice.
     template = hermes_yaml.safe_load((Path(__file__).resolve().parents[2] / "cli-config.yaml.example").read_text(
         encoding="utf-8-sig"))
     assert {row["origin"] for row in off_default_settings(template)} <= {"former_default"}

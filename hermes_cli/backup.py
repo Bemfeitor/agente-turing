@@ -105,7 +105,7 @@ _EXCLUDED_DIRS = {
     ".cache", ".tox", ".nox", ".pytest_cache", ".mypy_cache", ".ruff_cache",
 }
 
-# Hermes-managed runtime downloads are regenerable. Match only profile roots:
+# Turing-managed runtime downloads are regenerable. Match only profile roots:
 # a deeper directory of the same name (such as a skill's models/) is user data.
 _EXCLUDED_ROOT_DIRS = LOCAL_RUNTIME_ROOT_DIRS | (PM_RUNTIME_ROOT_DIRS - {"cache"})
 
@@ -124,7 +124,7 @@ _KEPT_CACHE_SUBDIRS = {
 
 def _in_excluded_root_dir(rel_path: Path) -> bool:
     """True when *rel_path* is inside a regenerable tree at a profile-home root, a host-managed tree at
-    the Hermes root, or is the bridge log."""
+    the Turing root, or is the bridge log."""
     parts = rel_path.parts
     root_entry = profile_root_entry(parts)
     if (root_entry in _EXCLUDED_ROOT_DIRS or root_entry in _EXCLUDED_BACKUP_ROOT_DIRS or is_proxy_token_path(parts)
@@ -189,7 +189,7 @@ _EXTERNAL_PREFIX = "_external/"
 
 
 class BackupInProgressError(RuntimeError):
-    """Raised when another process already owns the Hermes backup slot."""
+    """Raised when another process already owns the Turing backup slot."""
 
 
 class _SQLiteSnapshotError(RuntimeError):
@@ -225,7 +225,7 @@ def _backup_operation_lock(hermes_home: Path, timeout_seconds: float = 0.25):
                 acquired = True
             except OSError:
                 if time.monotonic() >= deadline:
-                    raise BackupInProgressError("another Hermes backup is already running")
+                    raise BackupInProgressError("another Turing backup is already running")
                 time.sleep(0.05)
         yield
     finally:
@@ -499,7 +499,7 @@ def _collect_external_entries() -> tuple[list[tuple[Path, str]], list[str]]:
 
 
 def run_backup(args) -> bool:
-    """Create a zip backup of the Hermes home directory.
+    """Create a zip backup of the Turing home directory.
 
     True when every selected file landed in the archive (or there was nothing to back up); False
     when the zip was written but is incomplete — it is kept so the rest can still be restored, and
@@ -510,7 +510,7 @@ def run_backup(args) -> bool:
     hermes_root = get_default_hermes_root()
 
     if not hermes_root.is_dir():
-        print(f"Error: Hermes home directory not found at {hermes_root}")
+        print(f"Error: Turing home directory not found at {hermes_root}")
         sys.exit(1)
 
     try:
@@ -656,7 +656,7 @@ def _records_of_live_profiles(members: list[str], prefix: str, hermes_root: Path
 
 
 def run_import(args) -> Optional[int]:
-    """Restore a Hermes backup; return 1 on damaged archives or incomplete restores."""
+    """Restore a Turing backup; return 1 on damaged archives or incomplete restores."""
     require_file_tooling("`hermes import`")
     zip_path = Path(args.zipfile).expanduser().resolve()
 
@@ -694,7 +694,7 @@ def run_import(args) -> Optional[int]:
 
         if (has_config or has_env) and not args.force:
             print()
-            print("Warning: Target directory already has Hermes configuration.")
+            print("Warning: Target directory already has Turing configuration.")
             print("Importing will overwrite existing files with backup contents.")
             print()
             try:
@@ -819,7 +819,7 @@ def run_import(args) -> Optional[int]:
         if errors:
             print(external.incomplete(len(errors), args, zip_path))
             return 1
-        print("Done. Your Hermes configuration has been restored.")
+        print("Done. Your Turing configuration has been restored.")
 
 
 def _import_members(
@@ -1559,7 +1559,7 @@ def restore_cron_jobs_if_emptied(
     Args:
         snapshot_id: The pre-update quick-snapshot id (from
             :func:`create_quick_snapshot`).
-        hermes_home: Override for the Hermes home directory (tests).
+        hermes_home: Override for the Turing home directory (tests).
 
     Returns:
         ``None`` when no action was taken (the common, healthy path). On a
@@ -1726,7 +1726,7 @@ def restore_config_model_settings_if_rewritten(
     Args:
         snapshot_id: The pre-update quick-snapshot id (from
             :func:`create_quick_snapshot`).
-        hermes_home: Override for the Hermes home directory (tests/siblings).
+        hermes_home: Override for the Turing home directory (tests/siblings).
 
     Returns:
         ``None`` when no action was taken (the common, healthy path). On a

@@ -21,7 +21,7 @@ from websockets.sync.server import serve
 from hermes_cli import web_server_session_relay as relay_mod
 
 _TOKEN = "c" * 43
-_HEADERS = {"X-Hermes-Session-Token": _TOKEN}
+_HEADERS = {"X-Turing-Session-Token": _TOKEN}
 
 
 def _ws_headers() -> dict[str, str]:
@@ -257,7 +257,7 @@ class TestAttachOnlyTicketFallback:
 
 @pytest.fixture
 def symlinked_beta(relayed_webapp, tmp_path):
-    """``profiles/beta`` is a symlink to a directory outside the Hermes root."""
+    """``profiles/beta`` is a symlink to a directory outside the Turing root."""
     import shutil
 
     beta = relayed_webapp.homes["beta"]
@@ -274,7 +274,7 @@ def symlinked_beta(relayed_webapp, tmp_path):
 @pytest.mark.parametrize("ws_query", ["?profile=beta", ""])
 def test_symlinked_profile_ticket_dials_original_profile_path_not_link_target(symlinked_beta, ws_query):
     """The gateway is dialed with the ticket's own path so run-elsewhere markers are checked
-    against the Hermes root it lives under; ``.resolve()`` is for comparisons only."""
+    against the Turing root it lives under; ``.resolve()`` is for comparisons only."""
     ticket = _mint_gateway_ticket(symlinked_beta.client, "beta")
     sep = "&" if ws_query else "?"
 

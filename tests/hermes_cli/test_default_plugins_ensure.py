@@ -272,7 +272,7 @@ def test_legacy_identity_only_settled_file_is_unsettled_safely(tmp_path, monkeyp
     calls: list[tuple[Path, str]] = []
     monkeypatch.setattr(lcm_migrate, "_install_into", _fake_install_into(calls))
 
-    # Simulate an older Hermes install: plugin already recorded, legacy plain-text settled file.
+    # Simulate an older Turing install: plugin already recorded, legacy plain-text settled file.
     default_plugins._record(home, {"hermes-security"})
     settled_path = home / "cache" / "default-plugins.settled"
     settled_path.parent.mkdir(parents=True, exist_ok=True)

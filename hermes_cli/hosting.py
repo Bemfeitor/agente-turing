@@ -5,13 +5,13 @@ from __future__ import annotations
 import os
 from typing import Optional
 
-#: What the Hermes Cloud Portal stamps on every agent it runs (``HERMES_HOSTING``).
+#: What the Turing Cloud Portal stamps on every agent it runs (``HERMES_HOSTING``).
 NOUS_CLOUD = "nous_cloud"
 _AGENT_PREFIX = "agent:"
 
 
 def hosted_by_nous_cloud() -> bool:
-    """Is this an agent the Hermes Cloud Portal runs? The Portal talks to the agent's own ``hermes dashboard``
+    """Is this an agent the Turing Cloud Portal runs? The Portal talks to the agent's own ``hermes dashboard``
     process, so nothing moves that dashboard to the gateway or changes where its sessions live by default.
     Read the way ``shared_metrics_install.install_hosting`` reads it (trimmed, any case), without that
     module's imports."""
@@ -33,7 +33,7 @@ def _stamped_machine_id() -> Optional[str]:
 
 
 def own_cloud_machine_id() -> Optional[str]:
-    """The Hermes Cloud machine id this install was provisioned as, from
+    """The Turing Cloud machine id this install was provisioned as, from
     ``HERMES_DASHBOARD_OAUTH_CLIENT_ID`` (or ``dashboard.oauth.client_id``) = ``agent:<id>``; env wins
     over config and a blank env value is unset, as the bundled Nous dashboard-auth plugin reads it."""
     from hermes_cli.config import cfg_get, load_config
@@ -45,7 +45,7 @@ def own_cloud_machine_id() -> Optional[str]:
 
 
 def on_hermes_cloud_machine() -> bool:
-    """Is this install running ON a Hermes Cloud machine (stamped ``HERMES_HOSTING=nous_cloud``, or
+    """Is this install running ON a Turing Cloud machine (stamped ``HERMES_HOSTING=nous_cloud``, or
     provisioned with its own machine id)? Machine env only, never config: the Nous token refresh asks
     it, and that refresh can run while Remote Config is still loading this profile's config."""
     return hosted_by_nous_cloud() or _stamped_machine_id() is not None

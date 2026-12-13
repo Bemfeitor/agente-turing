@@ -66,7 +66,7 @@ def test_sibling_profile_ordinary_and_control_files_stay_usable(default_profile_
 
 
 def test_migration_backups_are_denied_only_under_a_hermes_home(default_profile_with_sibling, tmp_path):
-    """``backend_migration/`` is a credential store directly under a Hermes or profile home; a project's own
+    """``backend_migration/`` is a credential store directly under a Turing or profile home; a project's own
     ``backend_migration/`` (or ``backend_migration.json``) is ordinary for the file tools."""
     sibling = default_profile_with_sibling
     root = sibling.parent.parent

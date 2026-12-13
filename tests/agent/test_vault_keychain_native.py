@@ -1,6 +1,6 @@
 """The vault key against the host's REAL OS keychain (macOS Keychain, Windows Credential Manager).
 
-Everything else in the vault suite uses an in-memory keyring, which proves Hermes' plumbing but not
+Everything else in the vault suite uses an in-memory keyring, which proves Turing's plumbing but not
 that the platform store accepts, returns and deletes an entry the way ``agent.vault_keychain``
 expects. These run only on the macOS and Windows CI lanes (never on Linux, so a developer's Secret
 Service is never touched), use uniquely named dummy entries, and delete them in teardown.
@@ -42,7 +42,7 @@ def os_keychain():
 
     A Windows runner whose job session has no logon session (``ERROR_NO_SUCH_LOGON_SESSION``, 1312) has a
     Credential Manager backend that refuses every write: a property of that runner's session, not of
-    Hermes, so it skips too. Any other refusal still fails."""
+    Turing, so it skips too. Any other refusal still fails."""
     try:
         backend = kc.os_keyring()
     except kc.KeychainUnavailable as exc:

@@ -157,7 +157,7 @@ def _lost_deps_provider(name: str, manifest_extra: str = "") -> None:
 
 
 def test_a_provider_pm_leaves_out_for_its_hermes_requirement_is_not_sent_to_pm_repair(monkeypatch):
-    """PM's build leaves a provider this Hermes does not fit out (pm.workspace.hermes_fit_error),
+    """PM's build leaves a provider this Turing does not fit out (pm.workspace.hermes_fit_error),
     so `hermes pm repair` can never install its dependencies: say why instead."""
     from hermes_cli import plugins_manifest
     monkeypatch.setattr(plugins_manifest, "running_hermes_version", lambda: "1.0.0")  # the test env has none
@@ -188,5 +188,5 @@ def test_a_dependency_the_selected_environment_holds_asks_for_a_restart_not_a_re
     said: list[str] = []
 
     assert agent_init.resolve_memory_provider("restartme", say=said.append) is None
-    assert len(said) == 1 and "restart Hermes" in said[0] and "pm repair" not in said[0], said
+    assert len(said) == 1 and "restart Turing" in said[0] and "pm repair" not in said[0], said
 

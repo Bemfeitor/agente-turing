@@ -140,7 +140,7 @@ def _missing_session_cwd_error(cwd: str, path: str) -> str:
 
 
 def _bundled_rg() -> Optional[str]:
-    """Hermes's pinned ripgrep, forward-slashed for the shell transports, or None."""
+    """Turing's pinned ripgrep, forward-slashed for the shell transports, or None."""
     try:
         installed = pm.installed_package("ripgrep")
     except (OSError, RuntimeError, ValueError):

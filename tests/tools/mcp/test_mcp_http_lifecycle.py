@@ -255,7 +255,7 @@ def _write_mtls_bundle(tmp_path) -> tuple[str, str, str, str, str]:
 
     now = dt.datetime.now(dt.UTC)
     ca_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-    ca_name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Hermes Test CA")])
+    ca_name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Turing Test CA")])
     ca_cert = (
         x509.CertificateBuilder()
         .subject_name(ca_name)

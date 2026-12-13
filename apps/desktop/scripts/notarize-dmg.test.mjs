@@ -41,7 +41,7 @@ const NOTARY_TIMEOUT = `Error: HTTPError(statusCode: nil, error: Error Domain=NS
 const SWIFT_CONNECT_TIMEOUT = 'Error: HTTPClientError.connectTimeout'
 const CONNECTION_LOST = 'error is Error Domain=NSURLErrorDomain Code=-1005 "The network connection was lost."\nThe staple and validate action failed! Error 68.'
 const MISSING_TICKET = Object.assign(
-  new Error('CloudKit query for Hermes.dmg failed due to "Record not found".\nThe staple and validate action failed! Error 65.'),
+  new Error('CloudKit query for Turing.dmg failed due to "Record not found".\nThe staple and validate action failed! Error 65.'),
   { code: 65 }
 )
 
@@ -242,7 +242,7 @@ test('unsigned local builds skip outer DMG signing even when valid Developer ID 
 
 test('DMG reuses the exact identity and keychain recorded by createMacSigner when multiple certificates exist', async () => {
   const f = await createBuilderFixture()
-  const appPath = path.join(f.outDir, 'Hermes Fixture.app')
+  const appPath = path.join(f.outDir, 'Turing Fixture.app')
   fs.mkdirSync(path.join(appPath, 'Contents', 'Resources', 'agent-payload'), { recursive: true })
   const signer = createMacSigner(
     { hardenedRuntime: true, entitlements: 'ent.plist', entitlementsInherit: 'ent.plist', ignore: () => false },

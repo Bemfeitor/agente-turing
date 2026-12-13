@@ -389,20 +389,20 @@ def _make_callback_handler() -> tuple[type[_OAuthCallbackHandler], dict]:
                 status = 404
                 body = render_oauth_callback_page(
                     heading="Not found.",
-                    subtitle="Return to Hermes Agent to continue.",
+                    subtitle="Return to Turing Agent to continue.",
                     status="error",
                 )
             elif not _claim_result(result, self.result_lock, auth_code=parsed["code"], state=parsed["state"],
                                    error=parsed["error"], iss=parsed["iss"]):
                 body = render_oauth_callback_page(
                     heading="Authorization already received.",
-                    subtitle="You can close this tab and return to Hermes Agent.",
+                    subtitle="You can close this tab and return to Turing Agent.",
                     status="success",
                 )
             elif parsed["code"]:
                 body = render_oauth_callback_page(
                     heading="Authorization received.",
-                    subtitle="You can close this tab and return to Hermes Agent.",
+                    subtitle="You can close this tab and return to Turing Agent.",
                     status="success",
                 )
             else:
@@ -411,9 +411,9 @@ def _make_callback_handler() -> tuple[type[_OAuthCallbackHandler], dict]:
                 body = render_oauth_callback_page(
                     heading="Sign-in canceled." if canceled else "Authorization failed.",
                     subtitle=(
-                        "You can close this tab and try again from Hermes Agent."
+                        "You can close this tab and try again from Turing Agent."
                         if canceled
-                        else f"Error: {err_code}. Return to Hermes Agent to try again."
+                        else f"Error: {err_code}. Return to Turing Agent to try again."
                     ),
                     status="canceled" if canceled else "error",
                 )
@@ -558,7 +558,7 @@ def _callback_outcome(result: dict, cimd_url: str | None):
     if result["auth_code"] is None:
         hint = (
             " If the browser showed an invalid-client error instead of an approval prompt, the authorization "
-            f"server rejected Hermes' Client ID Metadata Document ({cimd_url}); set ``cimd: false`` under that "
+            f"server rejected Turing's Client ID Metadata Document ({cimd_url}); set ``cimd: false`` under that "
             "server's ``oauth:`` block in config.yaml to authorize via dynamic client registration instead."
         ) if cimd_url else ""
         raise OAuthNonInteractiveError(
@@ -690,7 +690,7 @@ def _pick_cimd_port() -> int | None:
 
 def _server_declined_cimd(storage: HermesTokenStorage | None) -> bool:
     """True when cached metadata shows this server doesn't advertise CIMD. The SDK decides CIMD vs DCR
-    in its 401 branch — after Hermes must fix the redirect URI — so cached metadata closes the gap;
+    in its 401 branch — after Turing must fix the redirect URI — so cached metadata closes the gap;
     only a genuinely unknown server pays the optimistic pin."""
     try:
         metadata = storage.load_oauth_metadata() if storage is not None else None
@@ -828,7 +828,7 @@ def _build_client_metadata(cfg: dict) -> OAuthClientMetadata:
         raise RuntimeError("pydantic.AnyUrl is required to build OAuthClientMetadata")
     auth_method = cfg.get("token_endpoint_auth_method") or ("client_secret_post" if cfg.get("client_secret") else "none")
     metadata_kwargs: dict[str, Any] = {
-        "client_name": cfg.get("client_name", "Hermes Agent"),
+        "client_name": cfg.get("client_name", "Turing Agent"),
         "redirect_uris": [AnyUrl(_resolve_redirect_uri(cfg, port))],
         "grant_types": ["authorization_code", "refresh_token"],
         "response_types": ["code"],
@@ -911,7 +911,7 @@ def humanize_oauth_registration_error(
     server_name: str, exc: BaseException | str, *, server_url: str | None = None) -> str | None:
     """Turn a DCR 403/Forbidden or 404 into a useful next step; None for anything else so the caller keeps the
     original text. Figma gates DCR on exact ``client_name`` (auto-set to ``Claude Code``), so this fires
-    when the user overrode it or an older Hermes is running."""
+    when the user overrode it or an older Turing is running."""
     msg = str(exc)
     lowered = msg.lower()
     from tools.mcp.auth.coordinator import _DISCOVERY_CONTEXT_LEAD
@@ -935,7 +935,7 @@ def humanize_oauth_registration_error(
     if _is_figma_remote_mcp(server_name, server_url):
         return (
             f"'{server_name}' is Figma's remote MCP — DCR is allowlisted by exact client_name "
-            f"(\"{_FIGMA_DCR_CLIENT_NAME}\" and \"Codex\" work; most other names 403). Hermes defaults to "
+            f"(\"{_FIGMA_DCR_CLIENT_NAME}\" and \"Codex\" work; most other names 403). Turing defaults to "
             f"client_name: {_FIGMA_DCR_CLIENT_NAME!r} automatically. If you set oauth.client_name yourself, "
             f"change it to one of those, or clear it and re-run:\n  hermes mcp login {server_name}")
     return (

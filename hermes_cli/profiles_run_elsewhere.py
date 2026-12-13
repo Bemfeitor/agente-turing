@@ -26,7 +26,7 @@ serves the profile resolves none of them either (``hydrate_profile_secret_source
 asks for one value later gets none from the home either: the ``.env`` tokenizer
 (``hermes_cli.profile_env.load_env_file``, behind ``hermes_cli.config.load_env`` / ``get_env_value``,
 the credential pool's seeding and the secret scope a host builds for a profile) reads an env file
-in a marked home as empty and does not open it. Hermes's own ``.env`` writers still write there, so
+in a marked home as empty and does not open it. Turing's own ``.env`` writers still write there, so
 a key the user saves through the marking plugin's host process lands in the file. The marking
 plugin supplies what its own host process needs.
 
@@ -47,7 +47,7 @@ and ``.env`` beside themselves, among other steps) runs before any command can r
 so it stays owed and the first start after the marker is gone does it.
 
 The marker is the file ``<hermes root>/profiles_run_elsewhere/<profile>.json``. It lives under the
-Hermes root and never inside a profile home, so the profile's backend cannot remove it. The file's
+Turing root and never inside a profile home, so the profile's backend cannot remove it. The file's
 presence is the marker; its contents (``{"plugin": ..., "since": ...}``) only name the owner in
 messages, so a marker that cannot be read still marks the profile.
 
@@ -56,7 +56,7 @@ where it is asked at every value read), and a marker covers the directory its pr
 whatever path or name leads there: a link to the home from anywhere, a second name among the
 profiles that is a link to it, and the directory's own name when the marked name is itself the
 link. A marker does not follow a home that a profile command renames or copies (``hermes profile
-rename``, ``create --clone-from``), nor a link that leads out of the Hermes root to a directory a
+rename``, ``create --clone-from``), nor a link that leads out of the Turing root to a directory a
 process is then started in by hand: that process's root is the directory itself.
 
 The plugin keeps this folder from the backend it runs elsewhere. A process that is denied the
@@ -101,39 +101,39 @@ class RunElsewhere:
 
     def message(self) -> str:
         if self.folder_error is not None:
-            return (f"Hermes cannot read {self.path.parent} ({self.folder_error}), so it cannot tell "
+            return (f"Turing cannot read {self.path.parent} ({self.folder_error}), so it cannot tell "
                     f"whether a plugin runs profile '{self.profile}' elsewhere. It does not run the "
                     "profile on this host until it can read that folder.")
         if self.plugin is None:
             return (f"Profile '{self.profile}' runs elsewhere: a plugin runs its backend (its marker "
-                    f"{self.path} could not be read), so Hermes does not run it on this host. Use the "
-                    "profile from the Hermes desktop app, or turn this off in the plugin (or delete the "
+                    f"{self.path} could not be read), so Turing does not run it on this host. Use the "
+                    "profile from the Turing desktop app, or turn this off in the plugin (or delete the "
                     "marker) to run it here.")
         return (f"Profile '{self.profile}' runs elsewhere: the '{self.plugin}' plugin runs its backend, "
-                "so Hermes does not run it on this host. Use the profile from the Hermes desktop app, "
+                "so Turing does not run it on this host. Use the profile from the Turing desktop app, "
                 f"or turn this off in the '{self.plugin}' plugin to run it here. If that plugin is no "
-                f"longer installed or no longer loads, deleting {self.path} lets Hermes run the profile "
+                f"longer installed or no longer loads, deleting {self.path} lets Turing run the profile "
                 "on this host again; do not delete it while the plugin still runs the profile.")
 
     def keys_note(self) -> str:
         """One line for the commands that list keys (``hermes status``, ``hermes config``): values
         in this home's ``.env`` are not read on this host, so they show as not set."""
         if self.folder_error is not None:
-            return (f"Hermes cannot read {self.path.parent}, so it reads no profile's .env keys on this "
+            return (f"Turing cannot read {self.path.parent}, so it reads no profile's .env keys on this "
                     "host: they show as not set here.")
         owner = f"the '{self.plugin}' plugin runs" if self.plugin is not None else "a plugin runs"
-        return (f"Profile '{self.profile}' runs elsewhere ({owner} its backend): Hermes does not read "
+        return (f"Profile '{self.profile}' runs elsewhere ({owner} its backend): Turing does not read "
                 "its .env keys on this host, so they show as not set here.")
 
     def backend_note(self) -> str:
         """One line for the lists of ``hermes serve`` / ``hermes dashboard`` backends (the backend
         migration's report, the dashboard's rows): a backend of this home is not one to move."""
         if self.folder_error is not None:
-            return (f"Hermes cannot read {self.path.parent}, so it cannot tell whether a plugin runs "
+            return (f"Turing cannot read {self.path.parent}, so it cannot tell whether a plugin runs "
                     f"profile '{self.profile}' elsewhere: it does not move this backend to the gateway "
                     "on this host.")
         owner = f"the '{self.plugin}' plugin runs" if self.plugin is not None else "a plugin runs"
-        return (f"Profile '{self.profile}' runs elsewhere ({owner} its backend): Hermes does not move "
+        return (f"Profile '{self.profile}' runs elsewhere ({owner} its backend): Turing does not move "
                 "this backend to the gateway on this host.")
 
 
@@ -146,7 +146,7 @@ class ProfileRunsElsewhere(RuntimeError):
 
 
 def run_elsewhere_dir(root: str | Path | None = None) -> Path:
-    """The marker folder under *root* (default: this process's Hermes root)."""
+    """The marker folder under *root* (default: this process's Turing root)."""
     if root is None:
         from hermes_constants import get_default_hermes_root
         root = get_default_hermes_root()
@@ -399,7 +399,7 @@ def without_profiles_run_elsewhere(profiles: list[tuple[str, Path]]) -> list[tup
 def require_home_runs_here(home: str | Path | None = None) -> None:
     """Raise :class:`ProfileRunsElsewhere` when a plugin runs the profile at *home* elsewhere.
 
-    *home* defaults to this process's Hermes home, which a multi-profile host binds per agent
+    *home* defaults to this process's Turing home, which a multi-profile host binds per agent
     build, so the host still serves the profiles that are not marked.
     """
     if home is None:

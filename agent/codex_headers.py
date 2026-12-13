@@ -39,7 +39,7 @@ def codex_cloudflare_headers(access_token: str, *, base_url: str = CODEX_AUX_BAS
     """Identity and account headers for chatgpt.com/backend-api/codex.
 
     OpenAI requires third-party harnesses to identify themselves: the official
-    endpoint gets Hermes' originator and version, custom endpoints keep the
+    endpoint gets Turing's originator and version, custom endpoints keep the
     codex_cli_rs compatibility identity. The account headers come from the
     OAuth JWT (see :func:`codex_account_headers`).
     """
@@ -50,7 +50,7 @@ def codex_cloudflare_headers(access_token: str, *, base_url: str = CODEX_AUX_BAS
             "originator": "hermes-agent",
         }
     else:
-        headers = {"User-Agent": "codex_cli_rs/0.0.0 (Hermes Agent)", "originator": "codex_cli_rs"}
+        headers = {"User-Agent": "codex_cli_rs/0.0.0 (Turing Agent)", "originator": "codex_cli_rs"}
     headers.update(codex_account_headers(access_token))
     return headers
 
@@ -167,7 +167,7 @@ def codex_zstd_replay_client_cls(async_mode: bool = False) -> type:
     Only requests the compression hook encoded carry the raw body, so nothing else is resent. The
     raw body is dropped from the request as soon as the response arrives, so a long SSE stream does
     not keep a second copy alive. A rejection of the plain body is returned like any other 400.
-    The budget is one resend per ``send``: an SDK-level retry (Hermes runs the agent client with
+    The budget is one resend per ``send``: an SDK-level retry (Turing runs the agent client with
     ``max_retries=0``) builds a new request and may resend once more.
     """
     import httpx

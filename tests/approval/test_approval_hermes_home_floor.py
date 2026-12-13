@@ -1,4 +1,4 @@
-"""#109367: destructive shell verbs on the Hermes home or its protected stores reach the approval gate.
+"""#109367: destructive shell verbs on the Turing home or its protected stores reach the approval gate.
 
 The file tools already refuse to write these stores (agent.file_safety); the terminal gate used to
 auto-approve deleting, moving, truncating, or SQL-wiping them. Reads and copies OUT stay clean.

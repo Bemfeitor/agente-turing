@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Carry the current branch across the module moves that landed on its target.
 
-A move chunk on the target is a set of commits carrying the trailer ``Hermes-Move: NN-<name> <role>``:
+A move chunk on the target is a set of commits carrying the trailer ``Turing-Move: NN-<name> <role>``:
 commit A (role ``move``) renames files with ``git mv`` and updates ``hermes_agent/compat/moves.py``, commit B
 (role ``codemod``) is the import rewrite, and hand fixes (role ``fix``, or no trailer) follow. Trailers without a
 role are read as: the first commit is A, only its direct child carrying the trailer is B, and any later trailer
@@ -44,7 +44,7 @@ import tarfile
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
-TRAILER = "Hermes-Move"
+TRAILER = "Turing-Move"
 ROLES = ("move", "codemod", "fix")
 CODEMOD = "scripts/move/rewrite_imports.py"
 GIT_TIMEOUT_S = 600

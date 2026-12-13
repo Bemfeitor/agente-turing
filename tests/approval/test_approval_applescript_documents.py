@@ -143,12 +143,12 @@ def test_unreviewable_program_is_flagged(command):
 
 @pytest.mark.parametrize("command", [
     FRONTMOST,
-    # The exact read Hermes' own macOS `open` raise-ladder runs, inside $(...) and with a redirect.
+    # The exact read Turing's own macOS `open` raise-ladder runs, inside $(...) and with a redirect.
     '_H_APP="$(' + FRONTMOST + ' 2>/dev/null)"',
     "osascript -e 'tell application \"System Events\" to get frontmost of application process \"Safari\"' 2>/dev/null",
     "osascript -e 'tell application \"Finder\" to get the name of every disk'",
     "osascript -e 'tell application \"Keynote\" to activate'",
-    "osascript -e 'display notification \"Build done\" with title \"Hermes\"'",
+    "osascript -e 'display notification \"Build done\" with title \"Turing\"'",
     "osascript -e 'get volume settings' >/dev/null 2>&1 || true",
     "env LANG=C osascript -e 'tell application \"Music\" to get name of current track'",
     # Mentions that run no AppleScript.

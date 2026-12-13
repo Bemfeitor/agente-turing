@@ -67,7 +67,7 @@ def signin_required(message: str) -> CloudAgentsError:
 def checked_agent_id(agent_id: str) -> str:
     """The id, or a 400 before any URL is built from it."""
     if not _AGENT_ID.fullmatch(agent_id):
-        raise CloudAgentsError("Not a Hermes Cloud agent id.", 400, "invalid_agent_id")
+        raise CloudAgentsError("Not a Turing Cloud agent id.", 400, "invalid_agent_id")
     return agent_id
 
 

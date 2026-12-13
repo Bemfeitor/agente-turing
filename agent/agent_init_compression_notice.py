@@ -31,7 +31,7 @@ def offer_codex_native_compaction(agent: Any) -> None:
     agent._emit_startup_warning(
         "This profile has Codex native compaction turned off. To let OpenAI compact long chats, "
         f"run `hermes config set compression.codex_responses_native auto` for this profile{host}. "
-        "To keep Hermes summaries, leave the setting off."
+        "To keep Turing summaries, leave the setting off."
     )
 
 

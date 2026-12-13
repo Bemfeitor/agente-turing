@@ -1,8 +1,8 @@
-"""GPT-Live voice chat mode: the full-duplex voice frontend that delegates to Hermes.
+"""GPT-Live voice chat mode: the full-duplex voice frontend that delegates to Turing.
 
 ``voice.voice_chat_mode: gpt-live`` replaces the chained STT → turn → TTS loop with ONE
 full-duplex voice model (OpenAI ``gpt-live-1``) that owns the microphone and the speaker and
-delegates every real request to Hermes as its *client-delegation* backend. Hermes stays the
+delegates every real request to Turing as its *client-delegation* backend. Turing stays the
 agent: whatever model/provider the session has selected answers, with the full toolset.
 
 Division of labour (the Live API has no tools of its own in client mode):
@@ -16,16 +16,16 @@ Division of labour (the Live API has no tools of its own in client mode):
   default, the key when the plan refuses or its voice allowance is spent);
 * the renderer turns each ``session.delegation.created`` into a normal ``prompt.submit`` on the
   active session (surface ``voice-live``) and streams the reply back as
-  ``session.commentary.append`` — Hermes' answer is what the voice speaks.
+  ``session.commentary.append`` — Turing's answer is what the voice speaks.
 
 One row of the engine table in ``speech.voice.live_engines``; the persona and delegation policy
 every engine shares are in ``speech.voice.live_policy``.
 
 Vendor contract: https://developers.openai.com/api/docs/guides/live (+ live-delegation,
-voice-webrtc). On an OpenAI key billing is $0.05/min of session time, separate from the Hermes
+voice-webrtc). On an OpenAI key billing is $0.05/min of session time, separate from the Turing
 turn; on the ChatGPT sign-in it counts against the plan's voice allowance instead. The
 subscription call shape is OpenAI Codex's (``codex-rs/codex-api/src/endpoint/realtime_call.rs``),
-first mapped for Hermes by dr3007 in #166296 (the API's ``/v1/live/sessions`` refuses the sign-in:
+first mapped for Turing by dr3007 in #166296 (the API's ``/v1/live/sessions`` refuses the sign-in:
 403 "Session access denied").
 """
 

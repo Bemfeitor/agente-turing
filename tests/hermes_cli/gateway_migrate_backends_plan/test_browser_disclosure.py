@@ -22,7 +22,7 @@ def test_a_loopback_backend_without_sign_in_names_the_webapp_command(home, monke
     text = _text(host)
 
     assert "  sign-in:       not required" in text
-    assert ("127.0.0.1:9119 serves the Webapp (the browser version of Hermes Desktop); the Web Dashboard's "
+    assert ("127.0.0.1:9119 serves the Webapp (the browser version of Turing Desktop); the Web Dashboard's "
             "pages (") in text
     assert "are not served at that address." in text and "no longer" not in text
     assert f"No sign-in is set up on this loopback address, so typing or reloading it does not open the Webapp: {_LAUNCH}" in text
@@ -34,7 +34,7 @@ def test_a_backend_that_asks_for_sign_in_gets_no_webapp_command(home):
     text = _text(FakeHost(home, host="0.0.0.0"))
 
     assert "  sign-in:       required (interactive providers: basic)" in text
-    assert "0.0.0.0:9119 serves the Webapp (the browser version of Hermes Desktop); the Web Dashboard's pages (" in text
+    assert "0.0.0.0:9119 serves the Webapp (the browser version of Turing Desktop); the Web Dashboard's pages (" in text
     assert "    • Each browser signs in once more (new cookies)." in text
     assert "hermes -p default webapp" not in text and "one-use link" not in text
     assert "    • Old-protocol WebSocket clients and loopback page-token clients stop working." in text

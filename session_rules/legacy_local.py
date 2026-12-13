@@ -1,6 +1,6 @@
 """The legacy-history rules the store applies when it binds or authorizes unrouted pre-authority local history: the login subject parser, the login label Desktop stamps, the owner rule, the client-app label rule, the Nous account label, the login-owner test and the legacy-row check.
 
-The owner rule decides whether a stored owner stamp (a history binding's subject, a routeless row's ``user_id``) belongs to a caller. Hermes is single-user: every sign-in acts as the host owner's own OS subject, so the login stamps older builds stored (``auth:v1:[provider, issuer, user]`` subjects, the ``<provider>:<user>`` labels a served dashboard stamped) read as the owner's, while a ``local`` stamp names an OS user and matches this machine's account only. The host data it reads arrives as an ``OwnerRule``; without one (None) only an equal stamp or the subject's own login label is its owner, and no label is a client app's.
+The owner rule decides whether a stored owner stamp (a history binding's subject, a routeless row's ``user_id``) belongs to a caller. Turing is single-user: every sign-in acts as the host owner's own OS subject, so the login stamps older builds stored (``auth:v1:[provider, issuer, user]`` subjects, the ``<provider>:<user>`` labels a served dashboard stamped) read as the owner's, while a ``local`` stamp names an OS user and matches this machine's account only. The host data it reads arrives as an ``OwnerRule``; without one (None) only an equal stamp or the subject's own login label is its owner, and no label is a client app's.
 
 ``validate_legacy_row`` takes the store's own profile name as ``own_profile``. ``AuthorityRefusal`` is the persistence contract's class, ``OwnerRule`` and the source sets the contract vocabulary's. Standard library, ``persistence.core.errors`` and ``persistence.authority.vocabulary`` only.
 """
@@ -163,7 +163,7 @@ def login_owned_by(row, subject, rule: Optional[OwnerRule]) -> bool:
 
     Older ``hermes serve`` builds stamped the WS-upgrade login as ``<provider>:<user id>``
     (tui_gateway/session_transports.py), and the gateway stored a Webapp login as its
-    ``auth:v1:[...]`` subject. Hermes is single-user and sign-in is owner-only, so both name the
+    ``auth:v1:[...]`` subject. Turing is single-user and sign-in is owner-only, so both name the
     machine owner: the host owner's subject adopts them (:func:`same_owner`).
     """
     user_id = row.get('user_id')

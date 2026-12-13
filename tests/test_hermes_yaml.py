@@ -1,4 +1,4 @@
-"""Contracts for Hermes' shared YAML reader and writer."""
+"""Contracts for Turing's shared YAML reader and writer."""
 
 import gc
 import io

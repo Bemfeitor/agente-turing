@@ -1,6 +1,6 @@
-"""The gated dashboard accepts the deployment session token in ``X-Hermes-Session-Token``.
+"""The gated dashboard accepts the deployment session token in ``X-Turing-Session-Token``.
 
-Regression for #147387: Hermes Desktop's "Session token" connection sends its token in that
+Regression for #147387: Turing Desktop's "Session token" connection sends its token in that
 header on REST, but the gate read only a bearer token from the Authorization header, so every
 REST call got 401 ``no_cookie`` even with the right token. Only the session-token provider may
 verify the header; anything else there leaves the request to the cookie path as before.
@@ -19,7 +19,7 @@ from hermes_cli.dashboard_auth.ws_tickets import _reset_for_tests
 import plugins.dashboard_auth.nous as nous_plugin
 import plugins.dashboard_auth.session_token as session_token_plugin
 
-_HEADER = "X-Hermes-Session-Token"
+_HEADER = "X-Turing-Session-Token"
 
 
 class _OtherLoginProvider(session_token_plugin.SessionTokenProvider):
@@ -163,7 +163,7 @@ def test_session_header_reads_as_signed_in_on_the_webapps_status(gated, token, t
 
 
 def test_session_header_with_foreign_token_never_calls_unreachable_provider(gated, tmp_path, monkeypatch):
-    """``X-Hermes-Session-Token`` belongs only to the session-token provider: presenting another
+    """``X-Turing-Session-Token`` belongs only to the session-token provider: presenting another
     provider's token shape during an IdP outage does not 500 gated routes or public ``/api/status``."""
 
     class _UnreachableNous(nous_plugin.NousDashboardAuthProvider):

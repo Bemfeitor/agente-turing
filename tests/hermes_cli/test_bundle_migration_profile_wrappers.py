@@ -40,7 +40,7 @@ def _wrapper(bin_dir: Path, alias: str, text: str) -> Path:
 
 def _bundled_cli(tmp_path: Path) -> Path:
     # Same layout as the running bundle: <...>/agent-payload/bin/hermes next to the repo root.
-    payload = tmp_path / "Applications" / "Hermes Agent.app" / "Contents" / "Resources" / "agent-payload"
+    payload = tmp_path / "Applications" / "Turing Agent.app" / "Contents" / "Resources" / "agent-payload"
     root = payload / "hermes-agent" if (payload / "hermes-agent").exists() else _fake_bundle_root(tmp_path)
     command = root.parent / "bin" / "hermes"
     command.parent.mkdir(parents=True, exist_ok=True)

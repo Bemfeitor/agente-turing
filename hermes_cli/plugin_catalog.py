@@ -1,4 +1,4 @@
-"""Plugin catalog — curated, Nous-approved Hermes plugins shipped with the repo.
+"""Plugin catalog — curated, Nous-approved Turing plugins shipped with the repo.
 
 One YAML file per entry under the in-tree ``plugin-catalog/`` directory, pinned to an exact
 40-character commit SHA. Presence in the directory IS the human-merged approval gate; SHA bumps are
@@ -7,7 +7,7 @@ with the recorded reason). Full policy: ``plugin-catalog/README.md``.
 
 Live refresh: the docs build publishes the same data as ONE JSON document
 (``apps/docs/scripts/extract-plugins.py`` → ``/docs/api/plugin-catalog.json``, like the skills index), so
-an installed Hermes sees new entries and removals without updating. The doc is built from the same merged
+an installed Turing sees new entries and removals without updating. The doc is built from the same merged
 directory on ``main``, so it is trusted only as served over HTTPS by the docs host or its GitHub Pages
 origin (redirects elsewhere are refused). A fetch failure reuses the last valid
 cached copy regardless of age, then falls back to the in-tree copy when no valid cache exists.
@@ -87,7 +87,7 @@ _DEFAULT_SPEC_CLAUSE_RE = re.compile(r"^\s*(>=|<=|==|!=|>|<)\s*\d+(\.\d+)*\s*$")
 
 
 def _default_here(raw: Any) -> bool:
-    """``default: true``, or ``default: ">=X"``: a default from Hermes X on, judged like ``requires_hermes`` (an
+    """``default: true``, or ``default: ">=X"``: a default from Turing X on, judged like ``requires_hermes`` (an
     unknown version passes). Cores before the spec form read only ``true``, so they skip the entry: that is how a
     plugin replacing a platform those cores still bundle becomes a default only on the release that drops it."""
     if raw is True:
@@ -150,7 +150,7 @@ class PluginCatalogEntry:
     title: str = ""              # human name ("NVIDIA App"); empty = derived from ``name``
     onboarding: bool = False     # curated: offered on the desktop onboarding card
     default: bool = False        # installed and enabled once in every home (official/verified only); a
-    #                              ``default: ">=X"`` spec is resolved against the running Hermes here
+    #                              ``default: ">=X"`` spec is resolved against the running Turing here
     capabilities: CatalogCapabilities = field(default_factory=CatalogCapabilities)
     known_issues: list[str] = field(default_factory=list)  # #124058: informational; drivers come from plugin-catalog/*.yaml
     # Maintainer-set: scanner findings reviewed at ``sha`` that stop counting toward the scan verdict there.
@@ -781,7 +781,7 @@ def entry_capability_summary(entry: PluginCatalogEntry) -> str:
     if entry.platforms:
         bits.append(f"Platforms: {', '.join(entry.platforms)}.")
     if entry.requires_hermes:
-        bits.append(f"Requires Hermes {entry.requires_hermes}.")
+        bits.append(f"Requires Turing {entry.requires_hermes}.")
     if entry.known_issues:
         # #124058: informational — the catalog documents traps (unsupported
         # install-method/mode combinations); surface them at install prompts

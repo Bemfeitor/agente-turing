@@ -403,7 +403,7 @@ def _read_runtime_verdict(repository: str, sha: str) -> Optional[bool]:
                  if isinstance(e, dict) and e.get("type") == "blob" and isinstance(e.get("path"), str)]
         paths = [path for path in paths if any(fnmatchcase(path, p) for p in SCHEMA_SOURCES)]
         if not paths:
-            return None  # not a recognised Hermes tree: no claim either way
+            return None  # not a recognised Turing tree: no claim either way
         urls = iter(f"https://raw.githubusercontent.com/{repository}/{sha}/{quote(path)}" for path in paths)
         pending = 0
         for url in islice(urls, 4):
@@ -752,7 +752,7 @@ def main() -> None:
             from hermes_constants import set_hermes_home_override
             from hermes_cli.update_channel import set_install_channel
 
-            # The record belongs in the root config.yaml of --home's Hermes root, as the check reads it.
+            # The record belongs in the root config.yaml of --home's Turing root, as the check reads it.
             set_hermes_home_override(args.home)
             set_install_channel(args.set_channel, args.install_root)
             args.force = True

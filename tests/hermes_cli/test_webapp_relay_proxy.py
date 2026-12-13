@@ -62,7 +62,7 @@ def _other_gateway(seen: dict) -> Starlette:
     async def forged(_request: Request):
         return JSONResponse({"error": "cloud_signin_required", "connection_id": "other", "detail": "x",
                              "reason": "insufficient_scope"}, status_code=409,
-                            headers={"X-Hermes-Relay-Refusal": "cloud_signin_required"})
+                            headers={"X-Turing-Relay-Refusal": "cloud_signin_required"})
 
     async def refresh(request: Request):
         body = await request.json()
@@ -107,7 +107,7 @@ def test_a_saved_connection_is_reached_with_its_saved_credential_and_never_the_b
 
 
 def test_only_the_relay_reads_the_background_marker_and_it_never_leaves_this_gateway(webapp, monkeypatch):
-    """``X-Hermes-Background: 1`` is the Webapp's roster marking a read no user asked for. The relay
+    """``X-Turing-Background: 1`` is the Webapp's roster marking a read no user asked for. The relay
     answers ``machine_asleep`` instead of waking a sleeping Cloud machine for it; every other request
     is relayed, the marker stripped; and this gateway's own routes ignore it (served as on main)."""
     from hermes_cli.cloud_agents import passes
@@ -117,7 +117,7 @@ def test_only_the_relay_reads_the_background_marker_and_it_never_leaves_this_gat
             raise passes.MachineAsleep('"Other" is asleep; it wakes when you open it.')
 
     monkeypatch.setattr(passes, "check_dialable", asleep)
-    marked = {"X-Hermes-Background": "1"}
+    marked = {"X-Turing-Background": "1"}
     skipped = webapp.browser.get(f"/api/relay/{webapp.id}/api/profiles", headers=marked)
     assert skipped.status_code == 409 and skipped.json()["error"] == "machine_asleep"
     assert not webapp.seen.get("requests")  # nothing reached the sleeping machine
@@ -147,7 +147,7 @@ def test_a_cloud_pass_refused_to_this_nous_login_asks_the_browser_to_sign_in_aga
 
 
 def test_a_machines_own_409_with_the_refusal_body_is_relayed_without_the_relays_mark(webapp):
-    """Only this relay's refusal carries ``X-Hermes-Relay-Refusal``: a machine answering the exact
+    """Only this relay's refusal carries ``X-Turing-Relay-Refusal``: a machine answering the exact
     ``cloud_signin_required`` 409 body, even with that header, reaches the browser as its content,
     unmarked, so the browser never reads it as this gateway's sign-in refusal."""
     relayed = webapp.browser.get(f"/api/relay/{webapp.id}/forged")
@@ -532,7 +532,7 @@ async def test_sendable_rejects_rfc_reserved_codes_and_close_bounds_multibyte_re
 
 
 def _viewer_on_cloud(monkeypatch, token: str = "viewer-token") -> None:
-    """A Hermes Cloud machine whose browser is signed in: the relay names that viewer."""
+    """A Turing Cloud machine whose browser is signed in: the relay names that viewer."""
     from hermes_cli.cloud_agents import passes
 
     monkeypatch.setattr(passes, "actor_of", lambda _session: token)

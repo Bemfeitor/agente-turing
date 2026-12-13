@@ -84,7 +84,7 @@ def test_install_refuses_the_provider_plugins_folder_name(world, tmp_path, capsy
 
     assert exc.value.code == 1
     out = " ".join(capsys.readouterr().out.split())
-    assert "model-providers is the folder Hermes reserves for provider plugins" in out
+    assert "model-providers is the folder Turing reserves for provider plugins" in out
     assert "cannot be used as a plugin's own name" in out
     assert "Change the name in the plugin's manifest" in out
     assert list((world / "plugins").iterdir()) == []
@@ -145,7 +145,7 @@ def test_hand_placed_provider_under_the_folder_is_still_discovered(world):
 
 
 def test_update_of_an_existing_install_under_that_name_still_re_clones(world, tmp_path):
-    """An install that already sits under that name from an earlier Hermes keeps updating as before."""
+    """An install that already sits under that name from an earlier Turing keeps updating as before."""
     import shutil
 
     from hermes_cli.plugins_cmd_update import _reclone_plugin_update

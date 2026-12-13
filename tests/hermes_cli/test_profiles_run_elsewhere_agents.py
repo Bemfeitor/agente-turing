@@ -23,7 +23,7 @@ from hermes_cli import profiles_run_elsewhere as pre
 
 @pytest.fixture
 def root(tmp_path, monkeypatch):
-    """A Hermes root (the default profile) with the named profile ``ops`` marked by a plugin."""
+    """A Turing root (the default profile) with the named profile ``ops`` marked by a plugin."""
     home = tmp_path / ".hermes"
     (home / "profiles" / "ops").mkdir(parents=True)
     (home / "config.yaml").write_text("{}\n", encoding="utf-8")

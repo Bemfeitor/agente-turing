@@ -115,7 +115,7 @@ def test_quiet_query_cancel_exits_130(monkeypatch, capsys):
     from hermes_cli.cli_agent_setup_mixin import CLIAgentSetupMixin
 
     def stopped():
-        raise SuccessorWaitStopped("Stopped waiting for Hermes to restart; nothing was started.")
+        raise SuccessorWaitStopped("Stopped waiting for Turing to restart; nothing was started.")
     host = types.SimpleNamespace(agent=None, finalize_preloaded_skills=lambda: None,
                                  _install_tool_callbacks=lambda: None, _ensure_runtime_credentials=lambda: True,
                                  _session_db=object(), _ensure_gateway_session=stopped, _single_query_mode=True)

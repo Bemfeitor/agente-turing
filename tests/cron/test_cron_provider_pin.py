@@ -261,7 +261,7 @@ class TestPinnedCustomRouteReplays:
         assert (runtime["base_url"], runtime["api_key"]) == (self.URL, "entry-key")
 
     def test_llamacpp_runtime_pin_replays_the_runtime_key(self, monkeypatch):
-        """A llama-server Hermes did not start (no managed state): no entry names the endpoint,
+        """A llama-server Turing did not start (no managed state): no entry names the endpoint,
         so only the requested ``llamacpp`` name replays the runtime's key, not the config route's."""
         monkeypatch.setattr("hermes_cli.local_runtime.endpoint.resolve_llamacpp_endpoint",
                             lambda **_kw: {"base_url": self.URL, "api_key": "runtime-key"})

@@ -107,7 +107,7 @@ class LeftCoreFeature:
     # only while the home's config is below it or when that version's config step found the feature in
     # use (:func:`record_core_use`). A newer home that sets the plugin up itself keeps core's toolsets.
     left_at: int = 0
-    # A Hermes Labs plugin (needs *left_at*): its code is downloaded automatically only for a home that proves
+    # A Turing Labs plugin (needs *left_at*): its code is downloaded automatically only for a home that proves
     # it ran the core feature, a config.yaml stamped below *left_at* or whose step there found it in use. A
     # missing or unstamped config.yaml is no proof (a new home whose setup wrote only .env looks the same), so
     # that home, like every newer one, is told the install command.
@@ -180,9 +180,9 @@ LEFT_CORE: tuple[LeftCoreFeature, ...] = (
                                  "`hermes teams-pipeline` is not available"),
     ),
     LeftCoreFeature(
-        # MCP clients that launch `hermes mcp serve` are configured outside Hermes, so no home shows the
+        # MCP clients that launch `hermes mcp serve` are configured outside Turing, so no home shows the
         # feature in use: nothing installs automatically, and the old spelling prints where it went.
-        plugin="mcp-serve", label="Hermes as an MCP server", in_use=lambda home, **_: False,
+        plugin="mcp-serve", label="Turing as an MCP server", in_use=lambda home, **_: False,
         unchanged="the conversation tools keep their names; MCP clients change their args to [\"mcp-serve\"]",
         command="mcp-serve", old_command="hermes mcp serve",
     ),

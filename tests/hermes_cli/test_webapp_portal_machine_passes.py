@@ -1,8 +1,8 @@
 """On the gateway's Webapp behind the sign-in gate, a Nous Portal machine pass works on its own.
 
-Hermes Desktop and the Hermes mobile apps get their pass for a Hermes Cloud machine from the Portal's
+Turing Desktop and the Turing mobile apps get their pass for a Turing Cloud machine from the Portal's
 token exchange (RFC 8693), never from a browser login on the machine's listener: its ``sid`` names a
-Desktop (``hdk_``) or mobile (``hmb_``) session, or, derived from a Hermes install's login, it carries
+Desktop (``hdk_``) or mobile (``hmb_``) session, or, derived from a Turing install's login, it carries
 the ``act`` claim. Such a pass works as a bearer and as a socket's ``?token=``, while a browser login's
 own access token (``acg_``, the auth-code grant) stays refused there, whatever other claim it carries,
 keeping the sign-out binding.

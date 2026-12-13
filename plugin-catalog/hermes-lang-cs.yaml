@@ -3,7 +3,7 @@ repo: https://github.com/ostravajih/hermes-lang-cs
 sha: 821e00b2f45e46e43a064f46c53a061be8f40722
 title: Czech (Čeština) Language Pack
 description: >-
-  Czech (Čeština) language pack for Hermes Agent covering all three UI surfaces — core
+  Czech (Čeština) language pack for Turing Agent covering all three UI surfaces — core
   CLI/gateway/platforms (3,577/3,577 keys), the Ink TUI (1,443 of 1,445) and the Desktop app (5,539 of
   5,665). Core keys match the English source of `main` at 249dc60308 (2026-11-23) exactly: no
   key upstream has since removed and no placeholder divergence, checked by flattening both sides.
@@ -16,7 +16,7 @@ description: >-
   plugin: flat dotted YAML catalogs under locales/, no network, no dependencies. Disclosure — an
   `__init__.py` whose `register()` is a no-op is included so the Desktop "Install from Git" flow
   accepts the pack (#138118); registering the pack never changes display.language, the user opts in
-  via `hermes config set display.language cs`. Česká lokalizace rozhraní Hermes Agent.
+  via `hermes config set display.language cs`. Česká lokalizace rozhraní Turing Agent.
 maintainer: ostravajih
 tier: community
 category: general

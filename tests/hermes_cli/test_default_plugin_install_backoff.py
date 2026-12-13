@@ -1,4 +1,4 @@
-"""A default plugin install that keeps failing is attempted once per backoff, however many Hermes
+"""A default plugin install that keeps failing is attempted once per backoff, however many Turing
 processes boot meanwhile.
 
 Real processes against one temp home: the detached coordinator (``install_and_record``) whose install

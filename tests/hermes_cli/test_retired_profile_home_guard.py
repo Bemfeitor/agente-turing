@@ -495,7 +495,7 @@ def test_a_dotdot_after_a_symlink_leaves_this_root(root, tmp_path):
 
 
 def test_a_profiles_tree_outside_this_root_is_not_guarded(root, tmp_path):
-    """A user's own ``profiles/.deleted/<name>`` elsewhere is not a Hermes record for this process."""
+    """A user's own ``profiles/.deleted/<name>`` elsewhere is not a Turing record for this process."""
     foreign = tmp_path / "work" / "site" / "profiles"
     (foreign / ".deleted").mkdir(parents=True)
     (foreign / ".deleted" / "alpha").write_bytes(b"deleted\n")

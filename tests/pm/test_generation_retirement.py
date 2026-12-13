@@ -1,6 +1,6 @@
 """A process learns when it pins a dependency generation the install no longer selects (#137116).
 
-Every Hermes process leases the generation it boots on. A later rebuild selects another one, and the
+Every Turing process leases the generation it boots on. A later rebuild selects another one, and the
 old one cannot be reclaimed while that lease lives. ``superseded_generations`` is how a long-lived
 service finds out it is the holder, so it can restart onto the selection.
 """

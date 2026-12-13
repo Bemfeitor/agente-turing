@@ -1,12 +1,12 @@
 ---
 sidebar_position: 2
 title: "安装"
-description: "在 Linux、macOS、WSL2 或原生 Windows 上安装 Hermes Agent"
+description: "在 Linux、macOS、WSL2 或原生 Windows 上安装 Turing Agent"
 ---
 
 # 安装
 
-使用一行安装命令，两分钟内即可启动并运行 Hermes Agent。
+使用一行安装命令，两分钟内即可启动并运行 Turing Agent。
 
 ## 快速安装
 
@@ -24,7 +24,7 @@ curl -fsSL https://hermesagent.com/install.sh | bash
 
 ### Windows（原生，PowerShell） [#windows-native]
 
-原生 Windows 无需 WSL 即可运行 Hermes——CLI、gateway、TUI 和工具均可原生运行。（原生安装与 WSL2 安装可干净共存；唯一仅限 WSL2 的功能见下方功能说明。）遇到 bug 请[提交 issue](https://github.com/NousResearch/hermes-agent/issues)。
+原生 Windows 无需 WSL 即可运行 Turing——CLI、gateway、TUI 和工具均可原生运行。（原生安装与 WSL2 安装可干净共存；唯一仅限 WSL2 的功能见下方功能说明。）遇到 bug 请[提交 issue](https://github.com/NousResearch/hermes-agent/issues)。
 
 打开 PowerShell 并运行：
 
@@ -39,8 +39,8 @@ iex (irm https://hermesagent.com/install.ps1)
 
 **桌面软件包：** 自包含桌面软件包与源码脚本不同，首次启动无需克隆源码或编译基础运行时：
 
-- **Windows（Windows 11 22H2 / `10.0.22621.0` 及以上，x64 或 ARM64）：** 可从 Microsoft Store 安装，或打开 `.appinstaller` 文件通过 Windows App Installer 安装签名 MSIX 包并登记更新源。Microsoft Store 版本由商店更新。Windows 10 和低于 22H2 的 Windows 11 不支持 MSIX / 商店包，请使用上方的源码安装脚本（`install.ps1`）或 [WSL2](../user-guide/windows-wsl-quickstart.md)。`Hermes-Setup.exe` 则是下载并配置源码的引导安装程序。
-- **macOS（macOS 13 Ventura 及以上，仅支持 Apple Silicon `arm64`）：** 打开 DMG，将 `Hermes Agent.app` 复制到 Applications 后启动。应用内更新使用包含已签名应用的 ZIP。Intel Mac 和 macOS 12 及更早版本不支持桌面软件包，请使用上方的 CLI / 源码安装脚本（`install.sh`）。
+- **Windows（Windows 11 22H2 / `10.0.22621.0` 及以上，x64 或 ARM64）：** 可从 Microsoft Store 安装，或打开 `.appinstaller` 文件通过 Windows App Installer 安装签名 MSIX 包并登记更新源。Microsoft Store 版本由商店更新。Windows 10 和低于 22H2 的 Windows 11 不支持 MSIX / 商店包，请使用上方的源码安装脚本（`install.ps1`）或 [WSL2](../user-guide/windows-wsl-quickstart.md)。`Turing-Setup.exe` 则是下载并配置源码的引导安装程序。
+- **macOS（macOS 13 Ventura 及以上，仅支持 Apple Silicon `arm64`）：** 打开 DMG，将 `Turing Agent.app` 复制到 Applications 后启动。应用内更新使用包含已签名应用的 ZIP。Intel Mac 和 macOS 12 及更早版本不支持桌面软件包，请使用上方的 CLI / 源码安装脚本（`install.sh`）。
 
 关于软件包下载体积及本地校验替换耗时，请参阅 [捆绑桌面应用更新](./updating.md#bundled-desktop-updates)。详情见 [桌面指南](../user-guide/desktop.md)。
 
@@ -101,7 +101,7 @@ hermes setup --portal
 ## 前置条件
 
 POSIX 源码脚本需要 Git、curl、tar 和 SHA-256 工具。源码构建还可能需要编译器和系统库。
-Hermes 要求 Python 3.14（`>=3.14,<3.15`），工具版本由 `pm/lock.json` 决定。
+Turing 要求 Python 3.14（`>=3.14,<3.15`），工具版本由 `pm/lock.json` 决定。
 自包含桌面软件包不要求用户自行编译基础依赖。
 
 :::tip[Nix 用户]
@@ -140,4 +140,4 @@ Linux 用户服务需要在注销后继续运行时，由管理员为该用户�
 
 ## 安装方式自动检测
 
-Hermes 会自动检测安装方式（git 安装程序、Docker 或 NixOS），`hermes update` 会打印对应路径的更新命令。无需设置任何环境变量——检测基于安装目录结构（`~/.hermes/hermes-agent/` 检出、Docker 镜像标记或 Nix store 路径）。`hermes doctor` 也会在其环境摘要中显示检测到的安装方式。
+Turing 会自动检测安装方式（git 安装程序、Docker 或 NixOS），`hermes update` 会打印对应路径的更新命令。无需设置任何环境变量——检测基于安装目录结构（`~/.hermes/hermes-agent/` 检出、Docker 镜像标记或 Nix store 路径）。`hermes doctor` 也会在其环境摘要中显示检测到的安装方式。

@@ -1,4 +1,4 @@
-"""The WeCom ``LEFT_CORE`` rows: homes core ran WeCom (bot or callback mode) for get the ``wecom`` Hermes Labs
+"""The WeCom ``LEFT_CORE`` rows: homes core ran WeCom (bot or callback mode) for get the ``wecom`` Turing Labs
 plugin once, others never; plus the two generic seams the move added (``PlatformEntry.listen_port``,
 ``StandaloneSendPolicy.media_via_adapter``).
 

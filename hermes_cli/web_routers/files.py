@@ -112,7 +112,7 @@ _SENSITIVE_MANAGED_FILE_BASENAMES = frozenset({
 # no HERMES_HOME resolution (``whatsapp/session``, not every ``session`` dir).
 # vault/ is covered by its file names above: a bare ``vault`` component is too
 # common (an Obsidian vault) to hide wherever it appears. A backend migration's
-# backups (and its record beside them) are refused only directly under a Hermes or
+# backups (and its record beside them) are refused only directly under a Turing or
 # profile home (_HOME_ONLY_STORES): a project's own ``backend_migration/`` is not one.
 _HOME_ONLY_STORES = ("backend_migration", "backend_migration.json")
 _SENSITIVE_MANAGED_DIR_PARTS = tuple(
@@ -151,7 +151,7 @@ def _is_sensitive_path(path: PurePath) -> bool:
 
 
 def _local_stores() -> tuple[set[str], list[str], list[str]]:
-    """The resolved home credential stores and, case-folded, the Hermes-home-only store paths
+    """The resolved home credential stores and, case-folded, the Turing-home-only store paths
     (``<home>/backend_migration`` and ``.json``, for the active home, the root and every profile home)."""
     files, dirs = resolved_home_credential_stores()
     return files, dirs, [os.path.join(str(home), name).casefold()
@@ -441,7 +441,7 @@ def resolve_ssh_terminal_config(profile: Optional[str] = None) -> tuple[str, dic
     with _profile_scope(profile):
         terminal = dict(load_config().get("terminal") or {})
         profile_env = load_env()
-        # The adapter dials outside this scope; map the profile's own Hermes dirs while its home is bound.
+        # The adapter dials outside this scope; map the profile's own Turing dirs while its home is bound.
         terminal["cwd"] = coerce_ssh_remote_cwd(terminal.get("cwd"), "ssh")
     for key, env_name in {
         "ssh_host": "TERMINAL_SSH_HOST",

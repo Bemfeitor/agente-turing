@@ -53,7 +53,7 @@ def _home(tmp_path):
     env = child_env()
     env.update(HOME=str(user), USERPROFILE=str(user), HERMES_HOME=str(home), PYTHONPATH=str(REPO_ROOT),
                PYTHONUNBUFFERED="1", HERMES_DISABLE_LAZY_INSTALLS="1",
-               PYTHONDONTWRITEBYTECODE="1")  # the write audit below must see only what Hermes writes
+               PYTHONDONTWRITEBYTECODE="1")  # the write audit below must see only what Turing writes
     return home, env
 
 
@@ -95,7 +95,7 @@ def test_an_old_backend_of_this_home_gets_one_paragraph_with_the_plan_command_an
             backend.wait(timeout=5)
     out = result.stdout
     assert result.returncode == 0, out + result.stderr
-    assert out.startswith("\nFound an old Hermes backend for this profile: `hermes serve` ("), out
+    assert out.startswith("\nFound an old Turing backend for this profile: `hermes serve` ("), out
     assert f"PID {backend.pid}" in out and f"port {port}" in out
     assert "already run in the gateway: this old backend only passes them through" in out  # the relay default
     # HERMES_HOME is a root of its own (not HOME's default), so the command pins it.
@@ -329,7 +329,7 @@ def test_a_notice_that_raises_never_fails_the_update(broken, monkeypatch, capsys
         fleet_verify._verify_fleet_after_update(
             _restart(["hermes-gateway"]), _pre_update_plan=plan, _windows_gateway_resume=None, update_complete=True)
     out = capsys.readouterr().out
-    assert "default (pid 1234)" in out and "old Hermes backend" not in out
+    assert "default (pid 1234)" in out and "old Turing backend" not in out
     assert cleared == [True]
 
 
@@ -603,7 +603,7 @@ def test_notice_runs_after_clearing_restart_marker_and_still_prints_when_restart
 
     def fake_notice():
         order.append("notice")
-        return "Found an old Hermes backend for this profile: stub."
+        return "Found an old Turing backend for this profile: stub."
 
     monkeypatch.setattr(update_backend_notice, "old_backend_notice", fake_notice)
     plan = UpdatePlan(profiles=["default"], runtimes=[RuntimeRecord("gateway", "default", 1234, "systemd"),
@@ -615,7 +615,7 @@ def test_notice_runs_after_clearing_restart_marker_and_still_prints_when_restart
             _restart(["hermes-gateway"]), _pre_update_plan=plan, _windows_gateway_resume=None, update_complete=True)
     out = capsys.readouterr().out
     assert order == ["clear", "migrate", "notice"]
-    assert "Found an old Hermes backend for this profile: stub." in out
+    assert "Found an old Turing backend for this profile: stub." in out
 
     order.clear()
     incomplete = _GatewayRestartOutcome(
@@ -629,7 +629,7 @@ def test_notice_runs_after_clearing_restart_marker_and_still_prints_when_restart
             incomplete, _pre_update_plan=plan, _windows_gateway_resume=None, update_complete=True)
     out = capsys.readouterr().out
     assert order == ["notice"]
-    assert "Found an old Hermes backend for this profile: stub." in out
+    assert "Found an old Turing backend for this profile: stub." in out
 
 
 def test_keyboard_interrupt_in_notice_leaves_every_required_step_done(monkeypatch):
@@ -719,13 +719,13 @@ def test_the_notice_says_the_moved_address_serves_the_webapp_and_points_at_the_d
     running = BackendItem("manual", True, pid=7, argv=["hermes", "dashboard", "--port", "9119"], this_home=True)
     monkeypatch.setattr(backends, "collect_backends", lambda: [running])
     notice = old_backend_notice(tmp_path)
-    assert ("Moving it to the gateway makes its address serve the Webapp (the browser version of Hermes Desktop); "
+    assert ("Moving it to the gateway makes its address serve the Webapp (the browser version of Turing Desktop); "
             "the Web Dashboard's pages are not served at that address. The dry run lists what changes. "
             "To see what moving it") in notice
     assert "no longer" not in notice and "put it back" not in notice
 
 
-_OWN_CHATS = ("Phones and browsers connected to it use a second copy of Hermes that runs its own chats, apart "
+_OWN_CHATS = ("Phones and browsers connected to it use a second copy of Turing that runs its own chats, apart "
               "from the gateway. Moving it to the gateway makes its address serve the Webapp")
 _RELAYED_CHATS = ("Chats from phones and browsers connected to it already run in the gateway: this old backend "
                   "only passes them through, so moving it mainly changes which address serves what. Moving it to "
@@ -750,7 +750,7 @@ def _notice_of_home_with_config(tmp_path, monkeypatch, config_text) -> str:
     monkeypatch.setattr(backends, "collect_backends", lambda: [
         BackendItem("manual", True, pid=7, argv=["hermes", "dashboard", "--port", "9119"], this_home=True)])
     notice = old_backend_notice(home)
-    assert notice.startswith("Found an old Hermes backend for this profile: `hermes dashboard` (") and PLAN in notice
+    assert notice.startswith("Found an old Turing backend for this profile: `hermes dashboard` (") and PLAN in notice
     return notice
 
 

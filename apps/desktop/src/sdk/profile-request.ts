@@ -11,7 +11,7 @@ export interface PluginProfileRoute {
   primary?: true
   /** Desktop profile used to select the connection route. */
   profile: string
-  /** Backend Hermes profile served by that route. */
+  /** Backend Turing profile served by that route. */
   targetProfile: string
 }
 
@@ -119,7 +119,7 @@ export async function pluginProfileRoutes(connectionId?: string) {
   const getProfileRoutes = desktop?.getProfileRoutes
 
   if (!getProfileRoutes) {
-    throw new Error('Hermes Desktop connection routing unavailable')
+    throw new Error('Turing Desktop connection routing unavailable')
   }
 
   let profiles = $profiles.get()

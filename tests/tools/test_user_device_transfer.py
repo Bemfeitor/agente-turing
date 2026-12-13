@@ -71,7 +71,7 @@ class _App:
         if self.hang is not None:
             self.hang.set()
             wait_until(cancelled, timeout=10, what="the transfer to see the stop")
-            raise DeviceRequestError(0, "the Hermes Desktop app did not answer")
+            raise DeviceRequestError(0, "the Turing Desktop app did not answer")
         script = f"cd -- {shlex.quote(params['cwd'])} || exit 126\n{params['command']}"
         env = {"PATH": str(self.bin), "HELPER_LOG": str(self.log), "HERMES_REPO": _REPO}
         ran = subprocess.run([shutil.which("bash") or "bash", "-c", script], input=params["stdin"], capture_output=True, text=True, env=env,

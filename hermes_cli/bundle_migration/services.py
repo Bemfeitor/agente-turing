@@ -61,7 +61,7 @@ def _resolve_service_profile(
     service_name: str,
     prefixes: tuple[str, ...],
 ) -> str:
-    """Resolve the Hermes profile from *service_home* rather than a custom-root hash suffix."""
+    """Resolve the Turing profile from *service_home* rather than a custom-root hash suffix."""
     homes = _profile_homes(hermes_home)
     if service_home is not None:
         svc_key = _norm_path_key(service_home)
@@ -96,7 +96,7 @@ def _service_account_home(platform: str) -> Path:
 
 
 def _native_default_home(platform: str | None = None) -> Path:
-    """Platform-native default Hermes home matching ``hermes_constants.account_default_hermes_home``."""
+    """Platform-native default Turing home matching ``hermes_constants.account_default_hermes_home``."""
     plat = platform or sys.platform
     suffix = os.environ.get("HERMES_DATA_DIR_SUFFIX", "")
     if plat == "win32":

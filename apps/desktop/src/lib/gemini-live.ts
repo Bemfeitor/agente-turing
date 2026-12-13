@@ -18,9 +18,9 @@ import { openTalkOverTap, TalkOverHold, type TalkOverTap } from './voice-talk-ov
 
 /**
  * Gemini Live voice chat: full-duplex native-audio voice frontend over the
- * Gemini Live WebSocket API that DELEGATES real work to Hermes.
+ * Gemini Live WebSocket API that DELEGATES real work to Turing.
  *
- * The Hermes gateway mints a short-lived single-use ephemeral token via
+ * The Turing gateway mints a short-lived single-use ephemeral token via
  * `POST /api/audio/voice-live/session` (engine `gemini-live`; prewarmed by
  * `voice-live-grant.ts`) (the user's Gemini API key never
  * reaches the renderer). This module owns the transport only: 16 kHz PCM16
@@ -124,7 +124,7 @@ interface GeminiServerFrame {
 interface PendingNotice {
   text: string
   ignoreUserBusy: boolean
-  /** What Gemini says for it reads out text Hermes handed over (its answer). */
+  /** What Gemini says for it reads out text Turing handed over (its answer). */
   relayed?: boolean
   /** Background context (`clientContent`, `turnComplete: false`): read later, never spoken on arrival. */
   silent: boolean
@@ -241,7 +241,7 @@ export class GeminiLiveSession implements VoiceLiveTransport {
 
   // Transcript & tool cancellations
   private transcript: LiveTranscriptFragment[] = []
-  /** The model turn in progress answers a relayed notice: it reads out Hermes' text. */
+  /** The model turn in progress answers a relayed notice: it reads out Turing's text. */
   private relaying = false
   /** When that notice went out: Gemini transcribes the user late, so only a transcript of words the
    *  mic heard after it (`lastUserVoiceAt`) is new speech that ends the reading. */
@@ -964,7 +964,7 @@ export class GeminiLiveSession implements VoiceLiveTransport {
 
   // Hand-off receipts are SILENT: the model already said its short acknowledgement, and the
   // default WHEN_IDLE scheduling makes it take an extra turn on the receipt itself, which it fills
-  // with a spoken "<no speech>" token or an invented answer before Hermes' result arrives.
+  // with a spoken "<no speech>" token or an invented answer before Turing's result arrives.
   private handleToolCalls(calls: GeminiFunctionCall[]): void {
     for (const call of calls) {
       const callId = call.id ?? this.nextDelegationId()
@@ -1375,7 +1375,7 @@ export class GeminiLiveSession implements VoiceLiveTransport {
     this.instruct(progressInstruction(note))
   }
 
-  /** The close of a long answer, in Gemini's words but restating Hermes' answer. */
+  /** The close of a long answer, in Gemini's words but restating Turing's answer. */
   wrapUp(_delegationId: null | string, fullAnswer: string, remainingItems: number): void {
     const text = wrapUpInstruction(fullAnswer, remainingItems).replace(/\s+/g, ' ').trim().slice(0, APPEND_CHAR_LIMIT)
 

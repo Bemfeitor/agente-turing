@@ -5,7 +5,7 @@ description: "Running one kanban board across several per-agent gateways: single
 
 # Multi-gateway deployment
 
-Hermes supports multiple gateway processes running concurrently — one per agent
+Turing supports multiple gateway processes running concurrently — one per agent
 (default, writer, admin, coder, researcher). Each gateway opens its own connection
 to platform APIs and delivers messages for its agent's subscribers.
 

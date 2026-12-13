@@ -35,7 +35,7 @@ _MARKER_LEAD_PUNCT = "`'\"([<{"
 
 def parse_until_iso(text: str) -> Optional[int]:
     """ISO8601 instant -> epoch seconds. A naive stamp is read in the configured
-    Hermes timezone (the zone workers see times in and cron schedules by), or
+    Turing timezone (the zone workers see times in and cron schedules by), or
     server-local when none is set. ``None`` on any parse failure (callers
     decide whether that is an error)."""
     try:

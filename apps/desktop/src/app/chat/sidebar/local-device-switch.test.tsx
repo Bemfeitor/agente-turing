@@ -15,7 +15,7 @@ const pickThisDevice = () =>
   renderHook(() => useLocalDeviceSwitch()).result.current.request({ connectionId: 'local', label: 'This device' })
 
 // Electron with no probe bridge fails closed: picking This device asks before any install.
-it('asks before installing Hermes on This device when the install cannot be confirmed', async () => {
+it('asks before installing Turing on This device when the install cannot be confirmed', async () => {
   void pickThisDevice()
 
   await expect.poll(() => $confirmRequest.get()).not.toBeNull()

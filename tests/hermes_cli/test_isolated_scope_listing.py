@@ -197,7 +197,7 @@ def test_isolated_root_home_stays_unscoped(homes, monkeypatch):
 def _get_profiles(port, token, proc, log, timeout=60):
     deadline = time.monotonic() + timeout
     request = urllib.request.Request(f"http://127.0.0.1:{port}/api/profiles",
-                                     headers={"X-Hermes-Session-Token": token})
+                                     headers={"X-Turing-Session-Token": token})
     while time.monotonic() < deadline:
         if proc.poll() is not None:
             break

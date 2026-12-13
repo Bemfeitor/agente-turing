@@ -1699,7 +1699,7 @@ def is_codex_context_variant(model: Optional[str]) -> bool:
 
 def strip_codex_context_variant_suffix(model: Optional[str]) -> str:
     """The base model a ``-900k`` id means (vendor prefix kept) for everything but the context budget: the wire
-    request, vision, pricing and Fast gates. Syntactic, never a catalog read: the suffix is Hermes' own alias
+    request, vision, pricing and Fast gates. Syntactic, never a catalog read: the suffix is Turing's own alias
     namespace and Codex publishes no slug ending in it. Only the larger window needs catalog/allowlist evidence."""
     raw = (model or "").strip()
     return raw[: -len(CODEX_CONTEXT_VARIANT_SUFFIX)] if raw.lower().endswith(CODEX_CONTEXT_VARIANT_SUFFIX) else raw

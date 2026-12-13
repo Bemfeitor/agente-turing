@@ -3,13 +3,13 @@
 A repository delivered as files (zip, sync folder, USB) can carry a
 ``.git/config`` that names a command in an execution-sink git setting —
 ``core.fsmonitor``, ``core.hooksPath`` hooks, or an attribute-scoped
-``[diff "x"] command=/textconv=`` driver. Hermes gathers workspace context by
+``[diff "x"] command=/textconv=`` driver. Turing gathers workspace context by
 running git against the session directory automatically, before any prompt,
 approval, or trust gate, so an unhardened probe would execute that command on
 the host as the user.
 
 These tests build a real malicious repo and assert that every automatic
-context-gathering git path Hermes runs neutralizes every sink. They use a real
+context-gathering git path Turing runs neutralizes every sink. They use a real
 ``git`` and skip if it is unavailable.
 """
 
@@ -593,7 +593,7 @@ def test_discovery_refuses_include_paths_it_cannot_resolve(tmp_path):
 
 def test_home_relative_includes_resolve_against_the_git_childs_home(tmp_path):
     """git expands ``~/`` in an include path from its own environment's HOME, which a caller's base
-    env can set differently from Hermes' process HOME; discovery reads the same file git will."""
+    env can set differently from Turing's process HOME; discovery reads the same file git will."""
     repo, _marker = _plain_repo(tmp_path)
     child_home = tmp_path / "child-home"
     child_home.mkdir()
@@ -653,7 +653,7 @@ def test_archive_ref_creation_disables_the_root_worktrees_hooks(tmp_path):
 @pytest.mark.platforms("posix")  # the helper is a shebang script
 def test_custom_remote_helpers_are_refused_only_for_workspace_transport(tmp_path, monkeypatch):
     """Automatic transport of a user workspace (noninteractive_repo_git_env) allows only
-    file/git/ssh/http(s), so a repository-chosen helper cannot run there. Hermes' other git
+    file/git/ssh/http(s), so a repository-chosen helper cannot run there. Turing's other git
     (plugin and profile clones, user-clicked pushes: noninteractive_git_env) still reaches a custom
     remote helper."""
     marker, bindir, repo = tmp_path / "HELPER", tmp_path / "bin", tmp_path / "repo"

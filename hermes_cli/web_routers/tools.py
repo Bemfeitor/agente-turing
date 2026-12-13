@@ -88,7 +88,7 @@ def _probe_docker_backend(_cfg) -> tuple:
     # an engine only exists if the host's socket was mounted in when the container was created.
     return (
         "unavailable",
-        "Hermes runs inside a container with no Docker engine attached, so it cannot start Docker "
+        "Turing runs inside a container with no Docker engine attached, so it cannot start Docker "
         "sandboxes. Run the container with the host's Docker socket mounted to use this backend.",
     )
 

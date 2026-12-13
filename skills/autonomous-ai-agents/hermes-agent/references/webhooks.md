@@ -1,6 +1,6 @@
 # Webhook Subscriptions
 
-Create dynamic webhook subscriptions so external services (GitHub, GitLab, Stripe, CI/CD, IoT sensors, monitoring tools) can trigger Hermes agent runs by POSTing events to a URL.
+Create dynamic webhook subscriptions so external services (GitHub, GitLab, Stripe, CI/CD, IoT sensors, monitoring tools) can trigger Turing agent runs by POSTing events to a URL.
 
 ## Setup (Required First)
 
@@ -70,7 +70,7 @@ hermes webhook subscribe <name> \
 
 `--signature` pins the scheme the route accepts: `generic` (default for new routes; `X-Webhook-Signature-V2` + `X-Webhook-Timestamp` or Standard Webhooks), `github`, `gitlab` or `linear`. GitHub, GitLab and Linear senders need their provider value or every delivery is rejected with 404 (the same answer as an unknown route).
 
-Returns the webhook URL and a masked HMAC secret (the full value is in `webhook_subscriptions.json` under the Hermes home). The user configures their service to POST to that URL.
+Returns the webhook URL and a masked HMAC secret (the full value is in `webhook_subscriptions.json` under the Turing home). The user configures their service to POST to that URL.
 
 ### Filter or transform payloads before the agent runs
 

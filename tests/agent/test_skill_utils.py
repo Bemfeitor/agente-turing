@@ -194,7 +194,7 @@ class TestUnparsableConfigKeepsLastGood:
         env = {**os.environ, "HERMES_HOME": str(home)}
         read = [sys.executable, "-c",
                 "from agent.skill_utils import get_disabled_skill_names as g; print(sorted(g()))"]
-        # A Hermes process loads its config at start, which keeps the good copy a later one recovers.
+        # A Turing process loads its config at start, which keeps the good copy a later one recovers.
         start = [sys.executable, "-c", "from hermes_cli.config import load_config; load_config()"]
         repo = Path(__file__).resolve().parents[2]
         subprocess.run(start, cwd=repo, env=env, capture_output=True, text=True, timeout=120, check=True)

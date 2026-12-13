@@ -794,7 +794,7 @@ class TestCodexOAuthContextLength:
         # vendor-namespaced variant (display/aux callers) resolves too
         ("openai/gpt-5.6-sol-900k",       True,  900_000, "openai/gpt-5.6-sol"),
         # -pro slugs are not routable on Codex OAuth: never a valid variant; the wire
-        # still strips the Hermes-only suffix syntactically (no catalog read on the wire)
+        # still strips the Turing-only suffix syntactically (no catalog read on the wire)
         ("gpt-5.6-sol-pro-900k",          False, 272_000, "gpt-5.6-sol-pro"),
         # genuine 272K enforcers get no variant
         ("gpt-5.5-900k",                  False, 272_000, "gpt-5.5"),

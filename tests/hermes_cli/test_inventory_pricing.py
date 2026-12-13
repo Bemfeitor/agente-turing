@@ -132,7 +132,7 @@ def test_apply_pricing_window_plan_drops_prices_and_stamps_plan_usage(monkeypatc
     assert "pricing" not in rows[0]
     assert rows[0]["plan_usage"]["kind"] == "usage_window"
     assert rows[0]["plan_usage"]["plan"] == "Window Plan"
-    # The gateway's multipliers and basis, passed through; no prices and no Hermes-side tiers.
+    # The gateway's multipliers and basis, passed through; no prices and no Turing-side tiers.
     assert rows[0]["usage_multipliers"] == {"a/m": 3, "base/m": 1}
     assert rows[0]["usage_basis"] == "base/m"
     assert rows[0]["usage_basis_name"] == "Base Model"

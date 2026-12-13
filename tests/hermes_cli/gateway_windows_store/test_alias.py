@@ -48,8 +48,8 @@ def test_without_the_alias_the_user_is_told_what_to_turn_on(store):
     with pytest.raises(AliasUnavailable) as raised:
         logon_program(PYTHON)
     message = str(raised.value)
-    assert "Settings > Apps > Advanced app settings > App execution aliases > Hermes (hermes-canary.exe)" in message
-    assert "starts when you open the Hermes desktop app" in message
+    assert "Settings > Apps > Advanced app settings > App execution aliases > Turing (hermes-canary.exe)" in message
+    assert "starts when you open the Turing desktop app" in message
 
 
 @pytest.mark.parametrize("error", [RuntimeError("payload launcher escapes its root"),

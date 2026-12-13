@@ -481,7 +481,7 @@ def test_serve_unit_names_take_their_profile_suffix_from_the_profile_id_owner(mo
     longest = "a" * 64
 
     def listed(names):
-        result = SimpleNamespace(stdout="".join(f"{name} loaded active running Hermes\n" for name in names))
+        result = SimpleNamespace(stdout="".join(f"{name} loaded active running Turing\n" for name in names))
         return recovery._listed_serve_units(["systemctl", "--user"], run=lambda *_a, **_k: result)
 
     def skipped(entries):

@@ -36,7 +36,7 @@ _TAB_CDP_TIMEOUT_S = 3.0
 _tab_state_lock = threading.Lock()
 _shared_tab_activity: dict[str, dict[str, float]] = {}  # launcher_key -> {hermes_target_id: last_active_monotonic}
 _session_targets: dict[str, set[str]] = {}  # cache_key -> page target_ids attributed to this session
-_hermes_created_tabs: dict[str, set[str]] = {}  # launcher_key -> page target_ids positively created by Hermes
+_hermes_created_tabs: dict[str, set[str]] = {}  # launcher_key -> page target_ids positively created by Turing
 _browser_prune_locks: dict[str, threading.Lock] = {}  # cdp_url/launcher_key -> per-browser CDP prune lock
 
 
@@ -48,7 +48,7 @@ def _browser_prune_lock(key: str) -> threading.Lock:
 def record_session_created_targets(cache_key: str, target_ids: Iterable[str], *,
                                    launcher_key: Optional[str] = None,
                                    cdp_url: str = "") -> None:
-    """Attribute Hermes-created page target IDs to ``cache_key`` and its shared browser."""
+    """Attribute Turing-created page target IDs to ``cache_key`` and its shared browser."""
     tids = {tid for tid in target_ids if isinstance(tid, str) and tid}
     if not tids:
         return
@@ -115,7 +115,7 @@ def _best_effort(label: str, fn) -> None:
 
 
 def update_session_activity(cache_key: str) -> None:
-    """Touch the activity timestamp and record the owning Hermes home on first sight (#86402)."""
+    """Touch the activity timestamp and record the owning Turing home on first sight (#86402)."""
     bs = _bs()
     with bs._cleanup_lock:
         bs._session_last_activity[cache_key] = time.time()
@@ -124,7 +124,7 @@ def update_session_activity(cache_key: str) -> None:
 
 @contextlib.contextmanager
 def _session_owner_scope(cache_key: str):
-    """Run under the Hermes home + secret scope owning ``cache_key``'s session (no-op when unrecorded); the
+    """Run under the Turing home + secret scope owning ``cache_key``'s session (no-op when unrecorded); the
     janitor is process-global, so each teardown re-enters ITS profile, never ``os.environ``."""
     owner_home = _bs()._session_owner_homes.get(cache_key)
     if owner_home is None:
@@ -305,7 +305,7 @@ def _active_launcher_sessions(launcher_key: str) -> tuple[list[str], set[str]]:
 
 def _sync_shared_tab_activity(launcher_key: str, pages: list[str], protected: set[str], now: float, *,
                               active_keys: Iterable[str] = ()) -> tuple[dict[str, float], set[str], set[str]]:
-    """Prune vanished tabs and track idle timestamps ONLY for positively identified Hermes-created tabs;
+    """Prune vanished tabs and track idle timestamps ONLY for positively identified Turing-created tabs;
     live sessions' ``_session_targets`` merge into the protected set under the same lock, so a tab a sibling
     created after the caller's snapshot is never evicted."""
     page_set = set(pages)
@@ -341,7 +341,7 @@ def _select_tabs_to_close(pages: list[str], ages: dict[str, float], now: float, 
                           evictable_ids: set[str],
                           max_tabs: int, idle_timeout_s: float) -> list[str]:
     """Pick page targets to close on a shared browser: ended session's tabs, plus idle or excess
-    tabs strictly from positively identified Hermes-created ``evictable_ids``, always preserving
+    tabs strictly from positively identified Turing-created ``evictable_ids``, always preserving
     ``protected_ids`` and at least one page."""
     if len(pages) <= 1:
         return []
@@ -399,7 +399,7 @@ def _prune_shared_browser_tabs(launcher_key: str, cdp_url: str, *,
                                close_ids: Optional[set[str]] = None,
                                protected_ids: Optional[set[str]] = None) -> int:
     """List page targets on a shared browser over one CDP socket and close owned/idle/excess
-    Hermes-created tabs, serialized per browser endpoint within one bounded wall-clock deadline."""
+    Turing-created tabs, serialized per browser endpoint within one bounded wall-clock deadline."""
     if not cdp_url or not cdp_url.startswith(("ws://", "wss://")):
         return 0
     close_set = set(close_ids) if close_ids else set()
@@ -447,7 +447,7 @@ def _session_explicit_targets(session_info: dict[str, Any]) -> set[str]:
 
 def _release_shared_session_tabs(cache_key: str, session_info: dict[str, Any]) -> None:
     """Close tabs attributed to ``cache_key`` (and enforce shared-browser tab limits on unowned
-    Hermes-created tabs) when the shared browser stays alive after this session tears down."""
+    Turing-created tabs) when the shared browser stays alive after this session tears down."""
     bs = _bs()
     launcher_key = str(session_info.get("launcher_key") or "")
     with bs._cleanup_lock:
@@ -470,7 +470,7 @@ def _release_shared_session_tabs(cache_key: str, session_info: dict[str, Any]) -
     current = _daemon_current_targets(daemons)
     if _stop_session_daemons(cache_key, session_info, daemons):
         driven.update(current)
-    with _tab_state_lock:  # a driven tab closes only if Hermes created it, never a pre-existing (human) page
+    with _tab_state_lock:  # a driven tab closes only if Turing created it, never a pre-existing (human) page
         close_ids.update(driven & _hermes_created_tabs.get(launcher_key, set()))
     other_owned.update(tid for k, info in siblings for tid in _live_session_targets(k, info))
     to_close = close_ids - other_owned
@@ -491,7 +491,7 @@ def _human_holds_in_scope(cache_key: str, session_info: dict[str, Any]) -> bool:
 
 
 def _sweep_shared_browser_tabs() -> None:
-    """Prune idle/excess unowned Hermes-created tabs on active shared browsers, protecting all
+    """Prune idle/excess unowned Turing-created tabs on active shared browsers, protecting all
     tabs owned or driven by any live session and leaving external/human tabs untouched."""
     bs = _bs()
     with bs._cleanup_lock:
@@ -630,7 +630,7 @@ def cleanup_all_browsers() -> None:
 
 
 def emergency_cleanup_all_sessions() -> None:
-    """atexit: close this process's browsers, then reap orphans left by crashed Hermes processes (every
+    """atexit: close this process's browsers, then reap orphans left by crashed Turing processes (every
     clean exit sweeps accumulated orphans). Idempotent."""
     bs = _bs()
     if bs._cleanup_done:
@@ -653,7 +653,7 @@ def emergency_cleanup_all_sessions() -> None:
 
 
 def reap_orphaned_browser_sessions() -> int:
-    """Stop Chromium / ``lightpanda serve`` processes whose owning Hermes process is gone (Chromium: in every
+    """Stop Chromium / ``lightpanda serve`` processes whose owning Turing process is gone (Chromium: in every
     profile this process serves, incl. each live session's owning home)."""
     from browser.launcher import reap_orphaned_browsers
     from browser.lightpanda import reap_orphaned_lightpanda

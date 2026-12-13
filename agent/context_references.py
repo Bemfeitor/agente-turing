@@ -595,7 +595,7 @@ def _is_under(path: Path, root: Path) -> bool:
     return True
 
 
-# Desktop persists a large plain-text paste as a `.txt` under this Hermes-managed
+# Desktop persists a large plain-text paste as a `.txt` under this Turing-managed
 # directory (apps/desktop/electron/composer-paste.ts) and attaches it as `@file:`.
 # The chat's cwd is rarely an ancestor of it, so it is the one anchored root the
 # workspace guard admits besides `allowed_root` itself.
@@ -608,7 +608,7 @@ def _composer_paste_roots() -> list[Path]:
 
 
 def _agent_staged_path(path: Path) -> bool:
-    """True when *path* sits in a Hermes dir the gateway stages for the agent.
+    """True when *path* sits in a Turing dir the gateway stages for the agent.
 
     Those are the ``_CACHE_DIRS`` roots — ``attachments/`` (file drops),
     ``images/`` (image uploads), ``cache/*`` (platform downloads) and now
@@ -653,7 +653,7 @@ def _ensure_reference_path_allowed(path: Path) -> None:
     if deny_key(path) in {deny_key(p) for p in blocked_exact}:
         raise ValueError("path is a sensitive credential file and cannot be attached")
     if any(deny_path_under(path, blocked_dir) for blocked_dir in blocked_dirs):
-        raise ValueError("path is a sensitive credential or internal Hermes path and cannot be attached")
+        raise ValueError("path is a sensitive credential or internal Turing path and cannot be attached")
     # Anchor to the canonical read deny-list (agent/file_safety.get_read_block_error): the
     # narrow list above never caught auth.json, .anthropic_oauth.json, mcp-tokens/, webhook
     # secrets or project .env files, and it grows automatically with that deny-list.
@@ -667,7 +667,7 @@ def _ensure_reference_path_allowed(path: Path) -> None:
         # guard closes; a spurious block is recoverable, a leaked credential is not.
         raise ValueError("path could not be verified against the credential deny-list and cannot be attached")
     if blocked:
-        raise ValueError("path is a sensitive credential or internal Hermes path and cannot be attached")
+        raise ValueError("path is a sensitive credential or internal Turing path and cannot be attached")
 
 
 def _other_profile_homes(own_home: Path) -> tuple[Path, Path, list[Path]]:
@@ -685,7 +685,7 @@ def _ensure_own_profile_path(path: Path, own_home: Path) -> None:
     session DB (#157590)."""
     _root, own, others = _other_profile_homes(own_home)
     if any(deny_path_under(path, home) for home in others) and not deny_path_under(path, own):
-        raise ValueError("path belongs to another Hermes profile and cannot be attached")
+        raise ValueError("path belongs to another Turing profile and cannot be attached")
 
 
 def _ensure_git_repo_outside_other_profiles(cwd: Path, git: str, env: dict, own_home: Path) -> None:
@@ -712,7 +712,7 @@ def _ensure_git_repo_outside_other_profiles(cwd: Path, git: str, env: dict, own_
     for tree in trees:
         if any(deny_path_under(home, tree) or (deny_path_under(tree, home) and not deny_path_under(tree, own))
                for home in others):
-            raise ValueError("this git repository holds other Hermes profiles and cannot be attached")
+            raise ValueError("this git repository holds other Turing profiles and cannot be attached")
 
 
 def _strip_trailing_punctuation(value: str) -> str:

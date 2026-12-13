@@ -1,4 +1,4 @@
-"""Part A: skip PM venv rebuild when Hermes core's base environment already satisfies a plugin."""
+"""Part A: skip PM venv rebuild when Turing core's base environment already satisfies a plugin."""
 from __future__ import annotations
 
 import json
@@ -73,7 +73,7 @@ def _locked_core(tmp_path: Path, deps: list[str], wheels: Path) -> Path:
     return core
 
 
-# ── Pure declaration satisfaction against real Hermes core uv.lock ───────────
+# ── Pure declaration satisfaction against real Turing core uv.lock ───────────
 
 
 @pytest.mark.parametrize("deps", [

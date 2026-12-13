@@ -26,7 +26,7 @@ PROFILE = "custom:qwen-local"
 
 
 def _write_config(tmp_path: Path, model_block: str) -> None:
-    """Install a synthetic config.yaml for this test's isolated Hermes home."""
+    """Install a synthetic config.yaml for this test's isolated Turing home."""
     home = Path(os.environ["HERMES_HOME"])
     home.mkdir(parents=True, exist_ok=True)
     (home / "config.yaml").write_text(
@@ -84,7 +84,7 @@ def test_thinking_off_stays_off_when_the_declaration_omits_none(tmp_path):
 
 
 def test_a_declared_ultra_is_ignored_like_a_typo(tmp_path):
-    """The documented vocabulary stops at ``max``: Hermes-internal ``ultra`` in a declaration never
+    """The documented vocabulary stops at ``max``: Turing-internal ``ultra`` in a declaration never
     reaches the wire, it clamps onto the rest of the list like any undeclared level."""
     sent = _wired_effort(tmp_path, "        reasoning_efforts: [high, ultra]\n", {"enabled": True, "effort": "ultra"})
     assert sent == "high", sent

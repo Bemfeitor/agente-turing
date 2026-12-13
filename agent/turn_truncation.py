@@ -380,7 +380,7 @@ def _continue_text(st: _Trunc, _retry: TurnRetryState, assistant_message: Any) -
 
 
 def _model_output_limit(agent: Any) -> Optional[int]:
-    """The model's real max output tokens when Hermes knows it, else None: Claude on the Messages wire
+    """The model's real max output tokens when Turing knows it, else None: Claude on the Messages wire
     and on Bedrock Converse (the Converse builder sends that same ceiling when no cap is configured)."""
     model = getattr(agent, "model", None) or ""
     api_mode = getattr(agent, "api_mode", None)

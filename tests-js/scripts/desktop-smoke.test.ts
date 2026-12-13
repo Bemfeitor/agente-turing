@@ -650,7 +650,7 @@ test('update-window process checks use the isolated launch environment, not the 
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'smoke-update-window-process-'))
 
   try {
-    const executable = path.join(root, 'Hermes')
+    const executable = path.join(root, 'Turing')
     const isolated = path.join(root, 'isolated-user-data')
     const driver = path.join(root, 'driver-user-data')
     fs.writeFileSync(executable, '')
@@ -849,7 +849,7 @@ test('shared mountTypeFor handles escaped mountinfo paths and relaunch reuses on
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'smoke-relaunch-'))
   const home = path.join(root, 'home')
   const userData = path.join(root, 'user-data')
-  const exe = path.join(root, 'Hermes.AppImage')
+  const exe = path.join(root, 'Turing.AppImage')
   const stamp = path.join(root, 'installed-stamp.json')
   const payloadRoot = path.join(root, 'bundles', 'key', 'agent-payload')
   fs.mkdirSync(path.join(home, 'sessions'), { recursive: true })

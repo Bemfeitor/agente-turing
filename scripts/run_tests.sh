@@ -93,7 +93,7 @@ _account_tool_store() {
 # An explicit HERMES_RUNTIME_DIR (the recipe lanes used before this runner
 # shared by itself) or an inherited HERMES_HOME (an agent's shell exports one)
 # makes pm resolve that store with no check, and `pm install` then re-stages
-# this checkout's pins over the ones the account's own Hermes runs on: its
+# this checkout's pins over the ones the account's own Turing runs on: its
 # tools read as not installed and a running browser loses its directory.
 # Such a run provisions the faked home's own store instead, and is refused when
 # that store is a link into the account's, or when no interpreter can tell

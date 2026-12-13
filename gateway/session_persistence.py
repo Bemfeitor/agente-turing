@@ -62,7 +62,7 @@ def owner_rule():
 
 @functools.lru_cache(maxsize=1)
 def _messaging_labels():
-    """Every platform Hermes ships: the enum and the bundled platform plugins. A runtime-registered catalog plugin
+    """Every platform Turing ships: the enum and the bundled platform plugins. A runtime-registered catalog plugin
     (hermes-mobile's ``mobile``) is not in it: its rows are routed, which excludes them."""
     from gateway.config import Platform
     bundled, aliases = Platform._scan_bundled_plugin_platforms()

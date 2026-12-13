@@ -280,7 +280,7 @@ async def console_ws(ws: WebSocket) -> None:
             return await run_admitted_command(line, confirmed=confirmed, command_id=command_id)
         if command_id == command_generation:
             active_task = None
-        await out.error_then_complete("Hermes is restarting; run the command again in a moment.", line, command_id,
+        await out.error_then_complete("Turing is restarting; run the command again in a moment.", line, command_id,
                                       "error")
 
     async def run_admitted_command(line: str, *, confirmed: bool, command_id: int) -> None:
@@ -306,7 +306,7 @@ async def console_ws(ws: WebSocket) -> None:
             if command_id == command_generation:
                 pending_confirmation = None
                 await out.error_then_complete(
-                    "Command timed out. Hermes Console returned to the prompt.", line, command_id, "timeout",
+                    "Command timed out. Turing Console returned to the prompt.", line, command_id, "timeout",
                 )
         except Exception as exc:  # health: allow BLE001 -- any command failure ends at its prompt; traceback logged
             if command_id == command_generation:
@@ -506,7 +506,7 @@ async def pty_ws(ws: WebSocket) -> None:
         await ws.send_text(
             "\r\n\x1b[31mChat unavailable: the embedded terminal requires a "
             "POSIX PTY, which native Windows Python doesn't provide.\x1b[0m\r\n"
-            "\x1b[33mInstall Hermes inside WSL2 to use the dashboard's /chat "
+            "\x1b[33mInstall Turing inside WSL2 to use the dashboard's /chat "
             "tab — the rest of the dashboard works here.\x1b[0m\r\n"
         )
         await ws.close(code=1011)

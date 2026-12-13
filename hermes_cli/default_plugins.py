@@ -101,7 +101,7 @@ def _filter_defaults(entries: list) -> list:
 
 
 def default_entries() -> list:
-    """Catalog entries marked default that this OS and this Hermes can run (live catalog, else in-tree).
+    """Catalog entries marked default that this OS and this Turing can run (live catalog, else in-tree).
     The tier is checked here too: the live/in-tree merge can carry ``default`` onto a community entry."""
     from hermes_cli.plugin_catalog import load_catalog_live
     return _filter_defaults(load_catalog_live())
@@ -378,7 +378,7 @@ def install_defaults(home: Path, *, say: Callable[[str], None] = logger.info,
             _placed(home, entry).touch()
         _installing(home, entry).unlink(missing_ok=True)  # a handled failure: the stamp above now governs
         say(f"  ⚠ Default plugin '{entry.name}' could not be installed for {_home_label(home)}: "
-            f"{_first_cause(str(outcome.get('error') or ''))}. Hermes retries at a later start; "
+            f"{_first_cause(str(outcome.get('error') or ''))}. Turing retries at a later start; "
             f"`hermes plugins install {entry.name}` installs it now.")
     if have:
         _record(home, have)

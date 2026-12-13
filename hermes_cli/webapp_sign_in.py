@@ -29,7 +29,7 @@ token (``HERMES_DASHBOARD_SESSION_TOKEN``) also works as a bearer or ``?token=``
 session-token provider is registered (:func:`access_token_works_alone`): no browser login holds it,
 and it has no refresh. So does an access token a registered provider says its IdP issued straight to a
 native app, never through a browser login (``DashboardAuthProvider.issued_to_native_app``; the Nous
-Portal's token exchange for Hermes Desktop and the mobile apps), as long as that same provider verifies
+Portal's token exchange for Turing Desktop and the mobile apps), as long as that same provider verifies
 it (``dashboard_auth.middleware.verify_bearer``): no browser login on this listener holds it either, and
 the refresh route still refuses it.
 """

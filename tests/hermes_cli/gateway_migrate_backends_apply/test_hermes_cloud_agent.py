@@ -1,4 +1,4 @@
-"""The backend migration never moves an agent Hermes Cloud runs.
+"""The backend migration never moves an agent Turing Cloud runs.
 
 The Cloud Portal talks to the agent's own ``hermes dashboard`` and stamps every agent it runs with
 ``HERMES_HOSTING=nous_cloud``. The plan every entry point builds (``--apply`` in all its forms, the dry run,
@@ -17,7 +17,7 @@ from hermes_cli.gateway_migrate_backends import BackendItem
 from hermes_cli.gateway_migrate_backends_plan import BackendPlan, HERMES_CLOUD_REFUSAL, format_plan
 from tests.hermes_cli.test_gateway_migrate_backends_apply import FakeHost, _args, _files
 
-SENTENCE = "This agent is run by Hermes Cloud, whose Portal uses its dashboard, so it is not moved to the gateway here."
+SENTENCE = "This agent is run by Turing Cloud, whose Portal uses its dashboard, so it is not moved to the gateway here."
 
 
 class ImageHost(FakeHost):

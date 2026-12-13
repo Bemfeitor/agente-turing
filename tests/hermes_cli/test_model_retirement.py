@@ -32,7 +32,7 @@ def test_retired_codex_primary_warns_at_startup_and_in_doctor(provider, model, r
 
 
 def test_no_shipped_moa_slot_names_a_retired_model():
-    """Every MoA slot Hermes ships (schema default and the normalizer's fallback) must answer."""
+    """Every MoA slot Turing ships (schema default and the normalizer's fallback) must answer."""
     from hermes_cli.config import DEFAULT_CONFIG
     from hermes_cli.model_retirement import model_retirement
     from hermes_cli.moa_config import normalize_moa_config

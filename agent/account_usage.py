@@ -52,7 +52,7 @@ class AccountUsageSnapshot:
     # fetcher cannot tell accounts apart, so the snapshot belongs to the provider's legacy slot.
     identity: Optional[str] = None
     # Exact decoded provider response body (no headers/credentials) for integrations that need
-    # fields Hermes does not normalize yet. Only populated by providers that fetch a JSON body.
+    # fields Turing does not normalize yet. Only populated by providers that fetch a JSON body.
     raw: Optional[dict] = None
     # Usage-window plans only: the stacked bar layout. Every other snapshot
     # renders exactly as before.
@@ -778,7 +778,7 @@ def _call_plugin_usage_hook(profile, base_url: Optional[str], api_key: Optional[
 def describe_fetch_error(exc: BaseException) -> str:
     """Short, non-secret cause of a failed usage fetch.
 
-    Only structured fields Hermes controls are spelled out: an HTTP status (with the standard
+    Only structured fields Turing controls are spelled out: an HTTP status (with the standard
     reason phrase) and the fixed text of ``UsageCredentialUnavailable``. Every other exception —
     a transport error (``ConnectError``, ``ReadTimeout``), a plugin hook's, an ``OSError`` —
     contributes only its class name: its message is free text a transport or plugin chose, and an

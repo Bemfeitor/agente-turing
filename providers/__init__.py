@@ -667,7 +667,7 @@ def _plugin_recalled(plugin_dir: Path) -> bool:
     removed = installed_plugin_removal(name, plugin_dir)
     if removed is None:
         return False
-    error = f"removed from the Hermes plugin catalog: {removed.reason or 'no reason recorded'}"
+    error = f"removed from the Turing plugin catalog: {removed.reason or 'no reason recorded'}"
     logger.warning("Refusing to load provider plugin '%s' — %s; run `hermes plugins remove`", name, error)
     layer = _REGISTRATION_TARGET.get()
     if layer is not None:

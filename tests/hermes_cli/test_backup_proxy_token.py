@@ -21,7 +21,7 @@ _TOKEN_PATHS = [
 # Same names below a root, and unrelated .tmp files, are user data.
 _KEPT = ["config.yaml", "notes.tmp", "profiles/work/notes.tmp", "skills/mine/proxy_token", "skills/x/PROXY_TOKEN",
          "Profiles/work/skills/x/proxy_token", ".proxy_token.notes", "profiles/work/config.yaml"]
-# What the memory provider in the ``_external/`` rows declares: every folder they restore, the Hermes
+# What the memory provider in the ``_external/`` rows declares: every folder they restore, the Turing
 # home included, so the token stays out even where a provider declares the folder holding it.
 _DECLARED = (".honcho", ".hermes-notes", ".hermes")
 
@@ -49,7 +49,7 @@ def test_full_backup_leaves_the_proxy_token_and_its_staging_file_out(tmp_path):
 def test_full_backup_leaves_the_proxy_token_out_of_an_active_provider_s_external_files(
         tmp_path, monkeypatch, install_memory_provider):
     """The active memory provider's declared files go into ``_external/``; where it declares the
-    folder holding the Hermes home, the proxy tokens and their staging files there stay out."""
+    folder holding the Turing home, the proxy tokens and their staging files there stay out."""
     from hermes_cli.backup import run_backup
 
     hermes_home = tmp_path / ".hermes"
@@ -73,7 +73,7 @@ def _import(tmp_path, monkeypatch, members: dict[str, str], user_home: Path | No
     """Run a real ``hermes import`` of a ZIP holding ``members`` into ``<tmp>/<active>``, with
     ``user_home`` (default ``tmp_path``) as the user's home; the ``damaged`` member fails its CRC.
     ``install`` (the ``install_memory_provider`` fixture) installs a memory provider declaring the
-    home-relative ``declared`` paths first. Return the Hermes home and the command's exit status."""
+    home-relative ``declared`` paths first. Return the Turing home and the command's exit status."""
     import hermes_cli.gateway as gateway_mod
     from hermes_cli.backup import run_import
 
@@ -113,7 +113,7 @@ def test_import_of_an_older_backup_does_not_recreate_the_proxy_token(tmp_path, m
 
 
 def test_import_never_restores_the_proxy_token_through_an_external_member(tmp_path, monkeypatch, install_memory_provider):
-    """``_external/`` members restore relative to the user's home, which holds the Hermes home;
+    """``_external/`` members restore relative to the user's home, which holds the Turing home;
     one that lands on a profile's proxy token is skipped like the HERMES_HOME-relative members,
     even where an installed memory provider declares the folder holding it."""
     tokens = [".hermes/proxy_token", ".hermes/PROXY_TOKEN", ".hermes/profiles/work/.proxy_token.ab12cd.tmp",
@@ -125,7 +125,7 @@ def test_import_never_restores_the_proxy_token_through_an_external_member(tmp_pa
 
     assert status is None
     assert (tmp_path / ".honcho/config.json").read_text() == "{}\n"
-    assert (tmp_path / ".hermes-notes/proxy_token").read_text() == "user\n"  # outside the Hermes home
+    assert (tmp_path / ".hermes-notes/proxy_token").read_text() == "user\n"  # outside the Turing home
     assert [rel for rel in tokens if (tmp_path / rel).exists()] == []
 
 
@@ -147,10 +147,10 @@ def test_a_proxy_token_member_no_provider_declares_is_left_out_once_as_the_token
 
 def test_an_external_member_reaching_the_hermes_home_by_another_spelling_is_still_skipped(
         tmp_path, monkeypatch, install_memory_provider):
-    """On a case-insensitive POSIX volume ``~/.HERMES`` is the Hermes home, and ``resolve()`` may keep
+    """On a case-insensitive POSIX volume ``~/.TURING`` is the Turing home, and ``resolve()`` may keep
     that spelling. Here the user's home is reached through a symlink alias whose spelling
     ``resolve()`` keeps, which gives the same shape on any host: the alias path is not textually
-    under the Hermes home but is the same directory."""
+    under the Turing home but is the same directory."""
     real_home, alias = tmp_path / "real", tmp_path / "alias"
     real_home.mkdir()
     alias.symlink_to(real_home, target_is_directory=True)

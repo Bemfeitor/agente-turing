@@ -23,7 +23,7 @@ from tests.hermes_cli.test_gateway_migrate_backends_apply import _BACKEND_PID, _
 
 @pytest.fixture(autouse=True)
 def _standard_root(monkeypatch):
-    """The homes here stand for the user's standard Hermes root, so steps say `hermes -p NAME`; the root
+    """The homes here stand for the user's standard Turing root, so steps say `hermes -p NAME`; the root
     pin for any other root is tested in test_gateway_migrate_backends_root_pin.py."""
     monkeypatch.setattr("hermes_cli.gateway_migrate_backends_plan._is_standard_root", lambda root: True)
 
@@ -376,7 +376,7 @@ def test_manual_rollback_steps_for_legacy_manifest_failed_at_stop_include_enable
 
 
 def test_manual_rollback_steps_quote_plist_paths_and_labels_with_spaces(home):
-    spaced_plist = "/Library/LaunchDaemons/Hermes Service.plist"
+    spaced_plist = "/Library/LaunchDaemons/Turing Service.plist"
     m = _system_manifest(home, stopped=True, disabled=True, stop_state="done")
     m["old_backend"]["unit_path"] = spaced_plist
 
@@ -388,12 +388,12 @@ def test_manual_rollback_steps_quote_plist_paths_and_labels_with_spaces(home):
         ["sudo", "launchctl", "enable", f"system/{_SYSTEM_LABEL}"],
         ["sudo", "launchctl", "bootstrap", "system", spaced_plist],
     ]
-    item = BackendItem(supervisor="launchd", running=True, unit="com.example.Hermes Service",
+    item = BackendItem(supervisor="launchd", running=True, unit="com.example.Turing Service",
                        scope="system", unit_path=spaced_plist)
     stop_line = next(s for s in manual_steps("0.0.0.0", 9119, item) if "launchctl bootout" in s)
     assert [shlex.split(part) for part in stop_line.split(";")] == [
-        ["sudo", "launchctl", "bootout", "system/com.example.Hermes Service"],
-        ["sudo", "launchctl", "disable", "system/com.example.Hermes Service"],
+        ["sudo", "launchctl", "bootout", "system/com.example.Turing Service"],
+        ["sudo", "launchctl", "disable", "system/com.example.Turing Service"],
     ]
 
 

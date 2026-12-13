@@ -1,7 +1,7 @@
-"""``hermes cloud``: list your Hermes Cloud agents, move this Hermes into one, and undo that.
+"""``hermes cloud``: list your Turing Cloud agents, move this Turing into one, and undo that.
 
 ``transfer`` replaces an existing cloud agent (``--agent``) or creates a new one (``--new``) and
-moves this Hermes into it, as Settings ▸ Backup & Transfer does in Desktop
+moves this Turing into it, as Settings ▸ Backup & Transfer does in Desktop
 (:mod:`hermes_cli.cloud_agents.transfer`). With neither flag it asks which. Every portal call uses
 this install's Nous sign-in; one without the Cloud scope is told to sign in again.
 """
@@ -17,17 +17,17 @@ from hermes_cli.cloud_agents import accounts, portal, transfer
 from hermes_cli.cloud_agents.portal import CloudAgentsError
 from hermes_cli.cloud_agents.state import SCOPE_REFUSED
 
-_SIGN_IN = ("Run `hermes auth add nous` and keep \"Open, create and start your Hermes Cloud machines\" "
+_SIGN_IN = ("Run `hermes auth add nous` and keep \"Open, create and start your Turing Cloud machines\" "
             "ticked on the Connect screen, then try again.")
 _SIGN_IN_CODES = frozenset({SCOPE_REFUSED, "portal_signin_required", "invalid_grant", "org_access_denied",
                             "org_not_found", "org_selection_required", "exchange_unsupported"})
 _BLOCKED = {
-    "rollout_capacity": "Hermes Cloud is not taking new agents right now. Join the waitlist on Nous Portal.",
+    "rollout_capacity": "Turing Cloud is not taking new agents right now. Join the waitlist on Nous Portal.",
     "insufficient_balance": "Your team needs at least ${min:g} of credit on Nous Portal to create an agent.",
 }
-_REPLACES = ("This replaces {name} with this Hermes: its memory, persona, skills, conversations, scheduled "
+_REPLACES = ("This replaces {name} with this Turing: its memory, persona, skills, conversations, scheduled "
              "jobs, agents, settings and API keys become this machine's. {name} keeps its Nous Portal "
-             "sign-in, model and provider, Hermes Cloud tools, dashboard sign-in and scheduler settings, "
+             "sign-in, model and provider, Turing Cloud tools, dashboard sign-in and scheduler settings, "
              "and takes a backup of itself first, so you can undo it.")
 _NEW_NAME_MAX = 64
 
@@ -69,7 +69,7 @@ def _pick(agents: list[dict[str, Any]]) -> Optional[dict[str, Any]]:
     from hermes_cli.curses_ui import curses_single_select
 
     labels = [f"Replace {_label(a)}" for a in agents] + ["Create a new cloud agent"]
-    picked = curses_single_select("Move this Hermes into which Hermes Cloud agent?", labels)
+    picked = curses_single_select("Move this Turing into which Turing Cloud agent?", labels)
     if picked is None:
         return None
     return agents[picked] if picked < len(agents) else {}
@@ -107,7 +107,7 @@ def _new_agent(args) -> Optional[dict[str, Any]]:
         reason = eligible.get("blockedReason") or ""
         text = _BLOCKED.get(reason, f"Nous Portal cannot create a cloud agent right now ({reason or 'no reason given'}).")
         raise transfer.TransferError(text.format(min=float(eligible.get("minBalanceUsd") or 0)))
-    if not _confirm(f"Create a new Hermes Cloud agent named {name} and move this Hermes into it?{_price(eligible)}",
+    if not _confirm(f"Create a new Turing Cloud agent named {name} and move this Turing into it?{_price(eligible)}",
                     args):
         return None
     return transfer.create_and_wait(name, _say)
@@ -139,10 +139,10 @@ def _target(args) -> Optional[dict[str, Any]]:
 
 def _report(agent: dict[str, Any], result: transfer.TransferResult) -> None:
     print()
-    _say(f"Done: {agent['name']} is now this Hermes.")
+    _say(f"Done: {agent['name']} is now this Turing.")
     if result.messaging_off:
         _say(f"Messaging bots that came over switched off: {', '.join(result.messaging_off)}. A bot token works "
-             "on one Hermes at a time: switch each off here, then on for the cloud agent on its Messaging page.")
+             "on one Turing at a time: switch each off here, then on for the cloud agent on its Messaging page.")
     if result.routines_paused:
         _say(f"{result.routines_paused} scheduled job(s) came over paused, so they keep running only here. Pause "
              "each here and resume it on the cloud agent when you are ready.")
@@ -181,7 +181,7 @@ def _run_undo(args) -> int:
 def _run_list(_args) -> int:
     agents = _agents()
     if not agents:
-        _say("You have no Hermes Cloud agents. Create one with: hermes cloud transfer --new")
+        _say("You have no Turing Cloud agents. Create one with: hermes cloud transfer --new")
     for agent in agents:
         _say(_label(agent))
     return 0
@@ -192,7 +192,7 @@ _ACTIONS = {"list": _run_list, "transfer": _run_transfer, "undo": _run_undo}
 
 def cmd_cloud(args) -> int:
     handler = _ACTIONS.get(getattr(args, "cloud_action", None) or "list", _run_list)
-    # The Nous sign-in lives in the default profile's scope; the backup is of the Hermes home this
+    # The Nous sign-in lives in the default profile's scope; the backup is of the Turing home this
     # command runs for, so it runs in the context from before that scope.
     args.source_context = contextvars.copy_context()
     try:

@@ -3,7 +3,7 @@
 Words only: the plan text of ``hermes gateway migrate --backends --apply`` (``format_plan``) prints these
 lines from fields the plan already has. Nothing here decides what a move does.
 
-After a move the old backend's address is served by the gateway's Webapp (the browser version of Hermes
+After a move the old backend's address is served by the gateway's Webapp (the browser version of Turing
 Desktop), so the Web Dashboard's own pages are not served there. On a loopback address that asks for no
 sign-in the Webapp opens only through the one-use link ``hermes webapp`` hands the browser. Each line says
 only what the plan's fields make certain for this plan.
@@ -50,7 +50,7 @@ def after_move_lines(plan, hermes: str, old: str, new: str) -> list[str]:
         first = (f"{old} stops answering (the old backend is switched off) and the Webapp stays on {new}: "
                  f"{pages} are not served at either address.")
     else:
-        first = (f"{old} serves the Webapp (the browser version of Hermes Desktop); {pages} are not served at "
+        first = (f"{old} serves the Webapp (the browser version of Turing Desktop); {pages} are not served at "
                  f"that address.")
     if plan.unsupported:
         keep = "To keep the Web Dashboard at this address, do not carry out the move."

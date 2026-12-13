@@ -94,12 +94,12 @@ def test_failure_names_the_reason_and_its_remedy(monkeypatch, tmp_path):
     monkeypatch.setattr(hermes_constants, "get_hermes_home", lambda: home)
     monkeypatch.setattr(gateway_runtime, "ensure_gateway_runtime", lambda h, timeout=30, idle_exit=False:
                         SimpleNamespace(state="incompatible", endpoint=None, reason_code="runtime_protocol",
-                                        detail="the gateway belongs to another Hermes install; stop it there"))
+                                        detail="the gateway belongs to another Turing install; stop it there"))
     with pytest.raises(RuntimeError) as err:
         module.bootstrap(True)
     assert str(err.value).splitlines() == [
         "gateway incompatible: runtime_protocol",
-        "gateway incompatible: the gateway belongs to another Hermes install; stop it there"]
+        "gateway incompatible: the gateway belongs to another Turing install; stop it there"]
 
 
 def test_started_daemon_does_not_inherit_the_launch_time_kanban_board(monkeypatch, tmp_path):
@@ -177,7 +177,7 @@ def test_restart_wait_owner_is_attachable_on_start_and_recover(monkeypatch, tmp_
 def test_recover_starts_no_gateway_for_a_marked_profile_whose_directory_is_a_link(monkeypatch, tmp_path):
     """An open TUI runs this script again whenever its gateway is gone, and no command line refusal
     runs before it. A profile a plugin has taken over since is refused here, also when its directory is
-    a link that leads out of the Hermes root: the home is asked about as the environment names it."""
+    a link that leads out of the Turing root: the home is asked about as the environment names it."""
     import os
 
     from hermes_cli import profiles_run_elsewhere as pre

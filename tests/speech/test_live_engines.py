@@ -161,7 +161,7 @@ def test_every_engine_sends_the_shared_delegation_policy(keys, vendor, monkeypat
 @pytest.mark.parametrize("engine", _ENGINES)
 def test_every_engine_stays_conversational_while_hermes_works(keys, vendor, monkeypatch, engine):
     """Grok Bot / ChatGPT voice parity: a hand-off is acknowledged by restating the task, the voice
-    keeps answering side questions and status asks (from Hermes' progress notes, never invented),
+    keeps answering side questions and status asks (from Turing's progress notes, never invented),
     and steer/cancel are confirmed out loud. A "stay silent until the result" rule must not ship."""
     keys.available = {engine}
     _use_config(monkeypatch, {"voice_chat_mode": engine})
@@ -185,7 +185,7 @@ def test_every_engine_stays_conversational_while_hermes_works(keys, vendor, monk
 @pytest.mark.parametrize("engine", _ENGINES)
 def test_every_engine_speaks_as_one_assistant_and_never_reports_unfinished_work_as_done(
         keys, vendor, monkeypatch, engine):
-    """Live runs: Grok said "Steered it to draft the invite" and "Hermes corrected it", and
+    """Live runs: Grok said "Steered it to draft the invite" and "Turing corrected it", and
     "Done, throttle is now part of the table" from a progress note. Every engine is told to speak
     of the work in the first person without naming the mechanics, that a status note is never a
     result, and that a finished task is reported as done."""
@@ -259,7 +259,7 @@ def test_grok_mint_is_short_lived_and_the_socket_url_carries_the_model(keys, ven
 
 
 def test_grok_waits_out_a_comma_pause_before_answering(keys, vendor, monkeypatch):
-    # Rig: "Go to the Hermes Agent repo on GitHub, find ..." has a 0.53-0.68 s comma pause, and
+    # Rig: "Go to the Turing Agent repo on GitHub, find ..." has a 0.53-0.68 s comma pause, and
     # xAI's 200 ms server-VAD default answered into it ("I'll head to the."). A turn may not end in
     # under 650 ms of silence, nor wait past 1 s (every reply's latency pays it).
     keys.available = {"grok-live"}

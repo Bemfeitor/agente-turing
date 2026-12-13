@@ -20,13 +20,13 @@ def _fake_import(_hermes_home):
 def _fake_nous_flow(config):
     """The real flow logs in and saves provider ``nous`` with a Portal model."""
     from hermes_cli.config import save_config
-    config["model"] = {"provider": "nous", "default": "Hermes-4-405B"}
+    config["model"] = {"provider": "nous", "default": "Turing-4-405B"}
     save_config(config)
 
 
 @pytest.mark.parametrize("pick_portal, nous_runs, expected_model", [
     (False, 0, {"provider": "openrouter", "default": "anthropic/claude-sonnet-4.5"}),
-    (True, 1, {"provider": "nous", "default": "Hermes-4-405B"}),
+    (True, 1, {"provider": "nous", "default": "Turing-4-405B"}),
 ])
 def test_first_run_keeps_imported_model_unless_user_picks_another(pick_portal, nous_runs, expected_model):
     from hermes_cli.config import get_env_value, load_config
@@ -55,7 +55,7 @@ def test_first_run_keeps_imported_model_unless_user_picks_another(pick_portal, n
     assert {k: model.get(k) for k in expected_model} == expected_model
     assert get_env_value("OPENROUTER_API_KEY") == "sk-or-demo-not-a-real-key"
     # One question: the first row keeps the import; no terminal or messaging screens follow.
-    assert len(menus) == 1 and menus[0][0] == "How do you want to power Hermes?"
+    assert len(menus) == 1 and menus[0][0] == "How do you want to power Turing?"
     assert menus[0][1][0] == "Keep my imported model (OpenRouter · anthropic/claude-sonnet-4.5)"
     terminal.assert_not_called()
     gateway.assert_not_called()

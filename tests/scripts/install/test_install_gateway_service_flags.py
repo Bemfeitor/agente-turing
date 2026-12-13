@@ -1,4 +1,4 @@
-"""The background-service choice Hermes-Setup passes to install.sh and install.ps1.
+"""The background-service choice Turing-Setup passes to install.sh and install.ps1.
 
 install.sh: sources the installer with ``--manifest`` (definitions only) and runs one stage against
 a fake ``hermes`` that records its argv. install.ps1: runs ``-Stage gateway`` against a fake
@@ -67,7 +67,7 @@ def test_opt_in_installs_best_effort_even_non_interactive(tmp_path, flag):
 @pytest.mark.parametrize("hermes_exit, enabled", [(1, True), (0, False)])
 def test_opt_in_that_leaves_login_start_off_says_so_without_failing(tmp_path, hermes_exit, enabled):
     """A failed install, or one that exits 0 on a host with no login service, still finishes the
-    install, but the gateway frame's reason tells Hermes-Setup that login start is not on."""
+    install, but the gateway frame's reason tells Turing-Setup that login start is not on."""
     result, calls = _run_stage(tmp_path, "gateway", "--non-interactive", "--install-gateway-service",
                                hermes_exit=hermes_exit, enabled=enabled)
     assert result.returncode == 0, result.stderr

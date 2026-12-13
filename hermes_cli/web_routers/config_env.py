@@ -98,7 +98,7 @@ async def get_config_issues(profile: Optional[str] = None):
     """The startup config.yaml warnings (``print_config_warnings``) for clients that never see stderr.
 
     The gateway and classic CLI print these at launch; Desktop and the dashboard read them here so a
-    section Hermes ignores (a custom provider missing its URL, a bad timezone) is not silent there.
+    section Turing ignores (a custom provider missing its URL, a bad timezone) is not silent there.
     """
     from hermes_cli.config import validate_config_structure
 

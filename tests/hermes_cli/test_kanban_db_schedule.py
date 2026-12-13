@@ -250,7 +250,7 @@ def test_upgrade_backfill_reads_the_latest_park_on_text_event_ids(kanban_home):
 
 @pytest.mark.platforms("posix")
 def test_naive_deadline_uses_the_configured_hermes_timezone(kanban_home, monkeypatch):
-    """Workers see times in the configured Hermes zone (the one cron uses), so a
+    """Workers see times in the configured Turing zone (the one cron uses), so a
     naive deadline means that zone, not the host's."""
     import hermes_time
 

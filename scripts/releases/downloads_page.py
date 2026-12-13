@@ -38,8 +38,8 @@ _KIND_LABEL = {
     "msix": "MSIX",
     "AppImage": "AppImage",
 }
-_BUNDLED_SECTION_TITLE = "Hermes Desktop"
-_LIGHT_SECTION_TITLE = "Hermes Light (remote-only client)"
+_BUNDLED_SECTION_TITLE = "Turing Desktop"
+_LIGHT_SECTION_TITLE = "Turing Light (remote-only client)"
 VERIFIED_MSIXBUNDLE_LABEL = "MSIXBUNDLE (automatic updates)"
 WINDOWS_APPINSTALLER_ARCH_LABEL = "Universal (x64 + ARM64)"
 WINDOWS_APPINSTALLER_LABEL = "App Installer (automatic updates)"
@@ -261,7 +261,7 @@ def _page_intro(
         if not commit or not re.fullmatch(r"[0-9a-f]{40}", commit):
             raise ValueError("A commit build page needs its exact source commit")
         commit_url = f"https://github.com/{quote(repo, safe='/')}/commit/{commit}"
-        title = "Hermes Desktop commit build"
+        title = "Turing Desktop commit build"
         return title, [
             f"<h1>{html.escape(title)}</h1>",
             f"<p>Commit build <code>{html.escape(tag)}</code> of {_link(commit_url)}<code>{commit}</code></a>. "
@@ -285,20 +285,20 @@ def _page_intro(
             "actually staged in the bucket are listed.</p>"
         )
     if channel_page and not is_attempt and channel == "canary":
-        title = "Hermes Agent Canary — nightly preview builds"
+        title = "Turing Agent Canary — nightly preview builds"
         return title, [
             f"<h1>{html.escape(title)}</h1>",
-            "<p>Hermes Agent Canary installs side by side with Hermes Agent Stable as a separate app "
+            "<p>Turing Agent Canary installs side by side with Turing Agent Stable as a separate app "
             "and provides the <code>hermes-canary</code> CLI, without replacing your Stable installation.</p>",
-            '<p class="caution"><strong>Back up your Hermes home directory before switching:</strong> '
-            "Stable and Canary share the same Hermes home (<code>~/.hermes/</code> on macOS/Linux, "
+            '<p class="caution"><strong>Back up your Turing home directory before switching:</strong> '
+            "Stable and Canary share the same Turing home (<code>~/.hermes/</code> on macOS/Linux, "
             r"<code>%LOCALAPPDATA%\hermes\</code> on fresh Windows installs, "
             r"<code>%USERPROFILE%\.hermes\</code> on Windows installs still using the legacy directory, "
             "or <code>HERMES_HOME</code> if set) "
             "for sessions, config, and state. Reopening Stable restores the older app, not older data.</p>",
             release_line,
         ]
-    title = f"Hermes Desktop {channel} builds"
+    title = f"Turing Desktop {channel} builds"
     return title, [f"<h1>{html.escape(title)}</h1>", release_line]
 
 
@@ -464,7 +464,7 @@ def supersedes(existing_page: str | None, tag: str) -> bool:
 
 
 _DESKTOP_TBODY_RE = re.compile(
-    r"(<h2>Hermes Desktop</h2>(?:(?!<h2\b|</table>).)*?<tbody>)(.*?)(</tbody>)",
+    r"(<h2>Turing Desktop</h2>(?:(?!<h2\b|</table>).)*?<tbody>)(.*?)(</tbody>)",
     re.DOTALL,
 )
 
@@ -500,7 +500,7 @@ def _validated_linux_rows(
     ):
         return None
     sections = table_rows(assets)
-    if len(sections) != 1 or sections[0][0] != "Hermes Desktop":
+    if len(sections) != 1 or sections[0][0] != "Turing Desktop":
         return None
     return [
         (

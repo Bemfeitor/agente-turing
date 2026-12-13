@@ -167,7 +167,7 @@ try {
     $mock = Start-DesktopJourneyMock $Node $Assets $Work $env:HERMES_HOME $Proof
     # OLD launches against a feed that still names OLD. Windows asks App Installer to check the
     # feed on a package's first launch (the install does not count as a check), and App Installer
-    # 1.30 answers an update it finds there with its own blocking "Update Hermes Agent?" prompt,
+    # 1.30 answers an update it finds there with its own blocking "Update Turing Agent?" prompt,
     # so OLD's window never opened (release A/B, x64 runner). NEW is published after OLD's chat,
     # as a user with the app open meets a release; the UIA driver presses About's "Check for
     # updates", then the app's own update action.

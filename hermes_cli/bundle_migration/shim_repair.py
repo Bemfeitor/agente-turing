@@ -51,7 +51,7 @@ def bundled_cli_unavailable_reason(platform: str, shim: Path) -> str | None:
 
         full_name = package_full_name(sys.executable, os.environ)
         if not full_name:
-            return "this Python does not run from an installed Hermes package, so no bundled CLI alias can be proven"
+            return "this Python does not run from an installed Turing package, so no bundled CLI alias can be proven"
         try:
             alias_name = _alias_name()
         except (ImportError, AttributeError, RuntimeError, ValueError, OSError) as exc:

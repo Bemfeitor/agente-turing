@@ -115,7 +115,7 @@ class TestAdvertisedParameters:
         assert advertised["mode"]["enum"] == ["fast", "deep"]
 
     def test_value_past_an_advertised_limit_still_reaches_the_tool(self):
-        """Hermes's own handler cuts or refuses past a limit; the SDK must not refuse first."""
+        """Turing's own handler cuts or refuses past a limit; the SDK must not refuse first."""
         import asyncio
 
         from mcp.server import MCPServer
@@ -157,7 +157,7 @@ class TestModuleSurface:
 
 
     def test_every_exposed_tool_is_a_core_registered_tool(self):
-        """Each exposed name must dispatch through handle_function_call in a plain Hermes process:
+        """Each exposed name must dispatch through handle_function_call in a plain Turing process:
         a name only a plugin registers (the camofox plugin's browser_navigate & co.) is not core."""
         from tools import schemas as tool_schemas
         from agent.transports.hermes_tools_mcp_server import EXPOSED_TOOLS

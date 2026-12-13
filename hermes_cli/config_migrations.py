@@ -768,7 +768,7 @@ _RETIRED_TIRITH_KEYS = ("tirith_enabled", "tirith_path", "tirith_timeout", "tiri
 
 
 def _migrate_to_50(config: dict[str, Any], results: dict[str, Any], quiet: bool) -> None:
-    # 49 → 50: the bundled tirith scanner left Hermes. Nothing reads its keys now, so they are
+    # 49 → 50: the bundled tirith scanner left Turing. Nothing reads its keys now, so they are
     # dropped; nothing replaces them.
     security = config.get("security")
     if not isinstance(security, dict):
@@ -779,11 +779,11 @@ def _migrate_to_50(config: dict[str, Any], results: dict[str, Any], quiet: bool)
     for key in present:
         del security[key]
     _record(results, quiet, "removed security.tirith_* (scanner no longer bundled)",
-            "  ✓ Removed security.tirith_* — the tirith scanner is no longer bundled with Hermes.")
+            "  ✓ Removed security.tirith_* — the tirith scanner is no longer bundled with Turing.")
 
 
 #: The line cli-config.yaml.example seeded (9e6f34a76e24) into every installer/Docker config. Its
-#: trailing comment intact with the value is the only byte-level proof Hermes wrote a "5m": the
+#: trailing comment intact with the value is the only byte-level proof Turing wrote a "5m": the
 #: pre-c717be8ded71 migrations and pre-98488c4be49e save_config wrote the same bare value a user
 #: types to pin the tier, so a bare "5m" is kept.
 _TEMPLATE_CACHE_TTL_LINE = re.compile(
@@ -817,7 +817,7 @@ def _prompt_caching_child_lines(text: str) -> list[str]:
 
 def _migrate_to_54(config: dict[str, Any], results: dict[str, Any], quiet: bool) -> None:
     # 53 → 54: prompt_caching.cache_ttl defaults to "auto" (1h for human-paced sessions, 5m for
-    # machine-paced ones). A "5m" still on the template's seeded line is Hermes' copy, not a choice,
+    # machine-paced ones). A "5m" still on the template's seeded line is Turing's copy, not a choice,
     # and is dropped; any other "5m" may be the user's pin and stays (with a notice).
     section = config.get("prompt_caching")
     if not isinstance(section, dict) or section.get("cache_ttl") != "5m":
@@ -842,7 +842,7 @@ def _migrate_to_54(config: dict[str, Any], results: dict[str, Any], quiet: bool)
 
 
 def _migrate_to_55(config: dict[str, Any], results: dict[str, Any], quiet: bool) -> None:
-    # 54 → 55: the Hermes Labs platforms leaving core in this release (every LEFT_CORE row with left_at=55).
+    # 54 → 55: the Turing Labs platforms leaving core in this release (every LEFT_CORE row with left_at=55).
     # A home that ran one is recorded from its pre-v55 files, so its left-core row installs the plugin once; a
     # home from v55 on that sets one up is told the install command instead (Labs code is installed only when
     # asked). One step for all of them: each further Labs platform move adds its row here, not a new step.
@@ -863,7 +863,7 @@ _MOA_CODEX_REPLACEMENT = "gpt-6.1-sol"
 def _migrate_to_56(config: dict[str, Any], results: dict[str, Any], quiet: bool) -> None:
     # 55 → 56: the default MoA preset's Codex advisor was gpt-5.5, which Codex with ChatGPT sign-in
     # retired on 2026-10-14 (HTTP 400 on every fan-out). The MoA editors save the whole preset map,
-    # so Hermes' copy sits in config.yaml files where it reads as a choice. A Codex slot naming it is
+    # so Turing's copy sits in config.yaml files where it reads as a choice. A Codex slot naming it is
     # dead whoever wrote it, so it moves to OpenAI's named replacement; every other slot is kept.
     from hermes_cli.model_retirement import model_retirement
     from hermes_cli.moa_config import _reference_slots
@@ -1113,7 +1113,7 @@ MIGRATIONS: tuple[tuple[int, Callable[[dict[str, Any], dict[str, Any], bool], No
 #: ``_config_version`` is current-schema content that was never stamped (installers seed it from
 #: cli-config.yaml.example; targeted writers never stamp), so it gets only these: every other step
 #: decides by a value or an absence that, in such a file, is the user's own choice. v13 is left
-#: out: it clears OPENAI_MODEL from .env, a generic name Hermes never reads but the user's tools may.
+#: out: it clears OPENAI_MODEL from .env, a generic name Turing never reads but the user's tools may.
 #: v41 is left out too: it rewrites profile SOUL.md on a heading match, an artifact whose
 #: provenance the config stamp says nothing about. v56 is in: a retired model id is dead whoever
 #: wrote it. v58 is in: an unset voice_chat_mode in an existing file was chained voice, and keeping

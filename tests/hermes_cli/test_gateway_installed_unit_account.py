@@ -1,5 +1,5 @@
 """How the account of an installed system unit is read (``gateway_systemd_unit_text.unit_service_user``):
-systemd's line rules, the fail-closed cases, and the keys Hermes itself writes."""
+systemd's line rules, the fail-closed cases, and the keys Turing itself writes."""
 
 from __future__ import annotations
 
@@ -195,7 +195,7 @@ def _generated_root_unit(tmp_path, monkeypatch, extra: str = "") -> Path:
 
 # The last f98b5d00a49-era template (RestartMaxDelaySec=/RestartSteps=, no ExecStop=), without User=/Group=.
 _OLD_GENERATED_ROOT_UNIT = """[Unit]
-Description=Hermes Agent Gateway - Messaging Platform Integration
+Description=Turing Agent Gateway - Messaging Platform Integration
 After=network-online.target
 Wants=network-online.target
 StartLimitIntervalSec=0
@@ -229,7 +229,7 @@ WantedBy=multi-user.target
 
 def test_units_hermes_generates_without_user_keep_the_root_default(tmp_path, monkeypatch):
     """Upgrades keep working: a current generated unit (watchdog, bundled environment) and an old one
-    (RestartMaxDelaySec=/RestartSteps=) carry only keys Hermes writes, so no ``User=`` is still root."""
+    (RestartMaxDelaySec=/RestartSteps=) carry only keys Turing writes, so no ``User=`` is still root."""
     assert unit_text.installed_unit_account(_generated_root_unit(tmp_path, monkeypatch)) == "root"
     old = tmp_path / "old.service"
     old.write_text(_OLD_GENERATED_ROOT_UNIT, encoding="utf-8")
@@ -244,7 +244,7 @@ def test_units_hermes_generates_without_user_keep_the_root_default(tmp_path, mon
                               "hand-added-protect-system", "hand-added-groups"])
 def test_a_unit_without_user_carrying_keys_hermes_does_not_write_is_unknown(tmp_path, monkeypatch, extra):
     """systemd.exec(5): ``PrivateUsers=managed`` maps the unit's uid 0 to an allocated non-root host uid;
-    any key Hermes does not generate may change the identity in ways not modelled here: unknown."""
+    any key Turing does not generate may change the identity in ways not modelled here: unknown."""
     unit = _generated_root_unit(tmp_path, monkeypatch, extra)
 
     assert unit_text.unit_service_user(unit) == (False, None)

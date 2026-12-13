@@ -86,7 +86,7 @@ def test_chip_is_the_gateway_multiplier_never_computed_from_prices():
     }
     assert {m: usage_chip_label(m, pricing) for m in pricing} == {
         "cheap/m": "0.5×", "base/m": "1×", "big/m": "40×", "gift:free": "Free"}
-    # Same prices with no gateway multiplier: Hermes derives nothing (only Free stays).
+    # Same prices with no gateway multiplier: Turing derives nothing (only Free stays).
     bare = {m: {k: v for k, v in p.items() if k != "usage_multiplier"} for m, p in pricing.items()}
     assert {m: usage_chip_label(m, bare) for m in bare} == {"cheap/m": "", "base/m": "", "big/m": "", "gift:free": "Free"}
     # Free wins over any multiplier; unknown price is not a promise of free.
@@ -284,7 +284,7 @@ def test_month_row_only_when_the_server_lists_it():
 
 def test_picker_draws_whatever_allowances_the_server_lists():
     """A new allowance (a 5-hour window) shows with the server's label and stops every model when full,
-    with no Hermes release; the order is the server's."""
+    with no Turing release; the order is the server's."""
     usage = picker_usage_from_account(SimpleNamespace(
         logged_in=True, subscription=SimpleNamespace(plan="Window Plan"),
         usage_window=SimpleNamespace(gauges=[

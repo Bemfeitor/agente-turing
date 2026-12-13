@@ -50,7 +50,7 @@ def scoped_lock_conflict(existing: Optional[dict[str, Any]], resource_desc: str)
     owner_pid = existing.get("pid") if isinstance(existing, dict) else None
     pid_part = f" (PID {owner_pid})" if owner_pid else ""
     if scoped_lock_record_is_own_home(existing):
-        return (f"{resource_desc} is still held by another process of this Hermes home{pid_part}, "
+        return (f"{resource_desc} is still held by another process of this Turing home{pid_part}, "
                 "usually the previous gateway shutting down; retrying until it is released."), True
     owner_profile = _status.scoped_lock_owner_label(existing)  # machine-global lock: name WHICH gateway
     holder = f" by the '{owner_profile}' profile gateway{pid_part}" if owner_profile else pid_part

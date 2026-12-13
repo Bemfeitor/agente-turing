@@ -9,12 +9,12 @@ from hermes_constants import get_default_hermes_root
 # Dependency generations, downloaded tools, and partial transfers belong to this machine.
 PM_RUNTIME_ROOT_DIRS = frozenset({"installs", "tools", "cache"})
 
-# Owned by the host, not the agent, and only at the Hermes root: Hermes Cloud's recovery state (which the agent
+# Owned by the host, not the agent, and only at the Turing root: Turing Cloud's recovery state (which the agent
 # may not be able to read) and a volume's lost+found/. Backups and clone-all leave them out; imports skip them.
 HOST_MANAGED_ROOT_DIRS = frozenset({"portal-recovery", "lost+found"})
 
-# Frozen copies of provider plugins that Hermes processes import from (``providers.plugin_reload``), as path parts
-# relative to the Hermes root: one directory per process, live or left by a crash, rebuilt from ``plugins/``.
+# Frozen copies of provider plugins that Turing processes import from (``providers.plugin_reload``), as path parts
+# relative to the Turing root: one directory per process, live or left by a crash, rebuilt from ``plugins/``.
 PROVIDER_PLUGIN_SNAPSHOT_PARTS = ("runtime", "provider-plugins")
 
 
@@ -30,9 +30,9 @@ def provider_plugin_snapshot_dir(directory: str, names: Iterable[str], home: Pat
 
 # Bitwarden / 1Password secret-value caches and the Photon sidecar auth token, as POSIX paths relative to
 # a home. They sit at its top, where a sandbox can hide a file by path (a writable folder above a hidden
-# file can be renamed). Hermes regenerates them on use, so backups leave them out.
+# file can be renamed). Turing regenerates them on use, so backups leave them out.
 SECRET_CACHE_FILES = ("bws_cache.json", "bws_cache.enc.json", "op_cache.json", "photon-sidecar.json")
-# Where earlier releases kept the same files, in folders the agent can write. Hermes deletes a copy
+# Where earlier releases kept the same files, in folders the agent can write. Turing deletes a copy
 # there unread on first use.
 LEGACY_SECRET_CACHE_PATHS = (
     "cache/bws_cache.json", "cache/bws_cache.enc.json", "cache/op_cache.json", "runtime/photon-sidecar.json",
@@ -64,7 +64,7 @@ CREDENTIAL_STORE_DIRS = (
 # user may ask to edit them.
 HERMES_PROTECTED_SUBPATHS = (
     "state.db", "sessions", "browser-profile", "webapp", *CREDENTIAL_STORE_DIRS)
-# Hermes' own agent state, which a skill's required_credential_files may never mount into a sandbox:
+# Turing's own agent state, which a skill's required_credential_files may never mount into a sandbox:
 # skill metadata can be authored inside a remote sandbox and synced back, so honouring it would copy
 # history, config and memories out. A ``terminal.credential_files`` entry (operator config) still can.
 SKILL_UNMOUNTABLE_SUBPATHS = (
@@ -84,7 +84,7 @@ def profile_root_entry(parts: tuple[str, ...]) -> str | None:
 
 
 def is_proxy_token_path(parts: tuple[str, ...]) -> bool:
-    """True for a home-relative path inside the proxy token or its staging file, at the Hermes root
+    """True for a home-relative path inside the proxy token or its staging file, at the Turing root
     or a ``profiles/<name>/`` root; other ``.tmp`` names and same-named entries deeper in a tree are
     not matched. Case-folded like the profile credential paths: on a case-insensitive filesystem
     ``Profiles/work/PROXY_TOKEN`` IS the token."""
@@ -103,7 +103,7 @@ def _directory_identity(path: Path) -> tuple[int, int] | None:
 
 
 def _home_relative_by_identity(dest: Path, hermes_root: Path) -> tuple[str, ...] | None:
-    """Parts of ``dest`` below the Hermes home, found by the directory identity of ``dest``'s existing
+    """Parts of ``dest`` below the Turing home, found by the directory identity of ``dest``'s existing
     parents. On a case-insensitive POSIX volume ``resolve()`` may keep another spelling of the home,
     which reaches the same directory without being its textual ancestor. ``profiles/<name>`` needs
     no anchor of its own: the walk passes it on the way to the home, and the remainder is case-folded."""
@@ -118,7 +118,7 @@ def is_proxy_token_under(target: Path, hermes_root: Path) -> bool:
     """:func:`is_proxy_token_path` for an absolute destination: True when ``target`` lands on the
     proxy token (or inside it) under ``hermes_root``. Only the parent is resolved, so a link already
     at the token path still counts as the token. Ancestry is textual first, then by directory
-    identity; a path outside the Hermes root is never one. Resolution errors propagate."""
+    identity; a path outside the Turing root is never one. Resolution errors propagate."""
     dest = target.parent.resolve() / target.name
     try:
         parts: tuple[str, ...] | None = dest.relative_to(hermes_root.resolve()).parts

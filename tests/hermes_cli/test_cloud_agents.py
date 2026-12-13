@@ -1,5 +1,5 @@
 """``/api/cloud/agents*``: the Webapp and Desktop's provider account list, connect to and start
-the signed-in account's Hermes Cloud machines through this install's own Nous sign-in.
+the signed-in account's Turing Cloud machines through this install's own Nous sign-in.
 
 A real HTTP server stands in for Nous Portal; the routes, the token resolution and the HTTP client
 are the production ones.

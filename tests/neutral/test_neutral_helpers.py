@@ -136,14 +136,14 @@ _LONG_CAUSE = "RuntimeError: something else\nsecond line " + "y" * 400
     (None, False, f"P. {_UNSAVED} Run `hermes doctor` to check the storage location."),
     (None, True, f"P. {_UNSAVED} Run `hermes doctor` to check the storage location."),
     ("OperationalError: database is locked", False,
-     f"P: the session database is locked by another Hermes process. {_UNSAVED} Wait a moment and try again; if it persists, "
-     "stop the other Hermes process (`hermes gateway stop`)."),
+     f"P: the session database is locked by another Turing process. {_UNSAVED} Wait a moment and try again; if it persists, "
+     "stop the other Turing process (`hermes gateway stop`)."),
     ("OperationalError: database is locked", True,
-     f"P: the session database is locked by another Hermes process. {_UNSAVED} Wait a moment and try again; if it persists, "
-     "stop the other Hermes process (`hermes gateway stop`).\nDetails: OperationalError: database is locked"),
+     f"P: the session database is locked by another Turing process. {_UNSAVED} Wait a moment and try again; if it persists, "
+     "stop the other Turing process (`hermes gateway stop`).\nDetails: OperationalError: database is locked"),
     ("sqlite3.OperationalError: locking protocol", True,
      f"P: the session database could not be opened; it may be on a network or unsupported drive. {_UNSAVED} Move it to a "
-     "local disk (`hermes doctor` shows where it is), then start Hermes again.\nDetails: sqlite3.OperationalError: locking protocol"),
+     "local disk (`hermes doctor` shows where it is), then start Turing again.\nDetails: sqlite3.OperationalError: locking protocol"),
     ("OperationalError: disk I/O error", False,
      f"P: the session database file is read-only or not writable. {_UNSAVED} {_FIX} If the database lives on a network drive, "
      "move it to a local disk."),

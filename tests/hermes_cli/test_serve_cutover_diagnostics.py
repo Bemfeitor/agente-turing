@@ -1,4 +1,4 @@
-"""``hermes doctor`` / ``hermes status`` web-surface rows: Hermes Cloud stays quiet, ``dashboard.sessions:
+"""``hermes doctor`` / ``hermes status`` web-surface rows: Turing Cloud stays quiet, ``dashboard.sessions:
 legacy`` and a standalone serve/dashboard get a read-only next step, a plain gateway host stays clean, and
 nothing is written or started."""
 
@@ -44,7 +44,7 @@ def test_cloud_is_suppressed(host, monkeypatch, capsys):
     monkeypatch.setenv("HERMES_HOSTING", " Nous_Cloud ")
     host.mode, host.backends = "legacy", [_UNIT]
     out, finding = _doctor(capsys)
-    assert "Hermes Cloud manages the web surface" in out
+    assert "Turing Cloud manages the web surface" in out
     assert "legacy" not in out and "webapp" not in out and "⚠" not in out
     assert not finding.issues and not finding.manual_issues
     assert json.loads(json.dumps(serve_cutover.collect().to_dict())) == {

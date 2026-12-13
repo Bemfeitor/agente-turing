@@ -1,5 +1,5 @@
 #!/usr/bin/env -S bash -c 'exec "$BASH" "$(dirname "$0")/run-in-hermes-env" python3 "$0" "$@"'
-"""Hermes Agent release entrypoint.
+"""Turing Agent release entrypoint.
 
 Stable releases use the ``release``, ``publish``, and ``abandon`` subcommands.
 Canary, commit, and dynamic-channel operations retain their top-level flags.
@@ -315,7 +315,7 @@ def generate_changelog(commits, tag_name, semver, repo_url="https://github.com/N
     # Header
     now = datetime.now()
     date_str = now.strftime("%B %d, %Y")
-    lines.append(f"# Hermes Agent v{semver} ({tag_name})")
+    lines.append(f"# Turing Agent v{semver} ({tag_name})")
     lines.append("")
     lines.append(f"**Release Date:** {date_str}")
     lines.append("")
@@ -332,7 +332,7 @@ def generate_changelog(commits, tag_name, semver, repo_url="https://github.com/N
 
     if first_release:
         lines.append("> 🎉 **First official release!** This marks the beginning of regular weekly releases")
-        lines.append("> for Hermes Agent. See below for everything included in this initial release.")
+        lines.append("> for Turing Agent. See below for everything included in this initial release.")
         lines.append("")
 
     all_authors = set()
@@ -495,7 +495,7 @@ def _resume_canary(
         create = [
             "gh", "release", "create", tag, "--repo", repository,
             "--verify-tag", "--draft", "--prerelease",
-            "--title", f"Hermes Agent canary {tag}",
+            "--title", f"Turing Agent canary {tag}",
         ]
         # GitHub's generated notes cover every pull request since the last published release, unbounded.
         notes = None if notes_file else generate_changelog(
@@ -751,7 +751,7 @@ def _prune_old_commit_claims(args, push_remote: str) -> None:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Hermes Agent Release Tool")
+    parser = argparse.ArgumentParser(description="Turing Agent Release Tool")
     parser.add_argument("--canary", action="store_true",
                         help="Tag + publish a stable-core canary "
                              "(canary.<YYYYMMDDTHHMMSSZ>-v<stable>); retry an unpublished "

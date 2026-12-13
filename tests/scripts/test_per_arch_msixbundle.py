@@ -184,7 +184,7 @@ def test_downloads_page_prefers_single_arch_msixbundle_over_bare_msix_regardless
     assert assets["HermesBundled"][("win", "arm64")] == (
         "releases/tag/rc.1-v0.23.6/HermesBundled-0.23.6-win-arm64.msixbundle", "msixbundle",
     )
-    rows = dict(dp.table_rows(assets))["Hermes Desktop"]
+    rows = dict(dp.table_rows(assets))["Turing Desktop"]
     win_rows = [row for row in rows if row[0] == "Windows"]
     assert win_rows and all("MSIXBUNDLE" in row[2] and "manual" in row[2] for row in win_rows)
     assert not any("in-app" in row[2] for row in win_rows)

@@ -35,12 +35,12 @@ function Write-WaiterLog([string]$Message) {
   } catch {}
 }
 
-# Hermes has quit and its gateway was drained or stopped, but the update did not install: start the
+# Turing has quit and its gateway was drained or stopped, but the update did not install: start the
 # installed app again so its normal startup brings the gateway back (gateway ensure). Best effort.
 function Start-HermesAgain {
-  Write-WaiterLog 'the update did not install; starting Hermes again so its gateway returns'
+  Write-WaiterLog 'the update did not install; starting Turing again so its gateway returns'
   try { Start-Process "shell:AppsFolder\$($script:familyName)!$($script:appId)" }
-  catch { Write-WaiterLog ('could not start Hermes again: ' + ($_ | Out-String).Trim()) }
+  catch { Write-WaiterLog ('could not start Turing again: ' + ($_ | Out-String).Trim()) }
 }
 
 # The WinRT setup and the single registration call, kept apart from the retry policy below.
@@ -142,7 +142,7 @@ function Stop-CapturedProcess($Captured, [string]$Why) {
 
 # Windows replaces a package only once nothing runs from it: registering the new version fails with
 # ERROR_PACKAGES_IN_USE (0x80073D02, "Running apps: {...}") and App Installer cannot finish either.
-# Hermes has quit by now, but the local gateway it started runs from the payload inside this package
+# Turing has quit by now, but the local gateway it started runs from the payload inside this package
 # and outlives the app by design. The app asked that gateway to drain and exit (pause-for-update:
 # restart when idle), so a paused gateway gets its drain window to finish in-flight turns, cron runs
 # and messaging; anything else from the package gets a short grace. Only what still runs from the
@@ -231,7 +231,7 @@ try {
   catch { Write-WaiterLog ('could not release the old package: ' + ($_ | Out-String).Trim()) }
 
   if ($StagedPackageFullName) {
-    # Hermes has already quit: a registration that throws must still reach the descriptor fallback.
+    # Turing has already quit: a registration that throws must still reach the descriptor fallback.
     try { $registered = Register-StagedPackage $StagedPackageFullName }
     catch { Write-WaiterLog ('staged registration threw: ' + ($_ | Out-String).Trim()); $registered = $false }
     if (-not $registered) {

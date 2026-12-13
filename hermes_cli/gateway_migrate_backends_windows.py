@@ -1,7 +1,7 @@
 """Windows facts and changes for ``hermes gateway migrate --backends``: find the old backend, name what
 starts it, move it to the gateway (apply, rollback, ``--restore``), and the steps that move it by hand.
 
-Hermes never starts ``hermes dashboard`` / ``hermes serve`` at sign-in itself, so a Windows user who
+Turing never starts ``hermes dashboard`` / ``hermes serve`` at sign-in itself, so a Windows user who
 keeps one running made a Task Scheduler task (``At log on``) or put a shortcut/script in the Startup
 folder. The process scan has to work without ``wmic`` (Windows 11 24H2 and later ship without it):
 psutil reads the same command lines. The ``hermes.exe`` launcher runs the real backend as a child with
@@ -69,7 +69,7 @@ def process_rows() -> list[tuple[int, str]]:
 def hidden_listeners(roots: list[str], own_roots: Optional[list[str]] = None) -> list[dict]:
     """``{"pid", "exe", "host", "port", "session"}`` for each listening process whose command line this user
     cannot read (it runs as administrator or in another session, so the scan above never lists it) and whose
-    program file is inside one of *roots* (the Hermes install). Such a process may be an old backend: the plan
+    program file is inside one of *roots* (the Turing install). Such a process may be an old backend: the plan
     names it instead of reporting nothing to migrate."""
     import psutil
     found: dict[int, dict] = {}
@@ -99,7 +99,7 @@ def hidden_listeners(roots: list[str], own_roots: Optional[list[str]] = None) ->
             exe = proc.exe() or ""
         if not exe or not any(ntpath.normcase(exe).startswith(r) for r in norm):
             continue
-        # Hermes only when its program is under this installation's own root, not merely the shared Python.
+        # Turing only when its program is under this installation's own root, not merely the shared Python.
         hermes = any(ntpath.normcase(exe).startswith(r) for r in own)
         found[c.pid] = {"pid": c.pid, "exe": exe, "host": c.laddr.ip, "port": c.laddr.port,
                         "session": _session_of(c.pid), "hermes": hermes}
@@ -113,13 +113,13 @@ def hidden_listener_blocker(rows: list[dict]) -> Optional[str]:
     where = f"{r['host']}:{r['port']}"
     session = "an unreadable Windows session" if r["session"] is None else f"Windows session {r['session']}"
     if r.get("hermes"):
-        return (f"A Hermes process (pid {r['pid']}, {r['exe']}, {session}) listens on {where}, but "
+        return (f"A Turing process (pid {r['pid']}, {r['exe']}, {session}) listens on {where}, but "
                 f"this user cannot read its command line: it runs as administrator or in another session, so the "
                 f"move cannot tell what it is or stop it. If it is this home's old dashboard or serve, stop it from "
                 f"an administrator window (taskkill /PID {r['pid']} /T /F), start it again from the signed-in "
                 f"desktop without administrator rights, and re-run. Nothing changed.")
     return (f"An unidentified process (pid {r['pid']}, {r['exe']}, {session}) listens on {where}. It runs the "
-            f"Python that Hermes uses, but this user cannot read its command line (it runs as administrator or in "
+            f"Python that Turing uses, but this user cannot read its command line (it runs as administrator or in "
             f"another session), so the move cannot tell whether it is this home's old dashboard or serve. Find "
             f"out what it is from an administrator window; if it is the old backend, stop it there, start it "
             f"again from the signed-in desktop without administrator rights, and re-run. Nothing changed.")
@@ -607,7 +607,7 @@ def _hermes_command(home: Optional[str]) -> tuple[list[str], str]:
     from hermes_cli.gateway_migrate_backends_plan import hermes_command
     hermes = hermes_command(home, powershell=True)
     if hermes.startswith("$env:"):
-        return ["# these lines set HERMES_HOME for this Hermes root: run them in PowerShell, not Command Prompt"], hermes
+        return ["# these lines set HERMES_HOME for this Turing root: run them in PowerShell, not Command Prompt"], hermes
     return [], hermes
 
 
@@ -630,7 +630,7 @@ def manual_steps(old_host: Optional[str], old_port: Optional[int], item, *, env_
     gateway is installed, started or restarted (by what ``hermes gateway status`` says), so the gateway
     can bind the port; ``hermes webapp --status`` checks the result. *public_url*: ``(url, problem)``."""
     from hermes_cli.gateway_migrate_backends_plan import gateway_tail, public_url_steps
-    env = str(Path(home) / ".env") if home else "the Hermes .env file"
+    env = str(Path(home) / ".env") if home else "the Turing .env file"
     first, hermes = _hermes_command(home)
     steps = [*first, *([] if headless else [f"{hermes} webapp --build-only"]),
              f"{hermes} config set webapp.enabled true"]
@@ -749,20 +749,20 @@ def caller_refusal(caller: dict) -> Optional[str]:
     unfinished run): they would run under its token or in its session, else None."""
     if caller.get("elevated"):
         return ("This command runs as administrator: the gateway or old backend it started would run elevated, and "
-                "this user's Hermes apps could not reach it. Run it from a normal (not administrator) PowerShell "
+                "this user's Turing apps could not reach it. Run it from a normal (not administrator) PowerShell "
                 "window.")
     if caller.get("session") == 0:
         return ("This command runs in session 0 (an SSH login or a service), not in the signed-in Windows session: "
-                "the gateway or old backend it started would be out of reach of this user's Hermes apps. Run it "
+                "the gateway or old backend it started would be out of reach of this user's Turing apps. Run it "
                 "from the signed-in desktop.")
     return None
 
 
 STORE_BLOCKER = (
-    "This is a Microsoft Store (MSIX) install of Hermes. Windows lets only Hermes itself run the Python inside "
+    "This is a Microsoft Store (MSIX) install of Turing. Windows lets only Turing itself run the Python inside "
     "its package folder ({interpreter}), so a sign-in launcher (Task Scheduler or Startup folder) cannot start "
-    "the gateway (#154335): after the next sign-in the old address would answer nothing until Hermes Desktop is "
-    "opened. Keep the old backend for now, or move it with the steps below and start the gateway from Hermes "
+    "the gateway (#154335): after the next sign-in the old address would answer nothing until Turing Desktop is "
+    "opened. Keep the old backend for now, or move it with the steps below and start the gateway from Turing "
     "Desktop.")
 
 
@@ -1175,7 +1175,7 @@ def gateway_verb(verb: str) -> None:
     if verb in ("stop", "restart"):
         if (why := foreign_task(w._hermes_home())) is not None:  # w.stop() ends the task by its name
             raise RuntimeError(f"refusing to {verb} the gateway: its task {w.get_task_name()} {why} (it may "
-                               f"belong to another Hermes home)")
+                               f"belong to another Turing home)")
         w.stop()
         if not w._wait_for_gateway_absent(timeout_s=30.0):
             raise RuntimeError("the gateway was still running 30 s after it was asked to stop")

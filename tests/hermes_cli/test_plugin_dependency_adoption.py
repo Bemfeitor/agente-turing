@@ -3,7 +3,7 @@
 A platform plugin with new dependencies (Feishu: ``lark-oapi``) is installed into a NEW dependency
 generation: at gateway start (credentials present, plugin missing) or while the gateway runs (Desktop /
 dashboard save, ``hermes plugins install``). Activation is a boot decision, so the gateway that did or saw
-the install kept importing its boot generation: discovery logged "restart Hermes" and the adapter failed
+the install kept importing its boot generation: discovery logged "restart Turing" and the adapter failed
 with "lark-oapi is not installed" until somebody restarted it. PM already adopts a published generation
 in place when nothing this process imported would change (``pm.environments_adopt``); discovery and the
 platform dependency probe now use it. Real uv, offline wheels, temp HERMES_HOME.

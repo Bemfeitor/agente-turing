@@ -182,7 +182,7 @@ class ConfigIgnoredError(ConfigWriteError):
 
     def __init__(self) -> None:
         super().__init__("config.yaml is ignored in this run (--ignore-user-config, --safe-mode): "
-                         "start Hermes without it to change settings", code="config_ignored")
+                         "start Turing without it to change settings", code="config_ignored")
 
 
 def refuse_ignored_write() -> None:
@@ -442,7 +442,7 @@ def local_file_layer(config_path: PathLike) -> tuple[ConfigBackend, Path]:
 
     Only for callers that must see the bytes on disk: PM's dependency runtime publishes plugin
     selections to the local file and compare-and-swaps those bytes, uninstall's ownership
-    check asks whether this directory holds a Hermes config, and a root service command reads
+    check asks whether this directory holds a Turing config, and a root service command reads
     another account's home without that account's credentials. None of them carries the remote
     backend's client nor the plane credential. Everything else goes through :func:`_route`."""
     path = Path(config_path)

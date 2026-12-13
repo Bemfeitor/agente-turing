@@ -1,4 +1,4 @@
-"""Hermes Cloud machines: the gateway lists the machines of this install's own Nous login, auto-saves
+"""Turing Cloud machines: the gateway lists the machines of this install's own Nous login, auto-saves
 them into the shared gateway-connections store, and mints machine passes for relayed Cloud rows.
 
 A real HTTP server stands in for Nous Portal; the routes, the install login, the connections store
@@ -1132,7 +1132,7 @@ def test_a_second_machine_taking_a_released_auto_rows_url_is_not_deleted(gateway
 
 
 def test_a_cloud_machine_mints_each_pass_for_the_viewer_it_names_and_caches_it_for_that_viewer(gateway, portal):
-    """On a Hermes Cloud machine the pass is minted with the machine's own login, so each mint names
+    """On a Turing Cloud machine the pass is minted with the machine's own login, so each mint names
     the viewer (RFC 8693 ``actor_token``) and a pass minted for one viewer is never handed to another."""
     from hermes_cli import webapp_relay_target as relay
 

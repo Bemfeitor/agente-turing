@@ -32,7 +32,7 @@ def _ctx(name: str, default: str | None = "") -> contextvars.ContextVar:
 _approval_session_key: contextvars.ContextVar[str] = _ctx("approval_session_key")
 _approval_turn_id: contextvars.ContextVar[str] = _ctx("approval_turn_id")
 _approval_tool_call_id: contextvars.ContextVar[str] = _ctx("approval_tool_call_id")
-# Hermes session id (observability identity, distinct from the gateway routing session_key), forwarded to approval
+# Turing session id (observability identity, distinct from the gateway routing session_key), forwarded to approval
 # hooks so observer plugins attach marks to the REAL session scope — otherwise they fall back to a synthetic "default"
 # session whose scope never closes, so close-time exporters never ship them.
 _approval_session_id: contextvars.ContextVar[str] = _ctx("approval_session_id")
@@ -248,7 +248,7 @@ def _is_unattended_platform_approval_context() -> bool:
 _NOTIFIER_BLIND_APPROVAL_PLATFORMS = frozenset({"webhook", "msgraph_webhook"})
 
 
-# ``MessageEvent.turn_origin`` values: turns Hermes starts by itself, with no person's input and
+# ``MessageEvent.turn_origin`` values: turns Turing starts by itself, with no person's input and
 # nobody known to be waiting (#60056): a Kanban card's terminal event waking its subscriber, a
 # background process's notification, an async delegation's result. A prompt in that chat may have
 # no one to answer it, so the turn resolves from ``approvals.unattended_mode`` like a webhook turn.
@@ -260,12 +260,12 @@ _UNATTENDED_TURN_STARTERS = {"kanban_wake": "a Kanban notification",
 
 
 def _unattended_turn_starter() -> str | None:
-    """What started the running gateway turn when Hermes started it by itself, else None."""
+    """What started the running gateway turn when Turing started it by itself, else None."""
     return _UNATTENDED_TURN_STARTERS.get(bound_turn_origin())
 
 
 def _is_unattended_turn_approval_context() -> bool:
-    """True inside a gateway turn Hermes started by itself (a Kanban wake, a process or delegation result)."""
+    """True inside a gateway turn Turing started by itself (a Kanban wake, a process or delegation result)."""
     return _unattended_turn_starter() is not None
 
 
@@ -288,7 +288,7 @@ def _is_single_query_approval_context() -> bool:
 
 
 def _is_hermes_launched_single_query() -> bool:
-    """True when a Hermes turn, not a person, started this single-query run: its ``hermes chat -q`` ran
+    """True when a Turing turn, not a person, started this single-query run: its ``hermes chat -q`` ran
     under the terminal tool (a Kanban wake's command, a background process, a delegate) or it is a
     Kanban worker. A gateway-admitted turn reads the admission (``hermes_launched``, which the CLI sends
     from :mod:`agent.turn_lineage`); an in-process ``-q`` reads that lineage directly."""

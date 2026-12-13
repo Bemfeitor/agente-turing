@@ -1,6 +1,6 @@
 """Profile-declared provider key holders never reach a child or the snapshot (#147329).
 
-A custom endpoint's API key lives under a name that no registry can enumerate: Hermes mints it
+A custom endpoint's API key lives under a name that no registry can enumerate: Turing mints it
 itself (``custom_endpoint_key_env`` -> ``HERMES_CUSTOM_<SLUG>_API_KEY``), or the operator picks it
 in ``providers:`` / ``model:`` / ``fallback_providers:`` via ``key_env``. Both reached every terminal
 child and were written in plaintext into the persisted session snapshot, while built-in provider keys
@@ -31,11 +31,11 @@ def isolated_home(_isolated_child_env):  # health: allow F811 -- pytest fixture 
 
 SECRET = "sk-profi...14729"
 
-# Names Hermes mints per endpoint: two endpoints on one host get separate slots.
+# Names Turing mints per endpoint: two endpoints on one host get separate slots.
 MINTED = [custom_endpoint_key_env("my endpoint"), custom_endpoint_key_env("127.0.0.1:1234")]
 # Names an operator chose themselves — the half the minted-name shape cannot cover.
 DECLARED = ["THETA_PROXY_KEY", "CORP_LLM_TOKEN", "CAMEL_GW_KEY", "REF_GW_KEY"]
-# Operator vars that only resemble either form: not Hermes credentials, so they must pass.
+# Operator vars that only resemble either form: not Turing credentials, so they must pass.
 OPERATOR_VARS = ["HERMES_CUSTOM_BANNER", "MY_CUSTOM_API_KEY", "THETA_PROXY_URL", "CORP_TEAM_ID"]
 
 

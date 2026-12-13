@@ -22,7 +22,7 @@ from tests.hermes_cli import test_gateway_migrate_backends_windows as windows_te
 from tests.hermes_cli.test_gateway_migrate_backends_apply import _args
 from tests.hermes_cli.test_gateway_migrate_backends_windows import _EXE, WindowsHost, _dump, _moved, _task
 
-home = windows_tests.home  # the same Hermes home, standard root and fakes as the Windows apply tests
+home = windows_tests.home  # the same Turing home, standard root and fakes as the Windows apply tests
 _standard_root = windows_tests._standard_root
 
 _ROOT = r"C:\Users\u\AppData\Local\hermes\hermes-agent"
@@ -64,13 +64,13 @@ def system(tmp_path, monkeypatch):
     [_PY_NEW, "-I", _EXE, "dashboard", "--port", "9119", "--host", "0.0.0.0", "--no-open"],  # its options reordered
 ], ids=["inline-launcher", "reordered"])
 def test_a_relaunched_backend_is_tied_to_the_task_that_starts_it_at_sign_in(system, argv):
-    system["tasks"] = [_task(r"\Hermes Dashboard", _EXE, _TASK_ARGS)]
-    assert gw.supervisor(6248, list(argv)) == ("scheduled-task", "Hermes Dashboard", None)
+    system["tasks"] = [_task(r"\Turing Dashboard", _EXE, _TASK_ARGS)]
+    assert gw.supervisor(6248, list(argv)) == ("scheduled-task", "Turing Dashboard", None)
 
 
 def test_a_task_naming_no_address_starts_a_backend_on_the_default_address(system):
-    system["tasks"] = [_task(r"\Hermes Dashboard", _EXE, "dashboard --no-open")]
-    assert gw.supervisor(6248, _inline("dashboard")) == ("scheduled-task", "Hermes Dashboard", None)
+    system["tasks"] = [_task(r"\Turing Dashboard", _EXE, "dashboard --no-open")]
+    assert gw.supervisor(6248, _inline("dashboard")) == ("scheduled-task", "Turing Dashboard", None)
 
 
 @pytest.mark.parametrize("task", [
@@ -95,7 +95,7 @@ def test_two_tasks_that_start_the_relaunched_backend_are_printed_steps(system):
 
 
 def test_a_startup_entry_that_starts_the_relaunched_backend_is_its_supervisor(system):
-    entry = system["startup"] / "Hermes dashboard.cmd"
+    entry = system["startup"] / "Turing dashboard.cmd"
     entry.write_text(f'"{_EXE}" {_TASK_ARGS}\r\n')
     assert gw.supervisor(6248, list(_RELAUNCHED)) == ("startup-folder", entry.name, str(entry))
 
@@ -130,7 +130,7 @@ def test_a_task_list_that_cannot_be_read_does_not_pass_for_a_backend_started_by_
 
 
 def test_a_startup_entry_beside_an_unread_task_list_is_named_in_the_steps_and_left_alone(system, monkeypatch):
-    entry = system["startup"] / "Hermes dashboard.cmd"
+    entry = system["startup"] / "Turing dashboard.cmd"
     entry.write_text(f'"{_EXE}" {_TASK_ARGS}\r\n')
     _answers(monkeypatch, (1, "", "ERROR: Access is denied."))
     sup, unit, path = gw.supervisor(6248, list(_RELAUNCHED))
@@ -147,8 +147,8 @@ def test_a_startup_entry_beside_an_unread_task_list_is_named_in_the_steps_and_le
     ([_task(r"\Other port", _EXE, "dashboard --no-open --host 0.0.0.0 --port 9200"), _BROKEN],
      [(5128, "python.exe")], ("unknown", None, None)),
     # one task is known to start it, but the unread one may start it too: which to disable is not proven
-    ([_task(r"\Hermes Dashboard", _EXE, _TASK_ARGS), _BROKEN], [(5128, "python.exe")], ("unknown", None, None)),
-    ([_task(r"\Hermes Dashboard", _EXE, _TASK_ARGS), _BROKEN], [(700, "svchost.exe")],
+    ([_task(r"\Turing Dashboard", _EXE, _TASK_ARGS), _BROKEN], [(5128, "python.exe")], ("unknown", None, None)),
+    ([_task(r"\Turing Dashboard", _EXE, _TASK_ARGS), _BROKEN], [(700, "svchost.exe")],
      ("scheduled-task", None, None)),
 ], ids=["only-unread", "unread-beside-another", "unread-beside-its-task", "started-by-task-scheduler"])
 def test_a_task_whose_definition_cannot_be_read_may_be_the_one_that_starts_the_backend(system, monkeypatch, tasks,
@@ -160,23 +160,23 @@ def test_a_task_whose_definition_cannot_be_read_may_be_the_one_that_starts_the_b
 
 def test_a_task_list_cut_short_does_not_pass_for_a_backend_started_by_hand(system, monkeypatch):
     dump = _dump(_task(r"\Other port", _EXE, "dashboard --no-open --host 0.0.0.0 --port 9200"),
-                 _task(r"\Hermes Dashboard", _EXE, _TASK_ARGS))
+                 _task(r"\Turing Dashboard", _EXE, _TASK_ARGS))
     _answers(monkeypatch, (0, dump[:dump.rindex("<Command>")], ""))
     assert gw.supervisor(6248, list(_RELAUNCHED)) == ("unknown", None, None)
 
 
 _OTHER = _task(r"\\Other", "notepad.exe", "")
-_ITS_TASK = _task(r"\\Hermes Dashboard", _EXE, _TASK_ARGS)
+_ITS_TASK = _task(r"\\Turing Dashboard", _EXE, _TASK_ARGS)
 _WHOLE = _dump(_OTHER, _ITS_TASK)
 
 
 @pytest.mark.parametrize("dump", [
     _WHOLE[:_WHOLE.index(_ITS_TASK)],  # every task it shows is complete, but </Tasks> never came
     _WHOLE[:_WHOLE.index(_ITS_TASK) + 12],  # cut inside the next task's name
-    _dump(_OTHER, "\r\n<!-- \\Hermes Dashboard -->\r\n"),  # a name with no definition after it
-    _dump(_OTHER) + "<!-- \\Hermes",  # text after the closing </Tasks>
-    _OTHER + "\r\n<!-- \\Hermes",  # no wrapper: the next task's name is cut
-    _OTHER + "\r\n<!-- \\Hermes Dashboard -->\r\n",
+    _dump(_OTHER, "\r\n<!-- \\Turing Dashboard -->\r\n"),  # a name with no definition after it
+    _dump(_OTHER) + "<!-- \\Turing",  # text after the closing </Tasks>
+    _OTHER + "\r\n<!-- \\Turing",  # no wrapper: the next task's name is cut
+    _OTHER + "\r\n<!-- \\Turing Dashboard -->\r\n",
     _OTHER + _ITS_TASK[:_ITS_TASK.index("<Settings>")],
 ], ids=["between-tasks", "in-the-next-name", "name-without-a-task", "after-the-end", "bare-in-the-next-name",
         "bare-name-without-a-task", "bare-unclosed-task"])
@@ -194,10 +194,10 @@ def test_a_task_list_cut_after_a_whole_task_does_not_pass_for_a_backend_started_
     ("\r\n<Tasks>\r\n</Tasks>\r\n", []),
     ("<Tasks/>", []),
     ("", []),
-    (_WHOLE, [("Hermes Dashboard", True)]),
-    ("\ufeff" + _WHOLE, [("Hermes Dashboard", True)]),
-    (_OTHER + _ITS_TASK, [("Hermes Dashboard", True)]),  # named documents one after another, no wrapper
-    ("\ufeff" + _OTHER + _ITS_TASK, [("Hermes Dashboard", True)]),
+    (_WHOLE, [("Turing Dashboard", True)]),
+    ("\ufeff" + _WHOLE, [("Turing Dashboard", True)]),
+    (_OTHER + _ITS_TASK, [("Turing Dashboard", True)]),  # named documents one after another, no wrapper
+    ("\ufeff" + _OTHER + _ITS_TASK, [("Turing Dashboard", True)]),
 ], ids=["no-tasks", "no-tasks-spaced", "no-tasks-self-closed", "empty", "wrapped", "wrapped-bom", "bare", "bare-bom"])
 def test_a_whole_task_list_is_read_with_nothing_left_unread(dump, tasks):
     unread: list[str] = []
@@ -214,7 +214,7 @@ def _writable(cls):
 def test_the_relaunched_backends_task_is_disabled_by_the_move_and_put_back_by_restore(home, system, capsys):
     """The 1b run end to end: the task is disabled with the move (not left to start the old dashboard beside
     the gateway at sign-in), recorded, re-enabled and run again by --restore."""
-    system["tasks"] = [_task(r"\Hermes Dashboard", _EXE, _TASK_ARGS)]
+    system["tasks"] = [_task(r"\Turing Dashboard", _EXE, _TASK_ARGS)]
     sup, unit, path = gw.supervisor(6248, list(_RELAUNCHED))
     host = _writable(WindowsHost)(home)
     host.backends = lambda: [BackendItem(supervisor=sup, running=True, pid=4242, argv=list(_RELAUNCHED), unit=unit,
@@ -225,8 +225,8 @@ def test_the_relaunched_backends_task_is_disabled_by_the_move_and_put_back_by_re
     assert code == engine.EXIT_OK, out
     assert host.calls[2:] == ["install_gateway", "old_stop", "old_disable", "gateway_start"]
     rec = json.loads((home / "backend_migration.json").read_text())["old_backend"]
-    assert (rec["supervisor"], rec["unit"], rec["unit_file_state"]) == ("scheduled-task", "Hermes Dashboard", "enabled")
-    assert "its task Hermes Dashboard disabled" in out
+    assert (rec["supervisor"], rec["unit"], rec["unit_file_state"]) == ("scheduled-task", "Turing Dashboard", "enabled")
+    assert "its task Turing Dashboard disabled" in out
 
     assert engine.cmd_restore(host, _args(apply=False, restore=True)) == engine.EXIT_OK
     assert host.calls[-2:] == ["old_enable", "old_start"]
@@ -246,24 +246,24 @@ _BY_HAND = [_EXE, "dashboard", "--no-open"]  # typed in a terminal: the default 
     "dashboard --no-open password",
 ], ids=lambda a: a.replace(" ", "_"))
 def test_a_task_that_exits_without_serving_does_not_start_a_hand_started_backend(system, arguments):
-    system["tasks"] = [_task(r"\Hermes status", _EXE, arguments)]
+    system["tasks"] = [_task(r"\Turing status", _EXE, arguments)]
     assert gw.supervisor(6248, list(_BY_HAND)) == ("manual", None, None)
     assert gw.tasks_running(_dump(*system["tasks"]), [_EXE, *arguments.split()]) == []  # nor a process spelled alike
 
 
 def test_a_serve_task_that_exits_without_serving_does_not_start_a_hand_started_serve(system):
-    system["tasks"] = [_task(r"\Hermes serve status", _EXE, "serve --status")]
+    system["tasks"] = [_task(r"\Turing serve status", _EXE, "serve --status")]
     assert gw.supervisor(6248, [_EXE, "serve"]) == ("manual", None, None)
 
 
 def test_the_task_that_serves_is_the_starter_beside_one_that_only_reports(system):
-    system["tasks"] = [_task(r"\Hermes status", _EXE, "dashboard --status"),
-                       _task(r"\Hermes Dashboard", _EXE, "dashboard --no-open --port 9119")]
-    assert gw.supervisor(6248, list(_BY_HAND)) == ("scheduled-task", "Hermes Dashboard", None)
+    system["tasks"] = [_task(r"\Turing status", _EXE, "dashboard --status"),
+                       _task(r"\Turing Dashboard", _EXE, "dashboard --no-open --port 9119")]
+    assert gw.supervisor(6248, list(_BY_HAND)) == ("scheduled-task", "Turing Dashboard", None)
 
 
 def test_a_startup_entry_that_exits_without_serving_does_not_start_a_hand_started_backend(system):
-    (system["startup"] / "Hermes status.cmd").write_text(f'"{_EXE}" dashboard --status\r\n')
+    (system["startup"] / "Turing status.cmd").write_text(f'"{_EXE}" dashboard --status\r\n')
     assert gw.supervisor(6248, list(_BY_HAND)) == ("manual", None, None)
 
 
@@ -271,7 +271,7 @@ def test_a_hand_started_backend_beside_a_status_task_is_moved_and_the_task_left_
                                                                                       monkeypatch):
     """The move records the backend as started by hand, so no task is disabled, and undoing it starts the
     backend again from its recorded command instead of running the task that only reports."""
-    system["tasks"] = [_task(r"\Hermes status", _EXE, "dashboard --status")]
+    system["tasks"] = [_task(r"\Turing status", _EXE, "dashboard --status")]
     sup, unit, path = gw.supervisor(6248, list(_BY_HAND))
     host = _writable(WindowsHost)(home)
     host.backends = lambda: [BackendItem(supervisor=sup, running=True, pid=4242, argv=list(_BY_HAND), unit=unit,
@@ -337,8 +337,8 @@ def test_a_script_with_a_line_that_serves_and_a_line_that_reports_is_the_starter
     "serve --open-profile register",
 ], ids=lambda a: a.replace(" ", "_"))
 def test_an_options_value_is_not_read_as_an_option_or_a_sub_action(system, arguments):
-    system["tasks"] = [_task(r"\Hermes Dashboard", _EXE, arguments)]
-    assert gw.supervisor(6248, [_EXE, *arguments.split()]) == ("scheduled-task", "Hermes Dashboard", None)
+    system["tasks"] = [_task(r"\Turing Dashboard", _EXE, arguments)]
+    assert gw.supervisor(6248, [_EXE, *arguments.split()]) == ("scheduled-task", "Turing Dashboard", None)
     assert not gw._exits_without_serving(arguments.split())
 
 
@@ -462,10 +462,10 @@ def test_windows_headless_serve_skips_bundle_build_and_html_verification(home, s
 
 
 def test_windows_relaunched_serve_matches_its_scheduled_task(system):
-    system["tasks"] = [_task(r"\Hermes Serve", _EXE, _SERVE_ARGS)]
-    assert gw.supervisor(6248, list(_SERVE_INLINE)) == ("scheduled-task", "Hermes Serve", None)
+    system["tasks"] = [_task(r"\Turing Serve", _EXE, _SERVE_ARGS)]
+    assert gw.supervisor(6248, list(_SERVE_INLINE)) == ("scheduled-task", "Turing Serve", None)
     assert gw.supervisor(6248, [_PY_NEW, "-I", _EXE, "serve", "--port", "9119", "--host", "0.0.0.0", "--no-open"]) == (
-        "scheduled-task", "Hermes Serve", None,
+        "scheduled-task", "Turing Serve", None,
     )
 
 
@@ -516,11 +516,11 @@ def test_a_startup_script_in_any_launcher_encoding_is_the_backends_starter(syste
 
 @pytest.mark.parametrize("encoding", ["utf-16-le-bom", "utf-16-be-bom"])
 def test_a_utf16_startup_script_beside_the_task_keeps_the_printed_steps(system, encoding):
-    system["tasks"] = [_task(r"\Hermes Dashboard", _EXE, _TASK_ARGS)]
+    system["tasks"] = [_task(r"\Turing Dashboard", _EXE, _TASK_ARGS)]
     entry = system["startup"] / "dash.vbs"
     entry.write_bytes(_ENCODINGS[encoding](_VBS))
     sup, unit, path = gw.supervisor(6248, list(_RELAUNCHED))
-    assert (sup, unit, path) == ("scheduled-task", "Hermes Dashboard", str(entry))
+    assert (sup, unit, path) == ("scheduled-task", "Turing Dashboard", str(entry))
     assert _starter_drive(_RELAUNCHED, supervisor=sup, unit=unit, unit_path=path)[0] == "windows"
 
 
@@ -554,7 +554,7 @@ def test_a_startup_starter_that_cannot_be_read_refuses_the_automatic_move(system
         entry = system["startup"] / "dash.vbs"
     make(entry)
     if supervisor == "task":
-        system["tasks"] = [_task(r"\Hermes Dashboard", _EXE, _TASK_ARGS)]
+        system["tasks"] = [_task(r"\Turing Dashboard", _EXE, _TASK_ARGS)]
     try:
         sup, unit, path = gw.supervisor(6248, list(_RELAUNCHED))
         assert sup == ("scheduled-task" if supervisor == "task" else "manual") and path is None

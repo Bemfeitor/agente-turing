@@ -92,10 +92,10 @@ const DEV_TICKET_TTL_MS = 60_000;
 // history), exchanges it once, and leaves the token where launch-session.ts reads it.
 const DEV_LAUNCH_PAGE =
   '<!doctype html><meta charset="utf-8"><meta name="referrer" content="no-referrer">' +
-  '<title>Opening Hermes</title><p id="status">Opening Hermes…</p><script>' +
+  '<title>Opening Turing</title><p id="status">Opening Turing…</p><script>' +
   "const ticket=new URLSearchParams(location.hash.slice(1)).get('ticket')||'';" +
   "history.replaceState(null,'',location.pathname);" +
-  `fetch(${JSON.stringify(DEV_SESSION_PATH)},{method:'POST',headers:{'X-Hermes-Dev-Ticket':ticket}})` +
+  `fetch(${JSON.stringify(DEV_SESSION_PATH)},{method:'POST',headers:{'X-Turing-Dev-Ticket':ticket}})` +
   ".then(r=>r.ok?r.json():Promise.reject()).then(({token})=>{" +
   "sessionStorage.setItem('hermes.webapp.session.v1:'+JSON.stringify([location.origin,'']),token);" +
   "location.replace('/');}).catch(()=>{document.getElementById('status').textContent=" +

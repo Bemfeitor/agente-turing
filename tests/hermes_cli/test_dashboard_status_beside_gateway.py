@@ -54,7 +54,7 @@ def test_status_beside_the_gateway_leaves_itself_out_and_names_the_gateway(tmp_p
     assert code == 0, out
     assert f"PID {pid} " not in out, out
     assert "--status" not in out, out
-    assert "The Hermes gateway" in out and "serves the Webapp for this profile at" in out, out
+    assert "The Turing gateway" in out and "serves the Webapp for this profile at" in out, out
     assert f":{gateway.port}" in out, out
 
 
@@ -116,7 +116,7 @@ def test_a_real_old_backend_is_listed_as_before_and_no_gateway_is_mentioned(old_
     assert "hermes dashboard/serve process(es) running:" in out, out
     assert _lists(out, backend_pid, port), out
     assert f"PID {pid} " not in out, out
-    assert not any(line.startswith("The Hermes gateway") for line in out.splitlines()), out
+    assert not any(line.startswith("The Turing gateway") for line in out.splitlines()), out
 
 
 def test_status_naming_the_old_backends_port_lists_the_backend_and_not_itself(old_backend):
@@ -127,7 +127,7 @@ def test_status_naming_the_old_backends_port_lists_the_backend_and_not_itself(ol
     assert code == 0, out
     assert _lists(out, backend_pid, port), out
     assert f"PID {pid} " not in out, out
-    assert not any(line.startswith("The Hermes gateway") for line in out.splitlines()), out
+    assert not any(line.startswith("The Turing gateway") for line in out.splitlines()), out
 
 
 def test_status_naming_a_listed_backends_port_never_asks_this_homes_gateway(tmp_path):
@@ -144,7 +144,7 @@ def test_status_naming_a_listed_backends_port_never_asks_this_homes_gateway(tmp_
     out = proc.stdout
     assert proc.returncode == 0, out
     assert _lists(out, backend_pid, port), out
-    assert not any(line.startswith("The Hermes gateway") for line in out.splitlines()), out
+    assert not any(line.startswith("The Turing gateway") for line in out.splitlines()), out
     assert control not in unix_connects(log)
 
 
@@ -164,7 +164,7 @@ def test_a_backend_on_another_address_of_the_port_does_not_hide_the_gateway_the_
     assert code == 0, out
     assert _lists_at(out, backend_pid, gateway.port), out
     assert f"PID {pid} " not in out, out
-    assert any(line.startswith("The Hermes gateway") and f":{gateway.port}" in line for line in out.splitlines()), out
+    assert any(line.startswith("The Turing gateway") and f":{gateway.port}" in line for line in out.splitlines()), out
 
 
 def test_status_names_the_gateway_at_the_address_its_probe_connected_to(tmp_path):
@@ -180,7 +180,7 @@ def test_status_names_the_gateway_at_the_address_its_probe_connected_to(tmp_path
         pid, code, out = _status(gateway.env, "--host", "ip6-localhost", "--port", str(gateway.port))
     assert code == 0, out
     assert f"PID {pid} " not in out, out
-    assert any(line.startswith("The Hermes gateway") for line in out.splitlines()), out
+    assert any(line.startswith("The Turing gateway") for line in out.splitlines()), out
 
 
 def test_a_process_with_no_listener_is_still_listed_but_does_not_hide_the_gateway(tmp_path):
@@ -202,7 +202,7 @@ def test_a_process_with_no_listener_is_still_listed_but_does_not_hide_the_gatewa
     assert code == 0, out
     assert f"PID {pid} " not in out, out
     assert any(line.startswith(f"    PID {stuck.pid} [serve]: ") for line in out.splitlines()), out
-    assert any(line.startswith("The Hermes gateway") for line in out.splitlines()), out
+    assert any(line.startswith("The Turing gateway") for line in out.splitlines()), out
 
 
 def test_a_backend_listening_on_another_address_of_the_same_port_does_not_hide_the_gateway(tmp_path):
@@ -237,7 +237,7 @@ def test_a_backend_listening_on_another_address_of_the_same_port_does_not_hide_t
     assert code == 0, out
     assert f"PID {pid} " not in out, out
     assert _lists(out, other.pid, gateway.port), out
-    assert any(line.startswith("The Hermes gateway") and f":{gateway.port}" in line for line in out.splitlines()), out
+    assert any(line.startswith("The Turing gateway") and f":{gateway.port}" in line for line in out.splitlines()), out
 
 
 def _exec_status(tmp_path, env: dict, *argv: str) -> tuple[int, int, str]:
@@ -255,7 +255,7 @@ def _exec_status(tmp_path, env: dict, *argv: str) -> tuple[int, int, str]:
 
 
 def _names_gateway(out: str, port: int) -> bool:
-    return any(line.startswith("The Hermes gateway") and f":{port}" in line for line in out.splitlines())
+    return any(line.startswith("The Turing gateway") and f":{port}" in line for line in out.splitlines())
 
 
 def test_status_through_an_exec_launcher_names_the_gateway(tmp_path):

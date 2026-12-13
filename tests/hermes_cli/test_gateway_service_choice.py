@@ -298,7 +298,7 @@ def test_service_status_reports_store_alias_unavailable_on_windows(supervisor, m
 
     monkeypatch.setattr(gateway, "_service_backend", lambda **kw: "windows")
     monkeypatch.setattr(gateway, "_is_service_installed", lambda: False)
-    monkeypatch.setattr(gateway_windows_store, "_python", lambda: r"C:\Program Files\WindowsApps\Nous.Hermes\python.exe")
+    monkeypatch.setattr(gateway_windows_store, "_python", lambda: r"C:\Program Files\WindowsApps\Nous.Turing\python.exe")
     monkeypatch.setattr(gateway_windows_store, "is_packaged_program", lambda _p: True)
     def _alias_off(_p):
         raise gateway_windows_store.AliasUnavailable("alias is turned off")
@@ -473,7 +473,7 @@ def test_launchd_startup_off_then_on_keeps_the_live_gateway(tmp_path, monkeypatc
 @pytest.mark.platforms("posix")
 @pytest.mark.parametrize("opt_in", [False, True])
 def test_launchd_reinstall_leaves_a_disabled_label_alone_unless_login_start_is_asked(tmp_path, monkeypatch, opt_in):
-    """A plain reinstall or repair (setup, wizard, migrate) keeps a label disabled outside Hermes
+    """A plain reinstall or repair (setup, wizard, migrate) keeps a label disabled outside Turing
     disabled; only the explicit ``--start-on-login`` opt-in runs ``launchctl enable``."""
     import subprocess
 
@@ -770,7 +770,7 @@ def test_windows_store_alias_enabled_with_stale_launcher_stays_available(monkeyp
     monkeypatch.setattr("hermes_cli.config.is_managed", lambda: False)
     monkeypatch.setattr(gateway, "_service_mgmt_blocked", lambda: False)
     monkeypatch.setattr(gateway, "_service_backend", lambda: "windows")
-    monkeypatch.setattr(store, "_python", lambda: r"C:\Program Files\WindowsApps\Nous.Hermes\python.exe")
+    monkeypatch.setattr(store, "_python", lambda: r"C:\Program Files\WindowsApps\Nous.Turing\python.exe")
     monkeypatch.setattr(store, "is_packaged_program", lambda _p: True)
 
     monkeypatch.setattr(store, "logon_program", lambda _p: r"C:\Users\u\AppData\Local\Microsoft\WindowsApps\hermes.exe")

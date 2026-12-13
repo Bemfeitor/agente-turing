@@ -37,7 +37,7 @@ def test_only_supported_catalog_platforms_are_offered_not_labs_or_community(fixt
     from hermes_cli.catalog_platform_listing import available_catalog_platforms, install_catalog_platform
 
     rows = {row.name: row for row in available_catalog_platforms(provided=())}
-    # Hermes Labs, community and non-platform entries are not setup picks: the plugin browser has them.
+    # Turing Labs, community and non-platform entries are not setup picks: the plugin browser has them.
     assert set(rows) == {"chatone", "chattwo"}
     assert rows["chatone"].badge == "official" and rows["chattwo"].badge == "verified"
     assert rows["chatone"].install_command == "hermes plugins install chatone"
@@ -170,7 +170,7 @@ def test_catalog_platform_installed_by_another_process_is_not_offered_and_instal
 
 
 def test_an_installed_labs_platform_keeps_its_channel_card(fixture_catalog):
-    # A home that already has a Hermes Labs platform (installed by hand or by the left-core migration)
+    # A home that already has a Turing Labs platform (installed by hand or by the left-core migration)
     # configures it like any other: only the not-installed offer leaves out Labs.
     from hermes_cli.catalog_platform_listing import available_catalog_platforms
     from hermes_cli.web_server_messaging import _messaging_platform_catalog
