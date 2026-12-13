@@ -9,7 +9,7 @@
 'use strict'
 
 const variants = {
-  '': { display: 'Turing', kebab: 'hermes', pascal: 'Turing's },
+  '': { display: 'Turing', kebab: 'hermes', pascal: 'Turing' },
   light: {
     display: 'Turing Light',
     kebab: 'hermes-light',

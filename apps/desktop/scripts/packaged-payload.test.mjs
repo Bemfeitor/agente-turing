@@ -47,7 +47,7 @@ function packContext(platform = 'linux') {
   const packager = platform === 'darwin'
     ? Object.assign(Object.create(PlatformPackager.prototype), {
       platform: Platform.MAC,
-      appInfo: { productFilename: 'Turing's },
+      appInfo: { productFilename: 'Turing' },
       info: { framework: { distMacOsAppName: 'Electron.app' }, config, projectDir }
     })
     : { config, projectDir }

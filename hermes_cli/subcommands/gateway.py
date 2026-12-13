@@ -161,7 +161,7 @@ def build_gateway_parser(
     attach_mode = gateway_attach.add_mutually_exclusive_group()
     _flag(attach_mode, "--start", help="Start the gateway when none serves this profile")
     _flag(attach_mode, "--recover",
-        help="Discover first; start (or replace an older Turing's) gateway only when it is not ready")
+        help="Discover first; start (or replace an older Turing') gateway only when it is not ready")
     gateway_attach.add_argument("--timeout", default="60",
                                 help="Start deadline in seconds for --start/--recover (default: 60)")
     gateway_attach.set_defaults(func=cmd_gateway_attach)

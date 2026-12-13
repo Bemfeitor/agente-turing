@@ -102,7 +102,7 @@ describe('isInstallerSourceShortcut', () => {
 
     expect(isInstallerSourceShortcut(stamped, ROOT, ENV)).toBe(true)
     expect(isInstallerSourceShortcut({ ...stamped, appUserModelId: 'com.example.custom' }, ROOT, ENV)).toBe(false)
-    expect(isInstallerSourceShortcut({ ...stamped, description: 'My Turing's }, ROOT, ENV)).toBe(false)
+    expect(isInstallerSourceShortcut({ ...stamped, description: 'My Turing' }, ROOT, ENV)).toBe(false)
     expect(isInstallerSourceShortcut({ ...stamped, args: '--profile work' }, ROOT, ENV)).toBe(false)
     expect(isInstallerSourceShortcut({ ...stamped, target: 'D:\\dev\\hermes-agent\\apps\\desktop\\release\\win-unpacked\\Turing.exe' }, ROOT, ENV)).toBe(false)
   })
@@ -110,7 +110,7 @@ describe('isInstallerSourceShortcut', () => {
   it('rejects custom arguments, other checkouts, foreign descriptions and AUMIDs', () => {
     expect(isInstallerSourceShortcut({ ...desktopShortcut(), args: '--profile work' }, ROOT, ENV)).toBe(false)
     expect(isInstallerSourceShortcut({ ...desktopShortcut(), target: 'D:\\dev\\hermes-agent\\apps\\desktop\\release\\win-unpacked\\Turing.exe' }, ROOT, ENV)).toBe(false)
-    expect(isInstallerSourceShortcut({ ...desktopShortcut(), description: 'My Turing's }, ROOT, ENV)).toBe(false)
+    expect(isInstallerSourceShortcut({ ...desktopShortcut(), description: 'My Turing' }, ROOT, ENV)).toBe(false)
     expect(isInstallerSourceShortcut({ ...desktopShortcut(), appUserModelId: 'x!y' }, ROOT, ENV)).toBe(false)
     expect(isInstallerSourceShortcut({ ...desktopShortcut(), cwd: 'C:\\work' }, ROOT, ENV)).toBe(false)
     expect(isInstallerSourceShortcut({ ...desktopShortcut(), icon: 'C:\\icons\\custom.ico' }, ROOT, ENV)).toBe(false)
@@ -319,7 +319,7 @@ describe('repairSourceDesktopShortcuts', () => {
   })
 
   it('leaves both unowned shortcuts untouched', async () => {
-    const desktopCustom = { ...desktopShortcut(), description: 'My Turing's }
+    const desktopCustom = { ...desktopShortcut(), description: 'My Turing' }
     const programsCustom = { ...programsShortcut(), appUserModelId: 'com.example.custom' }
     const removeShortcut = vi.fn()
     const h = harness({ [DESKTOP_LNK]: desktopCustom, [PROGRAMS_LNK]: programsCustom }, { removeShortcut })

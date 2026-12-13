@@ -175,7 +175,7 @@ test('the redesign titles the sign-in window without the gateway term', () => {
   const h = harness()
 
   h.start({ silent: false, background: false })
-  expect(h.created).toEqual([{ show: true, title: 'Sign in to Turing's }])
+  expect(h.created).toEqual([{ show: true, title: 'Sign in to Turing' }])
 })
 
 test('reveal promotes a hidden attempt and lifts its unattended deadline', async () => {

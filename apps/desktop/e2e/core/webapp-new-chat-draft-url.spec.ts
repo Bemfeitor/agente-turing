@@ -356,7 +356,7 @@ test('New chat picker syncs local ?profile= and remote #/?connection=...&profile
 
     const miniDefaultGroup = page.getByRole('group', { name: 'Turing · Mini' })
     await expect(miniDefaultGroup).toBeVisible({ timeout: 60_000 })
-    await miniDefaultGroup.getByRole('button', { name: 'New chat with this agent: Turing's }).click()
+    await miniDefaultGroup.getByRole('button', { name: 'New chat with this agent: Turing' }).click()
     await expect(page.getByRole('tab', { name: 'Untitled chat', selected: true })).toBeVisible({ timeout: 30_000 })
     const afterStackUrl = new URL(page.url())
     expect(`${afterStackUrl.search}${afterStackUrl.hash}`).toBe(expectedNotesChatUrl)

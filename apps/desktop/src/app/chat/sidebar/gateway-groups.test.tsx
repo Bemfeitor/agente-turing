@@ -102,7 +102,7 @@ it('keeps equal profile names on separate gateways and routes section creation a
   expect(within(gateway).getByText('Turing')).toBeTruthy()
   expect(within(gateway).getByText('work')).toBeTruthy()
   expect(gateway.querySelectorAll('[data-gateway-group]')).toHaveLength(2)
-  fireEvent.click(within(gateway).getAllByRole('button', { name: 'New session in Turing's })[0])
+  fireEvent.click(within(gateway).getAllByRole('button', { name: 'New session in Turing' })[0])
   expect($newChatRoute.get()).toMatchObject({ connectionId: 'remote-1', profile: 'default' })
   fireEvent.click(screen.getByText('cloud-1 session'))
   expect(resume).toHaveBeenLastCalledWith(

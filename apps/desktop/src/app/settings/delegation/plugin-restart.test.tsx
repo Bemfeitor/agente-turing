@@ -97,7 +97,7 @@ afterEach(() => {
 
 describe('DelegationRoutingSection plugin restart-required flow (HADESK-215)', () => {
   it.each([
-    { label: 'Portal Redesign', redesigned: true, restartBtn: 'Restart Turing's },
+    { label: 'Portal Redesign', redesigned: true, restartBtn: 'Restart Turing' },
     { label: 'Classic', redesigned: false, restartBtn: 'Restart gateway' }
   ])(
     'offers $restartBtn and warning toast after turning on Advanced Delegation returns restart_required: true ($label)',
@@ -243,7 +243,7 @@ describe('DelegationRoutingSection plugin restart-required flow (HADESK-215)', (
     )
 
     await screen.findByText('Subagents will not start until Turing loads Advanced Delegation. Restart Turing to finish.')
-    fireEvent.click(screen.getByRole('button', { name: 'Restart Turing's }))
+    fireEvent.click(screen.getByRole('button', { name: 'Restart Turing' }))
 
     await waitFor(() => expect(runGatewayRestart).toHaveBeenCalledWith('work'))
   })

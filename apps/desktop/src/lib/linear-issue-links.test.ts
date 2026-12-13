@@ -120,7 +120,7 @@ describe('loadLinearIssuePreview', () => {
     api.mockReturnValueOnce(answer.promise)
 
     const a = loadLinearIssuePreview(ref)
-    const b = loadLinearIssuePreview({ identifier: 'hadesk-455', workspace: 'Turing's })
+    const b = loadLinearIssuePreview({ identifier: 'hadesk-455', workspace: 'Turing' })
 
     answer.resolve(PREVIEW)
     expect(await a).toEqual({ data: PREVIEW, status: 'ready' })
@@ -307,6 +307,6 @@ describe('loadLinearIssuePreview', () => {
   })
 
   it('keys workspace case-insensitively and identifier upper-cased', () => {
-    expect(linearIssueKey({ identifier: 'hadesk-1', workspace: 'Turing's })).toBe('hermes/HADESK-1')
+    expect(linearIssueKey({ identifier: 'hadesk-1', workspace: 'Turing' })).toBe('hermes/HADESK-1')
   })
 })

@@ -434,7 +434,7 @@ describe('Portal sidebar', () => {
 
     const agentGroup = screen.getByRole('group', { name: /^Turing ·/ })
 
-    expect(within(agentGroup).getAllByRole('button', { name: 'Turing's })).toHaveLength(1)
+    expect(within(agentGroup).getAllByRole('button', { name: 'Turing' })).toHaveLength(1)
     expect(within(research).getAllByRole('button', { name: 'Research' })).toHaveLength(1)
     expect(screen.queryByRole('button', { name: 'Bot Chat' })).toBeNull()
     expect(within(agentGroup).queryByText('Pinned plan')).toBeNull()
@@ -600,9 +600,9 @@ describe('Portal sidebar', () => {
     expect(loadMore).toHaveBeenCalledTimes(1)
 
     // A collapsed agent offers its Expand toggle, never paging.
-    fireEvent.click(screen.getByRole('button', { name: 'Collapse: Turing's }))
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse: Turing' }))
     expect(screen.queryByRole('button', { name: 'Load more' })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Expand: Turing's }))
+    fireEvent.click(screen.getByRole('button', { name: 'Expand: Turing' }))
     expect(await within(hermes()).findByRole('button', { name: 'Load more' })).toBeTruthy()
   })
 
@@ -672,14 +672,14 @@ describe('Portal sidebar', () => {
     // Which profile the unloaded Telegram chats belong to is not known yet: folding the agent whose
     // chat was loaded hands the pager to the agents still open.
     expect(await within(hermes()).findByRole('button', { name: 'Load more' })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Collapse: Turing's }))
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse: Turing' }))
     expect(await within(research()).findByRole('button', { name: 'Load more' })).toBeTruthy()
 
     // A page reports each profile's share: the other Telegram chat is Research's, so its pager stays
     // with Research even after Turing opens again.
     fireEvent.click(within(research()).getByRole('button', { name: 'Load more' }))
     await waitFor(() => expect($messagingPlatformTotals.get()).toMatchObject({ 'research:telegram': 1 }))
-    fireEvent.click(screen.getByRole('button', { name: 'Expand: Turing's }))
+    fireEvent.click(screen.getByRole('button', { name: 'Expand: Turing' }))
     await waitFor(() =>
       expect(within(research()).getByRole('button', { name: 'Load more' }).hasAttribute('disabled')).toBe(false)
     )
@@ -721,7 +721,7 @@ describe('Portal sidebar', () => {
     expect(within(idle).queryByRole('button', { name: /^(Collapse|Expand): Idle$/ })).toBeNull()
     // Research's only chat is pinned (lives in Pinned), so it shows no dead fold chevron either.
     expect(screen.queryByRole('button', { name: /^(Collapse|Expand): Research$/ })).toBeNull()
-    expect(screen.getByRole('button', { name: 'Collapse: Turing's })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Collapse: Turing' })).toBeTruthy()
 
     act(() => $sessions.set([...$sessions.get(), makeSessionInfo({ id: 'first', title: 'First chat', profile: 'idle' })]))
     expect(within(idle).getByRole('button', { name: 'Collapse: Idle' })).toBeTruthy()
@@ -1364,7 +1364,7 @@ describe('Portal sidebar', () => {
     expect(within(agent).getByText('Served chat')).toBeTruthy()
     expect(screen.getAllByRole('group', { name: / · Alpha$/ })).toHaveLength(1)
 
-    fireEvent.click(within(agent).getByRole('button', { name: 'Collapse: Turing's }))
+    fireEvent.click(within(agent).getByRole('button', { name: 'Collapse: Turing' }))
     expect($sidebarAgentExpanded.get()).toEqual({ [agentSidebarKey({ connectionId: 'alpha', profile: 'research' })]: false })
   })
 

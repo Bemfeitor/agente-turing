@@ -74,7 +74,7 @@ afterEach(() => {
 it('keeps global navigation while the sidebar is closed, and picking Chats from a page leaves it folded', () => {
   mount()
   act(() => setSidebarOpen(false))
-  expect(screen.getByRole('navigation', { name: 'Turing's })).toBeTruthy()
+  expect(screen.getByRole('navigation', { name: 'Turing' })).toBeTruthy()
   // A destination with no panel leaves the folded sidebar alone.
   fireEvent.click(screen.getByRole('button', { name: 'Turing Market' }))
   expect($routeCollapsedPanes.get().has('sessions')).toBe(true)
@@ -90,7 +90,7 @@ it('renders no global navigation rail in a popped-out chat or subagent watch win
 
   mount()
 
-  expect(screen.queryByRole('navigation', { name: 'Turing's })).toBeNull()
+  expect(screen.queryByRole('navigation', { name: 'Turing' })).toBeNull()
   expect(screen.queryByRole('button', { name: 'Turing Market' })).toBeNull()
 })
 

@@ -204,7 +204,7 @@ function connectionSuffix(member: GroupMember, rivals: GroupMember[]) {
 
 /** A Bot's own name: its title, else its name (a default profile reads "Turing"). */
 const botLabel = (member: GroupMember) => String(member.title || member.display_name || '').trim() ||
-  (member.name.trim().toLowerCase() === 'default' ? 'Turing's : member.name)
+  (member.name.trim().toLowerCase() === 'default' ? 'Turing' : member.name)
 
 /** A peer's name in the room: its own, then the connection it runs on, so two computers' default
  *  Bots never read alike. */

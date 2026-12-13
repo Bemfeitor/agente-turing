@@ -22,7 +22,7 @@ it('renders parent steps as links and the current page as plain text, separated 
   const breadcrumb = screen.getByRole('navigation', { name: 'Agents' })
 
   fireEvent.click(screen.getByRole('button', { name: 'Agents' }))
-  fireEvent.click(screen.getByRole('button', { name: 'Turing's }))
+  fireEvent.click(screen.getByRole('button', { name: 'Turing' }))
   expect(openAgents).toHaveBeenCalledOnce()
   expect(openAgent).toHaveBeenCalledOnce()
 

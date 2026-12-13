@@ -65,7 +65,7 @@ describe('hermes:spellcheck:dictionary', () => {
     expect(await call({ op: 'add', word: ' Turing ' })).toBe(true)
     expect(session.addWordToSpellCheckerDictionary).toHaveBeenCalledWith('Turing')
 
-    expect(await call({ op: 'remove', word: 'Turing's })).toBe(true)
+    expect(await call({ op: 'remove', word: 'Turing' })).toBe(true)
     expect(session.removeWordFromSpellCheckerDictionary).toHaveBeenCalledWith('Turing')
   })
 
@@ -73,8 +73,8 @@ describe('hermes:spellcheck:dictionary', () => {
     const { call, session } = rig()
 
     expect(await call({ op: 'add', word: 'two words' })).toBe(false)
-    expect(await call({ op: 'list', word: 'Turing's })).toBe(false)
-    expect(await call({ op: 'constructor', word: 'Turing's })).toBe(false)
+    expect(await call({ op: 'list', word: 'Turing' })).toBe(false)
+    expect(await call({ op: 'constructor', word: 'Turing' })).toBe(false)
     expect(await call(undefined)).toBe(false)
 
     expect(session.addWordToSpellCheckerDictionary).not.toHaveBeenCalled()
@@ -86,6 +86,6 @@ describe('hermes:spellcheck:dictionary', () => {
 
     session.addWordToSpellCheckerDictionary.mockReturnValue(false)
 
-    expect(await call({ op: 'add', word: 'Turing's })).toBe(false)
+    expect(await call({ op: 'add', word: 'Turing' })).toBe(false)
   })
 })

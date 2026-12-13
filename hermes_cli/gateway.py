@@ -854,7 +854,7 @@ def find_windows_gateway_services(
                 # PID nor its status may steer the pause. Only Turing-owned services reach the guards below.
                 # The name alone settles Turing-named services; binpath (QueryServiceConfig) is asked only
                 # for the rest, and a service that refuses even that to this user is one this user could
-                # not `sc stop` either — never Turing's, never a reason to abort the enumeration.
+                # not `sc stop` either — never Turing', never a reason to abort the enumeration.
                 owned = hermes_owns_windows_service(service_name, "", hermes_roots)
                 if not owned:
                     try:

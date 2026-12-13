@@ -53,7 +53,7 @@ describe('SettingsProfileScope', () => {
     fireEvent.click(screen.getByRole('button', { name: 'coder' }))
     expect($settingsScopeOverride.get()).toBe('coder')
 
-    fireEvent.click(screen.getByRole('button', { name: 'Turing's }))
+    fireEvent.click(screen.getByRole('button', { name: 'Turing' }))
     expect($settingsScopeOverride.get()).toBeNull()
   })
 
@@ -90,7 +90,7 @@ describe('SettingsProfileScope', () => {
 
     render(<SettingsProfileScope />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Turing's }))
+    fireEvent.click(screen.getByRole('button', { name: 'Turing' }))
     expect($settingsScopeOverride.get()).toBe('default')
 
     const note = document.querySelector('[role="status"]')

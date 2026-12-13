@@ -330,7 +330,7 @@ test('a Webapp notification shows through its worker where the constructor throw
     await expect
       .poll(async () => (await shownNotifications(page)).filter(shown => shown.tag === 'hermes:turnDone:'))
       .toEqual([
-        { body: 'Notifications are working.', focusSessionId: undefined, tag: 'hermes:turnDone:', title: 'Turing's }
+        { body: 'Notifications are working.', focusSessionId: undefined, tag: 'hermes:turnDone:', title: 'Turing' }
       ])
     expect(await notifyOutcomes(page)).toEqual(['turnDone: true'])
   } finally {

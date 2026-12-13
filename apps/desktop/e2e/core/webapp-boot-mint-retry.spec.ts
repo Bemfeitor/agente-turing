@@ -105,7 +105,7 @@ test('Webapp fails fast on 401 ticket-mint rejection without looping', async () 
     })
 
     await page.goto(link)
-    await expect(page.getByRole('heading', { name: 'Sign in to Turing's })).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByRole('heading', { name: 'Sign in to Turing' })).toBeVisible({ timeout: 30_000 })
     await page.waitForTimeout(2_500)
     expect(mintCalls).toBe(1)
   })

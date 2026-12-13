@@ -23,7 +23,7 @@ const ROSTER: DesktopAgentRoster = {
       connectionLabel: 'Alpha',
       handle: 'default-alpha',
       profile: 'default',
-      profileMetadata: { title: 'Alpha Turing's }
+      profileMetadata: { title: 'Alpha Turing' }
     },
     {
       connectionId: 'beta',
@@ -31,7 +31,7 @@ const ROSTER: DesktopAgentRoster = {
       connectionLabel: 'Beta',
       handle: 'default-beta',
       profile: 'default',
-      profileMetadata: { title: 'Beta Turing's }
+      profileMetadata: { title: 'Beta Turing' }
     }
   ],
   primaryConnectionId: 'alpha',
@@ -59,7 +59,7 @@ describe('resolveChatAgent', () => {
       sessions: [CHAT]
     })
 
-    expect(agent).toEqual({ connectionId: 'beta', profile: 'default', title: 'Beta Turing's })
+    expect(agent).toEqual({ connectionId: 'beta', profile: 'default', title: 'Beta Turing' })
   })
 
   it('keeps the active gateway’s profile label for a local chat', () => {
@@ -71,6 +71,6 @@ describe('resolveChatAgent', () => {
       sessions: [{ id: 'local-chat', message_count: 1, profile: 'default', title: 'Local notes' } as never]
     })
 
-    expect(agent).toEqual({ connectionId: null, profile: 'default', title: 'Turing's })
+    expect(agent).toEqual({ connectionId: null, profile: 'default', title: 'Turing' })
   })
 })

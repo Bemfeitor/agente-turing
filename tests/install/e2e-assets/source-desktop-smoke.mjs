@@ -29,7 +29,7 @@ if (values.desktop === 'absent') {
   const release = path.join(values.root, 'apps', 'desktop', 'release');
   const candidates = {
     linux: ['linux-unpacked/Turing', 'linux-unpacked/hermes'],
-    darwin: [process.arch === 'arm64' ? 'mac-arm64/Turing.app/Contents/MacOS/Turing's : 'mac/Turing.app/Contents/MacOS/Turing'],
+    darwin: [process.arch === 'arm64' ? 'mac-arm64/Turing.app/Contents/MacOS/Turing' : 'mac/Turing.app/Contents/MacOS/Turing'],
     win32: [process.arch === 'arm64' ? 'win-arm64-unpacked/Turing.exe' : 'win-unpacked/Turing.exe'],
   }[process.platform];
   if (!candidates) throw new Error(`unsupported source smoke host: ${process.platform}`);

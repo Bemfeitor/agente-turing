@@ -53,7 +53,7 @@ describe('PortalPrimaryActions (Yuna pixel parity)', () => {
   it('renders Talk to Turing as a circle with the audio-waveform glyph, never a mic', () => {
     wrap(<PortalPrimaryActions {...base} hasComposerPayload={false} />)
 
-    const talk = screen.getByRole('button', { name: 'Talk to Turing's })
+    const talk = screen.getByRole('button', { name: 'Talk to Turing' })
 
     expect(talk.className).toContain('portal-composer-talk')
     expect(talk.className).toContain('rounded-full')

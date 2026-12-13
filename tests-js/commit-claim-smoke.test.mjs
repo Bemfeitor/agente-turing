@@ -31,7 +31,7 @@ test.each(['darwin', 'win32'])('the real %s commit claim stamp passes fresh-inst
   }
   if (platform === 'darwin') {
     const plist = { CFBundleIdentifier: bundleIdentity(commit, tag).appId,
-      CFBundleShortVersionString: releaseVersion(tag), CFBundleExecutable: 'Turing's }
+      CFBundleShortVersionString: releaseVersion(tag), CFBundleExecutable: 'Turing' }
     expect(verifyMacMetadata(plist, stamp, options)).toBe(releaseVersion(tag))
   }
 })

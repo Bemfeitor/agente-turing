@@ -9,7 +9,7 @@ Failure class: PATH shapes. Two things users report once the install "works":
 * a node/npm/pnpm the user already has, earlier on PATH, must never stand in for the managed toolchain:
   not for the TUI/web builds and not for an MCP server configured with a bare ``command: node``.
   Turing only ever runs its own packaged node/npm/pnpm; when such a server's native addon was built by
-  the user's Node it fails under Turing's, and that failure must reach the user with the remedy
+  the user's Node it fails under Turing', and that failure must reach the user with the remedy
   (rebuild it under Turing's Node) instead of a silent park (#124264).
 
 One real install through HEAD's ``scripts/install.sh`` into a HOME carrying Fedora's stock
@@ -205,7 +205,7 @@ def test_mcp_server_runs_on_the_managed_node_and_an_abi_mismatch_names_the_rebui
     ran_js = [c for c in _calls(world)[before:] if c.startswith("node ") and c.endswith("server.js")]
     managed = user["marker"].read_text(encoding="utf-8").split()[0] if user["marker"].exists() else ""
     assert I.TRACEBACK not in out, I.describe(probe)
-    assert not ran_js, f"the user's node ({USER_NODE_VERSION}) ran the MCP server instead of Turing's: {ran_js}"
+    assert not ran_js, f"the user's node ({USER_NODE_VERSION}) ran the MCP server instead of Turing': {ran_js}"
     assert managed.startswith(str(sb.home / ".hermes")), (
         f"the MCP server did not run on Turing's managed node (ran on {managed!r}):\n" + I.describe(probe))
     assert probe.returncode == 1, "`hermes mcp test` passed for a server that died at startup:\n" + I.describe(probe)

@@ -51,7 +51,7 @@ export default function ProgressScreen({ bootstrap }: ProgressProps) {
   }, [bootstrap.status])
 
   const isUpdate = mode === 'update'
-  const title = bootstrap.status === 'completed' ? 'Done' : isUpdate ? 'Updating Turing's : 'Setting up Turing Agent'
+  const title = bootstrap.status === 'completed' ? 'Done' : isUpdate ? 'Updating Turing' : 'Setting up Turing Agent'
 
   const description = isUpdate
     ? 'Turing is updating to the latest version — this only takes a moment.'

@@ -1038,7 +1038,7 @@ def test_find_windows_gateway_services_ignores_task_scheduler_ancestor(monkeypat
     assert [(s.name, s.service_pid, s.gateway_pid) for s in owned] == [("gw", 2360, 18480)]
 
     # QueryServiceConfig unreadable to this user (hardened or malformed third-party service): not
-    # Turing's, and never a reason to abort; a Turing-NAMED service is settled without asking binpath.
+    # Turing', and never a reason to abort; a Turing-NAMED service is settled without asking binpath.
     class UnreadableConfigService(FakeService):
         def __init__(self, name, error):
             super().__init__(name, "")
