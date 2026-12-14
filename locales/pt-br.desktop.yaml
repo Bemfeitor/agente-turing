@@ -3561,6 +3561,13 @@ redesign.settingsHome.sections.look.title: Aparência e alertas
 redesign.settingsHome.sections.models.description: Escolha o modelo principal, modelos alternativos, subagentes e chaves dos
   provedores.
 redesign.settingsHome.sections.models.title: Modelos
+redesign.settingsNavigation.about: Sobre e atualizações
+redesign.settingsNavigation.accountPlan: Conta e plano
+redesign.settingsNavigation.agentSettings: Configurações do agente
+redesign.settingsNavigation.agentSettingsDescription: Modelo, segurança, memória e outras opções de cada agente
+redesign.settingsNavigation.gateways: Computadores
+redesign.settingsNavigation.models: Modelos
+redesign.settingsNavigation.sessions: Conversas e histórico
 redesign.settingsPages.savedHere.browser: Salvo neste navegador
 redesign.settingsPages.savedHere.device: Salvo neste computador
 remoteDisplayBanner.message: Renderização por software ativa — exibição remota detectada ({0}). A aceleração de GPU está desativada
