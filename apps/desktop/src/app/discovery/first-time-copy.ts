@@ -32,7 +32,7 @@ export interface FirstTimeCopy {
       back: string
       color: string
       colors: Record<PortalAccent, string>
-      artwork: { title: string; selected: string; names: Record<Artwork, string> }
+      artwork: { title: string; selected: string; none: string; names: Record<Artwork, string> }
     }
     ready: string
     footnote: string
@@ -181,6 +181,7 @@ const en: FirstTimeCopy = {
       artwork: {
         title: 'Make it beautiful',
         selected: 'Selected',
+        none: 'No background',
         names: {
           ascend: 'Ascend',
           cathedral: 'Cathedral',
@@ -344,6 +345,7 @@ const fr: FirstTimeCopy = {
       artwork: {
         title: 'Rendez-le beau',
         selected: 'Choisi',
+        none: 'Sans arrière-plan',
         names: {
           ascend: 'Ascend',
           cathedral: 'Cathedral',
@@ -507,6 +509,7 @@ const de: FirstTimeCopy = {
       artwork: {
         title: 'Mach es schön',
         selected: 'Ausgewählt',
+        none: 'Ohne Hintergrund',
         names: {
           ascend: 'Ascend',
           cathedral: 'Cathedral',
@@ -671,6 +674,7 @@ const es: FirstTimeCopy = {
       artwork: {
         title: 'Hazlo bonito',
         selected: 'Elegida',
+        none: 'Sin fondo',
         names: {
           ascend: 'Ascend',
           cathedral: 'Cathedral',
@@ -834,6 +838,7 @@ const ja: FirstTimeCopy = {
       artwork: {
         title: '美しく彩る',
         selected: '選択中',
+        none: '背景なし',
         names: {
           ascend: 'Ascend',
           cathedral: 'Cathedral',
@@ -997,6 +1002,7 @@ const zh: FirstTimeCopy = {
       artwork: {
         title: '让它更美',
         selected: '已选',
+        none: '无背景',
         names: {
           ascend: 'Ascend',
           cathedral: 'Cathedral',
@@ -1160,6 +1166,7 @@ const zhHant: FirstTimeCopy = {
       artwork: {
         title: '讓它更美',
         selected: '已選',
+        none: '無背景',
         names: {
           ascend: 'Ascend',
           cathedral: 'Cathedral',
@@ -1323,6 +1330,7 @@ const ru: FirstTimeCopy = {
       artwork: {
         title: 'Сделайте красиво',
         selected: 'Выбрано',
+        none: 'Без фона',
         names: {
           ascend: 'Ascend',
           cathedral: 'Cathedral',
@@ -1486,6 +1494,7 @@ const ar: FirstTimeCopy = {
       artwork: {
         title: 'اجعله جميلًا',
         selected: 'محدد',
+        none: 'بدون خلفية',
         names: {
           ascend: 'Ascend',
           cathedral: 'Cathedral',

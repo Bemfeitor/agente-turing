@@ -201,7 +201,7 @@ export function ArtworkPicker() {
                   return (
                     <label className="discovery-artwork" data-artwork="none" key={NO_ARTWORK}>
                       <input
-                        aria-label="No background"
+                        aria-label={copy.artwork.none}
                         checked={noArtworkSelected}
                         className="sr-only"
                         name={`${group}-artwork`}
@@ -219,7 +219,7 @@ export function ArtworkPicker() {
                         </span>
                       )}
                       <span aria-hidden className="discovery-artwork-none-label">
-                        No background
+                        {copy.artwork.none}
                       </span>
                     </label>
                   )
